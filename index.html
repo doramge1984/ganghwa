@@ -681,6 +681,9 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div data-area="time"><label class="fl">🌙 시간: 폰과 AI를 내려놓는 시간</label>
       <div class="chips"><button class="chip">잠자기 1시간 전에는 폰을 거실에 둔다</button><button class="chip">밥 먹을 때는 폰을 내려놓는다</button><button class="chip">유튜브는 광고 없는 브레이브로 본다</button></div>
       <input class="field" placeholder="직접 쓰기"></div>
+    <div data-area="safe"><label class="fl">🛡️ 안전: AI 목소리 사칭 사기 막기</label>
+      <div class="chips"><button class="chip">우리 가족만 아는 ‘가족 암호’를 정한다</button><button class="chip">가족 목소리라도 돈 얘기가 나오면 암호부터 묻는다</button><button class="chip">일단 끊고 원래 번호로 다시 건다</button></div>
+      <input class="field" placeholder="직접 쓰기 (암호는 여기 적지 마세요!)"></div>
     <div data-area="parent"><label class="fl">👪 부모의 약속</label>
       <div class="chips"><button class="chip">혼내기 전에 먼저 물어본다</button><button class="chip">나도 잠자기 전엔 폰을 내려놓는다</button><button class="chip">한 달에 한 번 약속을 같이 점검한다</button></div>
       <input class="field" placeholder="직접 쓰기"></div>
@@ -692,11 +695,12 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div class="row"><span class="k">마음</span><span data-out="heart">—</span></div>
     <div class="row"><span class="k">개인정보</span><span data-out="privacy">—</span></div>
     <div class="row"><span class="k">시간</span><span data-out="time">—</span></div>
+    <div class="row"><span class="k">안전</span><span data-out="safe">—</span></div>
     <div class="row"><span class="k">부모</span><span data-out="parent">—</span></div>
     <div class="sign" id="pDate"></div>
   </div>
   <div class="btnrow"><button class="btn wine" id="pCopy">📋 약속 글로 복사</button></div>
-  <p class="small">완성된 카드를 화면 캡처해서 가족 단톡방에 올려 보세요. 약속은 부모가 정해서 통보하기보다 아이와 함께 정해야 지켜져요.</p>
+  <p class="small">가족 암호 단어 자체는 카드나 단톡방에 적지 말고 말로만 정하세요. 돈을 보냈다면 바로 112에 계좌 지급정지를 요청하세요. 완성된 카드를 화면 캡처해서 가족 단톡방에 올려 보세요. 약속은 부모가 정해서 통보하기보다 아이와 함께 정해야 지켜져요.</p>
 </section>
 
 <!-- ===== 자료실 (파주 웹교안 원문) ===== -->
@@ -1141,7 +1145,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
       document.querySelector('[data-out="'+k+'"]').textContent=sel.length?sel.join(' · '):'—';});}
   areas.forEach(a=>{a.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{c.classList.toggle('on');render();});a.querySelector('input').addEventListener('input',render);});
   const d=new Date();document.getElementById('pDate').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 · 서명 아이 ______  부모 ______`;
-  document.getElementById('pCopy').onclick=function(){render();const L={study:'공부',heart:'마음',privacy:'개인정보',time:'시간',parent:'부모'};
+  document.getElementById('pCopy').onclick=function(){render();const L={study:'공부',heart:'마음',privacy:'개인정보',time:'시간',safe:'안전',parent:'부모'};
     const t='✦ 우리 가족 AI 약속 ✦\n'+Object.keys(L).map(k=>`· ${L[k]}: ${(st[k]&&st[k].length)?st[k].join(', '):'(함께 정하기)'}`).join('\n');copyText(t,this,'✓ 복사됐어요');};
   render();})();
 
