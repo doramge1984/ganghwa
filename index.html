@@ -1072,7 +1072,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   <div class="card"><div class="gift"><div class="ico">🎙️</div><div>
     <h3>실시간 통역 · 제미나이 라이브</h3>
     <p>제미나이 앱에서 라이브를 켜고 이렇게 말해 보세요.</p>
-    <div class="pcard"><pre class="ptext">구글 라이브 기능을 켜고, 내가 한국어로 말하면 [원하는 언어]로 말해주고, [원하는 언어]로 말하면 한국어로 말해줘.</pre><button class="copy">📋 문장 복사</button></div></div></div></div>
+    <div class="pcard" id="interp"><div class="ph">언어를 고르면 문장이 바뀌어요</div><div class="chips"><button class="chip" type="button" data-lang="영어">🇺🇸 영어</button><button class="chip" type="button" data-lang="베트남어">🇻🇳 베트남어</button><button class="chip" type="button" data-lang="중국어">🇨🇳 중국어</button><button class="chip" type="button" data-lang="일본어">🇯🇵 일본어</button><button class="chip" type="button" data-lang="러시아어">🇷🇺 러시아어</button><button class="chip" type="button" data-lang="태국어">🇹🇭 태국어</button><button class="chip" type="button" data-lang="필리핀어">🇵🇭 필리핀어</button><button class="chip" type="button" data-lang="몽골어">🇲🇳 몽골어</button><button class="chip" type="button" data-lang="스페인어">🇪🇸 스페인어</button></div><pre class="ptext">구글 라이브 기능을 켜고, 내가 한국어로 말하면 [원하는 언어]로 말해주고, [원하는 언어]로 말하면 한국어로 말해줘.</pre><button class="copy">📋 문장 복사</button></div></div></div></div>
   <div class="card"><div class="gift"><div class="ico">👨‍👩‍👧</div><div>
     <h3>패밀리 링크 · 스크린 타임</h3>
     <p>안드로이드는 ‘패밀리 링크’, 아이폰은 ‘스크린 타임’으로 앱 설치 승인, 사용 시간, 결제를 관리할 수 있어요. 아이와 이유를 이야기한 뒤 함께 설정하세요.</p></div></div></div>
@@ -1275,6 +1275,11 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   document.getElementById('tReset').onclick=()=>wipe(['gh_worry'],'걱정 포스트잇을');
   document.getElementById('tPollReset').onclick=()=>wipe(POLLS.map(p=>p.id),'투표 결과를');
   document.getElementById('tNoticeReset').onclick=()=>wipe(['gh_notice'],'공유 내용을');})();
+
+/* ===== 실시간 통역 언어 고르기 ===== */
+(function(){const box=document.getElementById('interp');if(!box)return;const pre=box.querySelector('.ptext');
+  box.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.lang;
+    pre.textContent=`구글 라이브 기능을 켜고, 내가 한국어로 말하면 ${L}로 말해주고, ${L}로 말하면 한국어로 말해줘.`;});})();
 </script>
 </body>
 </html>
