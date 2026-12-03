@@ -302,6 +302,9 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .lq-n.open.sent{border-color:#1d6b4f;color:#1d6b4f;animation:none}
 .lq-n.closed{background:#efe6d2;color:#6b6f69}
 .lq-n.sel{outline:3px solid rgba(179,38,46,.35);outline-offset:1px}
+.lq-blur{position:relative}
+.lq-bin{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+.lq-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--wine);font-size:1rem}
 .lq-body{margin-top:.7rem}
 .lq-wait{background:#f4ecda;border-radius:10px;padding:.7rem .9rem;font-size:.9rem}
 .lq-q{font-size:1.15rem;font-weight:800;margin:.2rem 0 .6rem}
@@ -1274,13 +1277,12 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   function render(){drawNums();
     if(!sb){body.innerHTML=aiBody.innerHTML='<p class="lq-wait">인터넷 연결이 필요해요. 화면을 보고 손을 들어 참여해 주세요!</p>';return;}
     panel(aiBody,6);
-    if(!sel){body.innerHTML='';body.dataset.k='';return;}
-    panel(body,sel);}
+    panel(body,sel||1);}
   function panel(body,sel){
     const Q=LQ[sel-1],s=S[sel]||'wait',sent=sentOf(sel);
     const key=sel+'|'+s+'|'+(sent!=null)+'|'+round;if(key===body.dataset.k)return;body.dataset.k=key;let choice=null;
     const lab=Q.text?'🎁 보너스 문제 · 주관식':Q.poll?'🤖 AI 퀴즈':'문제 '+sel;
-    if(s==='wait'){body.innerHTML=`<div class="lq-wait">⏳ 아직 열리지 않았어요. 선생님 안내를 기다려 주세요!</div>`;return;}
+    if(s==='wait'){const n=Q.text?0:Q.o.length;body.innerHTML=`<div class="lq-blur"><div class="lq-bin" aria-hidden="true"><div class="lq-q"><small>${lab}</small>${Q.text?'‘○○○○’은 무슨 뜻일까요?':Q.poll?'○○ ○○는 ○○○○의 ○○○를 ○○○○○○?':'‘○○○’는 무슨 뜻일까요?'}</div>${Q.text?'<div class="field">○○○○○</div>':'<div class="lq-opts">'+Array.from({length:n},(_,i)=>`<div class="lq-opt">${C[i]} ○○○○○○○</div>`).join('')+'</div>'}</div><div class="lq-lock">🔒 곧 열려요</div></div>`;return;}
     if(s==='closed'){
       let ans=Q.text?esc(Q.ans)+' · '+esc(Q.ex):Q.poll?'선생님 설명을 들어 보세요!':C[Q.a]+' '+esc(Q.o[Q.a])+' · '+esc(Q.ex);
       let mine=sent==null?'':Q.text?'내 답: '+esc(sent):'내가 고른 답: '+C[sent]+(!Q.poll&&sent===Q.a?' 🎉 정답!':'');
