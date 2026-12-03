@@ -295,7 +295,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 @keyframes lqblink{50%{opacity:.45}}
 .lq-in{margin-top:.6rem}
 .lq-gift{margin:.1rem 0 .5rem}
-.lq-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.8rem 0 .2rem}
+.lq-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.8rem 0 .2rem}
 .lq-n{font-family:inherit;border:1.5px solid #e3cf9f;background:#f6f0e2;border-radius:12px;padding:.45rem .2rem;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#8a7f6a}
 .lq-n b{font-size:.95rem}.lq-n small{font-size:.7rem}
 .lq-n.open{background:#fff;border-color:#b3262e;color:#b3262e;animation:fpglow 2s infinite}
@@ -1256,7 +1256,8 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
     {k:'3',q:'‘샤갈’은 언제 쓸까요?',o:['화가 이야기할 때','어이없고 당황스러울 때','샤워하러 갈 때'],a:1,ex:'어이없고 당황스러울 때, 짜증 날 때 쓰는 말이에요.'},
     {k:'4',q:'‘점메추’는 무슨 뜻일까요?',o:['점심 메뉴 추천해 줘','점점 메롱 추가','점수 메기기 추첨'],a:0,ex:'네 글자로 “오늘 점심 뭐 먹지?”를 끝내요. 저녁은 ‘저메추’!'},
     {k:'🎁',q:'‘롬곡웊눞’은 무슨 뜻일까요?',text:1,ans:'폭풍 눈물',ex:'‘폭풍 눈물’을 뒤집어 쓴 말이에요. 글자 모양을 바꿔 쓰는 ‘야민정음’이라고 해요.'},
-    {k:'AI',q:'최신 AI는 언제까지의 데이터를 학습했을까요?',o:['지난달','3~5개월 전','6개월~1년 전','1~2년 전'],poll:1}
+    {k:'AI',q:'최신 AI는 언제까지의 데이터를 학습했을까요?',o:['지난달','3~5개월 전','6개월~1년 전','1~2년 전'],poll:1},
+    {k:'보너스',bonus:1,q:'‘야르’는 언제 쓸까요?',o:['신나고 기분 좋을 때','화가 날 때','졸릴 때'],a:0,ex:'기분이 좋거나 신날 때 쓰는 말이에요. ‘이 카페 야르하다’처럼도 써요.'}
   ];
   const C='①②③④';
   const aiBox=document.getElementById('lqAi'),aiBody=document.getElementById('lqAiBody'),aiDot=document.getElementById('lqAiDot');let aiSeen=null;
@@ -1267,9 +1268,9 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const sentOf=q=>round?lsGet('lqSent',{})[round+'_'+q]:undefined;
   function drawNums(){
-    nums.innerHTML=LQ.filter(Q=>!Q.poll&&!Q.text).map((Q,i)=>{const q=i+1,s=S[q]||'wait',sent=sentOf(q)!=null;
+    nums.innerHTML=LQ.map((Q,i)=>[Q,i+1]).filter(x=>!x[0].poll&&!x[0].text).map(([Q,q])=>{const s=S[q]||'wait',sent=sentOf(q)!=null;
       const cls='lq-n '+(s==='open'?'open':s==='closed'?'closed':'wait')+(sel===q?' sel':'')+(sent?' sent':'');
-      const lab=Q.text?'보너스':Q.poll?'AI 퀴즈':Q.k+'번';
+      const lab=Q.bonus?'🎁 보너스':Q.text?'보너스':Q.poll?'AI 퀴즈':Q.k+'번';
       const st=s==='open'?(sent?'보냄 ✓':'참여하기'):s==='closed'?'마감':'대기';
       return `<button type="button" class="${cls}" data-q="${q}"><b>${lab}</b><small>${st}</small></button>`;}).join('');
     nums.querySelectorAll('.lq-n').forEach(b=>b.onclick=()=>{sel=+b.dataset.q;body.dataset.k='';render();});
@@ -1281,7 +1282,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   function panel(body,sel){
     const Q=LQ[sel-1],s=S[sel]||'wait',sent=sentOf(sel);
     const key=sel+'|'+s+'|'+(sent!=null)+'|'+round;if(key===body.dataset.k)return;body.dataset.k=key;let choice=null;
-    const lab=Q.text?'🎁 보너스 문제 · 주관식':Q.poll?'🤖 AI 퀴즈':'문제 '+sel;
+    const lab=Q.bonus?'🎁 보너스 문제':Q.text?'🎁 보너스 문제 · 주관식':Q.poll?'🤖 AI 퀴즈':'문제 '+sel;
     if(s==='wait'){const n=Q.text?0:Q.o.length;body.innerHTML=`<div class="lq-blur"><div class="lq-bin" aria-hidden="true"><div class="lq-q"><small>${lab}</small>${Q.text?'‘○○○○’은 무슨 뜻일까요?':Q.poll?'○○ ○○는 ○○○○의 ○○○를 ○○○○○○?':'‘○○○’는 무슨 뜻일까요?'}</div>${Q.text?'<div class="field">○○○○○</div>':'<div class="lq-opts">'+Array.from({length:n},(_,i)=>`<div class="lq-opt">${C[i]} ○○○○○○○</div>`).join('')+'</div>'}</div><div class="lq-lock">🔒 곧 열려요</div></div>`;return;}
     if(s==='closed'){
       let ans=Q.text?esc(Q.ans)+' · '+esc(Q.ex):Q.poll?'선생님 설명을 들어 보세요!':C[Q.a]+' '+esc(Q.o[Q.a])+' · '+esc(Q.ex);
@@ -1569,7 +1570,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
 <div id="nickGate" class="ngate" hidden><div class="nbox">
   <div class="nico">🎄</div>
   <h3>반가워요! 닉네임을 정하고 입장해 주세요</h3>
-  <p class="small">오늘 퀴즈에 이 이름이 강의 화면에 떠요.<br>실명 대신 별명도 좋아요.</p>
+  <p class="small">오늘 퀴즈와 보너스 문제에 이 이름이 강의 화면에 떠요.<br>실명 대신 별명도 좋아요.</p>
   <input class="field" id="gateNick" maxlength="12" placeholder="예) 하준맘, 산타아빠" autocomplete="off">
   <button class="btn wine" id="gateGo" type="button">입장하기</button>
   <div class="lq-err" id="gateErr"></div>
