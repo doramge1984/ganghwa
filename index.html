@@ -295,7 +295,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 @keyframes lqblink{50%{opacity:.45}}
 .lq-in{margin-top:.6rem}
 .lq-gift{margin:.1rem 0 .5rem}
-.lq-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.8rem 0 .2rem}
+.lq-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.8rem 0 .2rem}
 .lq-n{font-family:inherit;border:1.5px solid #e3cf9f;background:#f6f0e2;border-radius:12px;padding:.45rem .2rem;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#8a7f6a}
 .lq-n b{font-size:.95rem}.lq-n small{font-size:.7rem}
 .lq-n.open{background:#fff;border-color:#b3262e;color:#b3262e;animation:fpglow 2s infinite}
@@ -1267,7 +1267,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const sentOf=q=>round?lsGet('lqSent',{})[round+'_'+q]:undefined;
   function drawNums(){
-    nums.innerHTML=LQ.filter(Q=>!Q.poll).map((Q,i)=>{const q=i+1,s=S[q]||'wait',sent=sentOf(q)!=null;
+    nums.innerHTML=LQ.filter(Q=>!Q.poll&&!Q.text).map((Q,i)=>{const q=i+1,s=S[q]||'wait',sent=sentOf(q)!=null;
       const cls='lq-n '+(s==='open'?'open':s==='closed'?'closed':'wait')+(sel===q?' sel':'')+(sent?' sent':'');
       const lab=Q.text?'보너스':Q.poll?'AI 퀴즈':Q.k+'번';
       const st=s==='open'?(sent?'보냄 ✓':'참여하기'):s==='closed'?'마감':'대기';
@@ -1569,7 +1569,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
 <div id="nickGate" class="ngate" hidden><div class="nbox">
   <div class="nico">🎄</div>
   <h3>반가워요! 닉네임을 정하고 입장해 주세요</h3>
-  <p class="small">오늘 퀴즈와 보너스 문제에 이 이름이 강의 화면에 떠요.<br>실명 대신 별명도 좋아요.</p>
+  <p class="small">오늘 퀴즈에 이 이름이 강의 화면에 떠요.<br>실명 대신 별명도 좋아요.</p>
   <input class="field" id="gateNick" maxlength="12" placeholder="예) 하준맘, 산타아빠" autocomplete="off">
   <button class="btn wine" id="gateGo" type="button">입장하기</button>
   <div class="lq-err" id="gateErr"></div>
