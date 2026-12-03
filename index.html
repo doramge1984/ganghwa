@@ -494,7 +494,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <summary>✨ 프롬프트 활용법 (RAG) <span class="fp-open">눌러서 열기</span></summary>
     <div class="fp-body">
       <div class="chips fp-topic"><button type="button" class="chip on" data-t="0">💬 신조어</button><button type="button" class="chip" data-t="1">🎭 공연</button><button type="button" class="chip" data-t="2">📍 장소</button><button type="button" class="chip" data-t="3">🧳 여행</button></div>
-      <div class="chips fp-key"><button type="button" class="chip" data-k="m6">최근 6개월간</button><button type="button" class="chip" data-k="d">2026년 12월 기준</button><button type="button" class="chip" data-k="s">최신 정보를 검색해서</button><button type="button" class="chip" data-k="src">출처 링크와 함께</button></div>
+      <div class="chips fp-key"><button type="button" class="chip" data-k="m6">최근 6개월간</button><button type="button" class="chip" data-k="d">2026년 12월 기준</button><button type="button" class="chip" data-k="s">최신 정보를 검색해서</button><button type="button" class="chip" data-k="src">출처 링크와 함께</button><button type="button" class="chip" data-k="map">📍 구글 지도로 위치도</button></div>
       <div class="pcard"><pre class="ptext" id="fpOut"></pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
     </div>
   </details>
@@ -1243,10 +1243,10 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
  var out=document.getElementById('fpOut'),topic=0;
  function on(k){var b=box.querySelector('[data-k="'+k+'"]');return b&&b.classList.contains('on');}
  function render(){var pre=[];if(on('d'))pre.push('2026년 12월 기준으로');if(on('m6'))pre.push('최근 6개월간');if(on('s'))pre.push('최신 정보를 검색해서');
-  var s=(pre.length?pre.join(' ')+' ':'')+B[topic]+(on('src')?' 출처 링크도 함께 달아 줘.':'');
+  var s=(pre.length?pre.join(' ')+' ':'')+B[topic]+(on('map')?' 구글 지도로 위치와 영업시간도 보여 줘.':'')+(on('src')?' 출처 링크도 함께 달아 줘.':'');
   out.textContent=s;out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');}
  box.querySelectorAll('.fp-topic .chip').forEach(function(c){c.onclick=function(){box.querySelectorAll('.fp-topic .chip').forEach(function(x){x.classList.toggle('on',x===c)});topic=+c.dataset.t;render();};});
- box.querySelectorAll('.fp-key .chip').forEach(function(c){c.onclick=function(){var was=c.classList.contains('on');if(c.dataset.k!=='src'){box.querySelectorAll('.fp-key .chip').forEach(function(x){if(x.dataset.k!=='src')x.classList.remove('on');});}c.classList.toggle('on',!was);render();};});
+ box.querySelectorAll('.fp-key .chip').forEach(function(c){c.onclick=function(){var was=c.classList.contains('on');var G=['m6','d','s'];if(G.indexOf(c.dataset.k)>=0){box.querySelectorAll('.fp-key .chip').forEach(function(x){if(G.indexOf(x.dataset.k)>=0)x.classList.remove('on');});}c.classList.toggle('on',!was);render();};});
  render();})();
 /* ===== 실시간 퀴즈 (웹PPT와 연결: board gh_lq_ctl / gh_lq) ===== */
 (function(){
