@@ -295,7 +295,6 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <button class="tab" data-goto="s8">🛠️ 앱 만들기</button>
     <button class="tab" data-goto="img">📷 이미지 프롬프트</button>
     <button class="tab" data-goto="gift">🎁 선물</button>
-    <button class="tab" data-goto="help">☎ 도움받을 곳</button>
     <button class="tab" data-goto="share">📢 공유·QR</button>
     <div class="fsbox"><button id="fsDown" aria-label="글자 작게">가−</button><button id="fsUp" aria-label="글자 크게">가＋</button></div>
   </div>
@@ -1079,29 +1078,6 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <p>안드로이드는 ‘패밀리 링크’, 아이폰은 ‘스크린 타임’으로 앱 설치 승인, 사용 시간, 결제를 관리할 수 있어요. 아이와 이유를 이야기한 뒤 함께 설정하세요.</p></div></div></div>
 </section>
 
-<!-- ================= 도움 ================= -->
-<section class="screen" data-screen="help">
-  <div class="sec-title"><span class="no">☎</span><h2>도움받을 곳</h2></div>
-  <p class="lead">혼자 해결하려 하지 마세요. 번호를 누르면 바로 전화가 연결돼요.</p>
-  <div class="card">
-    <div class="tel"><span><b>청소년상담 1388</b><br><span class="small">아이 고민·상담 (학교 상담 선생님, Wee클래스도 함께)</span></span><a href="tel:1388">1388</a></div>
-    <div class="tel"><span><b>도박문제 헬프라인 1336</b><br><span class="small">한국도박문제예방치유원 · 무료, 본인과 가족 모두 상담 · 문자 #1336</span></span><a href="tel:1336">1336</a></div>
-    <div class="tel"><span><b>여성긴급전화 1366</b><br><span class="small">딥페이크 피해 상담 · 365일 24시간</span></span><a href="tel:1366">1366</a></div>
-    <div class="tel"><span><b>자살예방상담전화 109</b><br><span class="small">자해·자살 생각 등 위기 상황</span></span><a href="tel:109">109</a></div>
-    <div class="tel"><span><b>정신건강위기상담전화</b><br><span class="small">1577-0199</span></span><a href="tel:15770199">전화</a></div>
-    <div class="tel"><span><b>스마트쉼센터</b><br><span class="small">스마트폰 과의존 자가진단·상담</span></span><a href="https://www.iapc.or.kr" target="_blank" rel="noopener">열기</a></div>
-  </div>
-  <div class="card">
-    <h3>💬 오늘 저녁, 이 질문으로 시작해 보세요</h3>
-    <ol>
-      <li>“요즘 AI한테 주로 뭐 물어봐?”</li>
-      <li>“AI가 해 준 말 중에 기억에 남는 거 있어?”</li>
-      <li>“AI가 틀린 말 한 적 있어? 어떻게 알았어?”</li>
-      <li>“친구들은 어떤 AI 앱을 많이 써? 나도 한번 보여 줄래?”</li>
-      <li>“우리 가족은 AI를 어디까지 쓰면 좋을까? 같이 정해 볼까?”</li>
-    </ol>
-  </div>
-</section>
 
 <!-- ================= 공유 ================= -->
 <section class="screen" data-screen="share">
@@ -1197,7 +1173,7 @@ document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.c
 /* ===== 의존 신호 체크 ===== */
 (function(){const box=document.getElementById('checks'),out=document.getElementById('checkResult');
   box.addEventListener('change',()=>{const n=box.querySelectorAll('input:checked').length;
-    out.textContent = n===0?'해당하는 항목을 눌러 보세요.' : n<=2? `${n}개 해당 · 오늘 저녁 “요즘 AI한테 뭐 물어봐?”로 가볍게 대화를 시작해 보세요.` : `${n}개 해당 · 혼내기보다 대화를 먼저 시작하고, 걱정되면 ‘도움받을 곳’의 전문가와 상의하세요.`;});})();
+    out.textContent = n===0?'해당하는 항목을 눌러 보세요.' : n<=2? `${n}개 해당 · 오늘 저녁 “요즘 AI한테 뭐 물어봐?”로 가볍게 대화를 시작해 보세요.` : `${n}개 해당 · 혼내기보다 대화를 먼저 시작하고, 걱정되면 학교 상담 선생님이나 청소년상담 1388과 상의하세요.`;});})();
 
 /* ===== 포스트잇 ===== */
 const NOTE_COLORS=['#fbf1d6','#e8f1e6','#f6e3e3','#e9eef6','#f3e9da','#efe6f3'];
