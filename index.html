@@ -479,6 +479,11 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     </div>
   </details>
 
+  <details class="card lq" id="lqAi">
+    <summary>🤖 AI 퀴즈 <span class="lq-sub">눌러서 참여하기</span><span class="lq-live-dot" id="lqAiDot" hidden>● 진행 중</span></summary>
+    <div class="lq-in"><div id="lqAiBody" class="lq-body"></div></div>
+  </details>
+
   <details class="card fp" id="fp">
     <summary>✨ 프롬프트 활용법 (RAG) <span class="fp-open">눌러서 열기</span></summary>
     <div class="fp-body">
@@ -1248,6 +1253,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
     {k:'AI',q:'최신 AI는 언제까지의 데이터를 학습했을까요?',o:['지난달','3~5개월 전','6개월~1년 전','1~2년 전'],poll:1}
   ];
   const C='①②③④';
+  const aiBox=document.getElementById('lqAi'),aiBody=document.getElementById('lqAiBody'),aiDot=document.getElementById('lqAiDot');let aiSeen=null;
   const box=document.getElementById('lq'),body=document.getElementById('lqBody'),nums=document.getElementById('lqNums'),nick=document.getElementById('lqNick'),dot=document.getElementById('lqDot');if(!box)return;
   const dev=lsGet('lqDev',null)||('d'+Math.random().toString(36).slice(2,10));lsSet('lqDev',dev);
   nick.value=lsGet('lqNick','');nick.addEventListener('input',()=>lsSet('lqNick',nick.value.trim()));
@@ -1255,18 +1261,21 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const sentOf=q=>round?lsGet('lqSent',{})[round+'_'+q]:undefined;
   function drawNums(){
-    nums.innerHTML=LQ.map((Q,i)=>{const q=i+1,s=S[q]||'wait',sent=sentOf(q)!=null;
+    nums.innerHTML=LQ.filter(Q=>!Q.poll).map((Q,i)=>{const q=i+1,s=S[q]||'wait',sent=sentOf(q)!=null;
       const cls='lq-n '+(s==='open'?'open':s==='closed'?'closed':'wait')+(sel===q?' sel':'')+(sent?' sent':'');
       const lab=Q.text?'보너스':Q.poll?'AI 퀴즈':Q.k+'번';
       const st=s==='open'?(sent?'보냄 ✓':'참여하기'):s==='closed'?'마감':'대기';
       return `<button type="button" class="${cls}" data-q="${q}"><b>${lab}</b><small>${st}</small></button>`;}).join('');
-    nums.querySelectorAll('.lq-n').forEach(b=>b.onclick=()=>{sel=+b.dataset.q;drawn='';render();});
-    dot.hidden=!Object.values(S).includes('open');}
+    nums.querySelectorAll('.lq-n').forEach(b=>b.onclick=()=>{sel=+b.dataset.q;body.dataset.k='';render();});
+    dot.hidden=!Object.keys(S).some(q=>S[q]==='open'&&+q!==6);aiDot.hidden=S[6]!=='open';}
   function render(){drawNums();
-    if(!sb){body.innerHTML='<p class="lq-wait">인터넷 연결이 필요해요. 화면을 보고 손을 들어 참여해 주세요!</p>';return;}
-    if(!sel){body.innerHTML='';return;}
+    if(!sb){body.innerHTML=aiBody.innerHTML='<p class="lq-wait">인터넷 연결이 필요해요. 화면을 보고 손을 들어 참여해 주세요!</p>';return;}
+    panel(aiBody,6);
+    if(!sel){body.innerHTML='';body.dataset.k='';return;}
+    panel(body,sel);}
+  function panel(body,sel){
     const Q=LQ[sel-1],s=S[sel]||'wait',sent=sentOf(sel);
-    const key=sel+'|'+s+'|'+(sent!=null)+'|'+round;if(key===drawn)return;drawn=key;choice=null;
+    const key=sel+'|'+s+'|'+(sent!=null)+'|'+round;if(key===body.dataset.k)return;body.dataset.k=key;let choice=null;
     const lab=Q.text?'🎁 보너스 문제 · 주관식':Q.poll?'🤖 AI 퀴즈':'문제 '+sel;
     if(s==='wait'){body.innerHTML=`<div class="lq-wait">⏳ 아직 열리지 않았어요. 선생님 안내를 기다려 주세요!</div>`;return;}
     if(s==='closed'){
@@ -1287,7 +1296,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
       this.disabled=true;this.textContent='보내는 중…';
       const r=await sb.from('comments').insert({board:'gh_lq',text:JSON.stringify(payload)});
       if(r.error){this.disabled=false;this.textContent='📮 보내기';err.textContent='전송이 안 됐어요. 다시 눌러 주세요.';return;}
-      const sv=lsGet('lqSent',{});sv[round+'_'+q]=val;lsSet('lqSent',sv);drawn='';render();};
+      const sv=lsGet('lqSent',{});sv[round+'_'+q]=val;lsSet('lqSent',sv);body.dataset.k='';render();};
   }
   async function load(){if(!sb)return render();
     const res=await sb.from('comments').select('text,created_at').eq('board','gh_lq_ctl').order('created_at',{ascending:false}).limit(60);
@@ -1296,7 +1305,8 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
     if(!rows.length||rows[0].s==='reset'){round=null;S={};sel=null;lastOpen=null;drawn='';render();return;}
     if(rows[0].r!==round){round=rows[0].r;sel=null;lastOpen=null;}
     const ns={};rows.forEach(c=>{if(c.r===round&&!(c.q in ns))ns[c.q]=c.s;});S=ns;
-    const op=Object.keys(S).filter(q=>S[q]==='open').map(Number);const cur=op.length?Math.max(...op):null;
+    if(S[6]==='open'&&aiSeen!==round){aiSeen=round;aiBox.open=true;}
+    const op=Object.keys(S).filter(q=>S[q]==='open'&&+q!==6).map(Number);const cur=op.length?Math.max(...op):null;
     if(cur&&cur!==lastOpen){sel=cur;lastOpen=cur;drawn='';}
     render();}
   load();setInterval(load,2500);
