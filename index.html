@@ -292,6 +292,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <span class="tabsep">자료실</span>
     <button class="tab" data-goto="basic">🧭 AI 기본·가이드 학습</button>
     <button class="tab" data-goto="s9">💬 일상 프롬프트</button>
+    <button class="tab" data-goto="canvas">🧩 캔버스 공부 앱</button>
     <button class="tab" data-goto="img">📷 이미지 프롬프트</button>
     <button class="tab" data-goto="gift">🎁 선물</button>
     <button class="tab" data-goto="share">📢 공유·QR</button>
@@ -364,6 +365,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div class="libgrid">
       <a data-goto="basic"><b>🧭 AI 기본·가이드 학습</b><span>정확하게 쓰는 설정 · 학년별 공부</span></a>
       <a data-goto="s9"><b>💬 일상 프롬프트</b><span>자녀·교육 · 가족·생활</span></a>
+      <a data-goto="canvas"><b>🧩 캔버스 공부 앱</b><span>급할 때 만드는 아이 맞춤 퀴즈</span></a>
       <a data-goto="img"><b>📷 이미지 프롬프트</b><span>피규어 · 프로필 사진</span></a>
     </div>
   </div>
@@ -400,15 +402,36 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   </div>
 
   <div class="card quiz" data-quiz>
-    <span class="tag">신조어 퀴즈</span>
-    <p class="q">요즘 10대가 쓰는 ‘아자스’는 무슨 뜻일까요?</p>
-    <div class="opts">
-      <button class="opt">① 아자아자 파이팅</button>
-      <button class="opt" data-right>② 고맙습니다</button>
-      <button class="opt">③ 아, 잘 자</button>
-    </div>
-    <div class="reveal">정답 ② 일본어 ‘아리가토 고자이마스’의 줄임말이에요.<br>함께 알아 두면 좋은 말: <b>밤티</b>(못생겼거나 별로) · <b>야르</b>(신날 때) · <b>샤갈</b>(어이없고 당황스러울 때)</div>
+    <span class="tag">신조어 퀴즈 1/5</span>
+    <p class="q">‘아자스’는 무슨 뜻일까요?</p>
+    <div class="opts"><button class="opt">① 아자아자 파이팅</button><button class="opt" data-right>② 고맙습니다</button><button class="opt">③ 아, 잘 자</button></div>
+    <div class="reveal">정답 ② 일본어 ‘아리가토 고자이마스’의 줄임말이에요.</div>
   </div>
+  <div class="card quiz" data-quiz>
+    <span class="tag">신조어 퀴즈 2/5</span>
+    <p class="q">‘밤티’는 무슨 뜻일까요?</p>
+    <div class="opts"><button class="opt">① 밤에 먹는 티</button><button class="opt" data-right>② 못생겼거나 별로인 것</button><button class="opt">③ 밤새 티 내기</button></div>
+    <div class="reveal">정답 ② 온라인 게임 이용자의 별명에서 시작된 말이라고 해요.</div>
+  </div>
+  <div class="card quiz" data-quiz>
+    <span class="tag">신조어 퀴즈 3/5</span>
+    <p class="q">‘샤갈’은 언제 쓸까요?</p>
+    <div class="opts"><button class="opt">① 화가 이야기할 때</button><button class="opt" data-right>② 어이없고 당황스러울 때</button><button class="opt">③ 샤워하러 갈 때</button></div>
+    <div class="reveal">정답 ② 어이없고 당황스러울 때 쓰는 말이에요.</div>
+  </div>
+  <div class="card quiz" data-quiz>
+    <span class="tag">신조어 퀴즈 4/5</span>
+    <p class="q">‘점메추’는 무슨 뜻일까요?</p>
+    <div class="opts"><button class="opt" data-right>① 점심 메뉴 추천해 줘</button><button class="opt">② 점점 메롱 추가</button><button class="opt">③ 점수 메기기 추첨</button></div>
+    <div class="reveal">정답 ① 네 글자로 “오늘 점심 뭐 먹지?”를 끝내요.</div>
+  </div>
+  <div class="card quiz" data-quiz>
+    <span class="tag">신조어 퀴즈 5/5</span>
+    <p class="q">‘롬곡웊눞’, 거꾸로 돌려 읽어 보세요!</p>
+    <div class="opts"><button class="opt" data-right>① 폭풍 눈물</button><button class="opt">② 롬곡 노래</button><button class="opt">③ 웃픈 눈빛</button></div>
+    <div class="reveal">정답 ① ‘폭풍 눈물’을 뒤집어 쓴 말이에요. 글자 모양을 바꿔 쓰는 ‘야민정음’이라고 해요.</div>
+  </div>
+  <p class="small">덤: 신날 때는 <b>야르!</b> 미국 아이들은 뜻 없이 “6-7(식스 세븐)”을 외친대요. 오늘 저녁 “샤갈이 무슨 뜻이야?” 하고 아이에게 물어보세요. 신나서 알려 줄 거예요.</p>
 
   <div class="card poll" data-poll="gh_poll_profile">
     <span class="tag">실시간 투표</span>
@@ -854,6 +877,25 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
         <div class="pcard"><div class="ptitle">취미 시작하기</div><div class="pdesc">💡 가볍게 취미를 시작하고 싶을 때</div><pre class="ptext">나는 [그림/글쓰기/사진/요리/정원 등] 취미를 [기간] 동안 가볍게 해보고 싶습니다. 현재 가진 도구는 [도구], 경험은 [수준], 주당 가능한 시간은 [시간]입니다. 결과물을 완벽하게 만드는 대신 매주 하나씩 완성하는 작은 프로젝트 4개를 난이도 순으로 제안해 주세요.</pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
         <div class="pcard"><div class="ptitle">생활에서 바꾸고 싶은 것 찾기</div><div class="pdesc">💡 막연히 뭔가 바꾸고 싶을 때</div><pre class="ptext">나는 요즘 내 생활에서 뭔가를 바꾸고 싶다는 생각은 있는데, 정확히 무엇을 바꾸고 싶은지는 모르겠어. 해결책을 바로 제안하지 말고 나를 인터뷰해 줘. 최근 생활, 일, 관계, 시간 사용, 즐거움, 스트레스 등을 살펴볼 수 있도록 한 번에 한 가지씩 질문해 줘. 내 대답을 바탕으로 질문을 이어가고, 마지막에는 - 내가 현재 만족하는 것 - 내가 불편하게 느끼는 것 - 사실은 바꾸고 싶은 것 - 지금 가장 먼저 생각해 볼 한 가지 를 정리해 줘. 내 대신 결론을 내리지는 마.</pre><button class="copy" type="button">📋 프롬프트 복사</button></div></div></details>
   </section>
+
+<section class="screen" data-screen="canvas">
+  <div class="sec-title"><span class="no">🧩</span><h2>캔버스로 만드는 엄마표 맞춤 공부 앱</h2></div>
+  <p class="lead">밤 10시, “엄마 내일 단어 시험이야!” 할 때. 코딩을 몰라도 말로 설명하면 우리 아이만을 위한 퀴즈 앱이 1~2분 만에 생겨요.</p>
+  <div class="card">
+    <h3>켜는 법</h3>
+    <ol class="clean"><li>제미나이 앱 입력창 아래 <b>＋</b> 또는 <b>도구</b> → <b>Canvas</b></li><li>아래 프롬프트를 복사해 [대괄호]만 우리 아이에 맞게 바꾸고 보내기</li><li>완성된 앱을 직접 풀어 보고, <b>공유</b>를 눌러 링크를 아이에게 보내기</li></ol>
+    <p class="small">무료 계정에서도 쓸 수 있어요. 만 18세 미만 계정은 일부 기능이 제한된다는 안내가 있으니, 앱은 부모 계정으로 만들고 링크만 아이에게 보내 주세요.</p>
+  </div>
+  <div class="card pine"><h3>여기서도 H-A-H</h3><p>어떤 단어를 연습할지는 시험 범위를 아는 <b style="color:var(--gold2)">부모가 고르고</b>, 앱은 <b style="color:var(--gold2)">AI가 만들고</b>, 틀린 단어는 <b style="color:var(--gold2)">옆에서 함께</b> 한 번 더 읽어 줘요.</p></div>
+  <div class="card"><h3>바로 쓰는 프롬프트</h3>
+<div class="pcard"><div class="ph">영어 단어 뜻 맞히기 퀴즈</div><pre class="ptext">초등학교 [4]학년 아이가 내일 영어 단어 시험을 봐. 아래 단어 10개로 뜻 맞히기 퀴즈 앱을 만들어 줘. 틀리면 바로 정답을 보여 주지 말고 힌트를 한 번 주고, 다 맞히면 칭찬 화면이 나오게 해 줘. 아이가 좋아하는 [공룡] 캐릭터가 응원해 주면 좋겠어.
+단어: [apple, library, weather, kitchen, borrow, decide, island, journey, quiet, village]</pre><button class="copy">📋 프롬프트 복사</button></div>
+<div class="pcard"><div class="ph">교과서·단어장 사진으로 퀴즈</div><pre class="ptext">(교과서나 단어장 사진을 올린 뒤) 이 사진 속 내용으로 [초등 5학년] 아이가 풀 수 있는 퀴즈 10문제를 앱으로 만들어 줘. 객관식으로 하고, 틀린 문제는 마지막에 다시 풀 수 있게 해 줘.</pre><button class="copy">📋 프롬프트 복사</button></div>
+<div class="pcard"><div class="ph">구구단 게임</div><pre class="ptext">초등 [2]학년 아이가 [7단, 8단]을 연습할 수 있는 구구단 게임을 만들어 줘. 제한 시간 안에 맞히면 별을 모으고, 틀린 문제는 다시 나오게 해 줘. 화면은 크고 알록달록하게.</pre><button class="copy">📋 프롬프트 복사</button></div>
+<div class="pcard"><div class="ph">역사 연표 순서 맞히기</div><pre class="ptext">[중학교 2학년] 역사 시험 범위인 [조선 후기 주요 사건] 8개를 시대 순서대로 끌어다 놓는 게임을 만들어 줘. 다 맞히면 각 사건을 한 줄로 설명해 줘. 사건 연도는 정확하게 확인해서 넣어 줘.</pre><button class="copy">📋 프롬프트 복사</button></div>
+<div class="pcard"><div class="ph">한자·사자성어 카드</div><pre class="ptext">[초등 6학년] 아이가 [사자성어 10개]를 외울 수 있게 앞면은 사자성어, 뒷면은 뜻과 예문이 나오는 뒤집기 카드 앱을 만들어 줘. 다 외운 카드는 따로 표시할 수 있게 해 줘.</pre><button class="copy">📋 프롬프트 복사</button></div>
+  </div>
+</section>
 
 <section class="screen pj" data-screen="img">
     <h2 class="s">📷 이미지 프롬프트</h2>
