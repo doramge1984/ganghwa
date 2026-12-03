@@ -266,6 +266,83 @@ body.phone .hero h1{font-size:1.4rem;margin:.55rem 0 .3rem}
 body.phone .hero p.sub,body.phone .hero .orn{display:none}
 body.phone .meta{margin-top:.4rem;font-size:.74rem}
 body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:center}
+
+/* 인사카드 조립기 v4 */
+.kb-in{margin-bottom:.4rem}
+.kb-g{margin:.9rem 0 .2rem}
+.kb-g h5{margin:0 0 .35rem;font-size:.92rem;font-weight:800;color:var(--pine,#0e2a22)}
+.kb-g h5 em{font-style:normal;font-size:.72rem;font-weight:600;color:#8a7f6a;margin-left:.3rem}
+.kb .chip{cursor:pointer;font-family:inherit}
+.kb .chip .tip{font-size:.66rem;font-weight:700;opacity:.75;margin-left:.3rem}
+.kb .chips.wide .chip{text-align:left;border-radius:12px;width:100%}
+.kb details.more{margin-top:1rem;border:1px dashed #e3cf9f;border-radius:12px;padding:.5rem .8rem;background:#fffdf7}
+.kb details.more summary{cursor:pointer;font-weight:800;font-size:.9rem;color:var(--wine)}
+.kb details.more summary span{font-weight:500;font-size:.72rem;color:#8a7f6a;margin-left:.3rem}
+.kb-free{margin-top:.4rem}
+.kb-hint{margin:.25rem 0 0}
+.kb-att{background:#f4ecda;border:1px solid #e3cf9f;border-radius:10px;padding:.55rem .8rem;margin:.4rem 0;font-size:.85rem}
+#kOut .ptext .pk{color:var(--wine);font-weight:700;transition:background .45s,box-shadow .45s}
+#kOut .ptext .pk.flash{background:rgba(255,201,60,.4);box-shadow:0 0 0 3px rgba(255,201,60,.4);border-radius:4px}
+#kOut .pcard{margin-bottom:.6rem}
+
+/* 실시간 신조어 퀴즈 */
+.lq{border:2px solid var(--wine)}
+.lq summary{cursor:pointer;list-style:none;font-weight:800;font-size:1.1rem;color:var(--wine)}
+.lq summary::-webkit-details-marker{display:none}
+.lq-sub{font-size:.75rem;font-weight:700;color:#8a7f6a;margin-left:.4rem}
+.lq[open] .lq-sub{display:none}
+.lq-live-dot{float:right;font-size:.75rem;color:#fff;background:#b3262e;border-radius:999px;padding:.15rem .55rem;animation:lqblink 1.2s infinite}
+@keyframes lqblink{50%{opacity:.45}}
+.lq-in{margin-top:.6rem}
+.lq-gift{margin:.1rem 0 .5rem}
+.lq-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.8rem 0 .2rem}
+.lq-n{font-family:inherit;border:1.5px solid #e3cf9f;background:#f6f0e2;border-radius:12px;padding:.45rem .2rem;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#8a7f6a}
+.lq-n b{font-size:.95rem}.lq-n small{font-size:.7rem}
+.lq-n.open{background:#fff;border-color:#b3262e;color:#b3262e;animation:fpglow 2s infinite}
+.lq-n.open.sent{border-color:#1d6b4f;color:#1d6b4f;animation:none}
+.lq-n.closed{background:#efe6d2;color:#6b6f69}
+.lq-n.sel{outline:3px solid rgba(179,38,46,.35);outline-offset:1px}
+.lq-body{margin-top:.7rem}
+.lq-wait{background:#f4ecda;border-radius:10px;padding:.7rem .9rem;font-size:.9rem}
+.lq-q{font-size:1.15rem;font-weight:800;margin:.2rem 0 .6rem}
+.lq-q small{display:block;font-size:.75rem;color:var(--wine);font-weight:700}
+.lq-opts{display:flex;flex-direction:column;gap:.45rem}
+.lq-opt{font-family:inherit;text-align:left;font-size:1rem;padding:.75rem .9rem;border-radius:12px;border:1.5px solid #e3cf9f;background:#fffaf0;cursor:pointer}
+.lq-opt.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.lq-send{margin-top:.7rem;width:100%;font-size:1.05rem;padding:.85rem}
+.lq-done{background:#e5f4e4;border-radius:10px;padding:.7rem .9rem;font-weight:700}
+.lq-closed{background:#efe6d2;border-radius:10px;padding:.7rem .9rem}
+.ngate{position:fixed;inset:0;z-index:9999;background:rgba(14,42,34,.88);display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.ngate[hidden]{display:none}
+.nbox{background:#fffaf0;border-radius:20px;padding:1.6rem 1.3rem;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.nbox .nico{font-size:2.6rem}
+.nbox h3{margin:.3rem 0 .4rem;font-size:1.15rem}
+.nbox .field{margin:.8rem 0 .6rem;text-align:center;font-size:1.1rem}
+.nbox .btn{width:100%;padding:.85rem;font-size:1.05rem}
+.nskip{margin-top:.8rem;background:none;border:0;color:#8a7f6a;font-size:.8rem;text-decoration:underline;cursor:pointer;font-family:inherit}
+.lq-text{margin-top:.2rem}
+.fp{margin-top:2.6rem;position:relative;overflow:hidden;border:1.5px solid rgba(179,38,46,.45);background:linear-gradient(110deg,#fff6f4 0%,#fff6f4 35%,#fbdcd8 50%,#fff6f4 65%,#fff6f4 100%);background-size:250% 100%;animation:fpshine 3.2s ease-in-out infinite,fpglow 2.4s ease-in-out infinite}
+@keyframes fpshine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@keyframes fpglow{0%,100%{box-shadow:0 2px 10px rgba(179,38,46,.10)}50%{box-shadow:0 2px 22px rgba(179,38,46,.32)}}
+.fp[open]{animation:fpglow 2.4s ease-in-out infinite;background:#fff8f6}
+.adg{margin:3rem 0;background:linear-gradient(160deg,#f1f8f3 0%,#e3f1e7 100%);border:1.5px solid rgba(29,107,79,.35);box-shadow:0 4px 18px rgba(29,107,79,.10)}
+.adg .tag{background:rgba(29,107,79,.12);color:#1d6b4f;border-color:rgba(29,107,79,.35)}
+.adg h3{color:#1d5a42}
+.adg .links a{border-color:#1d6b4f;color:#1d6b4f}
+.fp summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:none;color:#b3262e}
+.fp summary::-webkit-details-marker{display:none}
+.fp-open{font-size:.75rem;font-weight:700;color:var(--wine);margin-left:.4rem}
+.fp[open] .fp-open{display:none}
+.fp-body{margin-top:.7rem}
+.fp .chip{cursor:pointer;font-family:inherit;font-size:.85rem;padding:.45rem .85rem}
+.fp-topic .chip.on{background:var(--pine);border-color:var(--pine)}
+.fp-key{margin-top:.2rem}
+.fp .ptext.flash{animation:fpflash .6s}
+@keyframes fpflash{0%{background:#fff3c4}100%{background:inherit}}
+.vsbox{background:#f4ecda;border-radius:12px;padding:.6rem .9rem;margin:.6rem 0}
+.vsbox p{margin:.2rem 0}
+.vsbox .small{text-decoration:line-through;opacity:.7}
+.lq-err{color:var(--wine);font-size:.85rem;margin-top:.4rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -274,11 +351,11 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 <header class="hero">
   <div class="snow" id="snow"></div>
   <div class="inner">
-    <span class="eyebrow">2026 인천 학부모 아카데미 · 강화</span>
+    <span class="eyebrow">인천광역시교육청 · 2026 AI시대 자녀교육을 위한 학부모 아카데미</span>
     <h1>AI시대,<br>우리 아이 <em>마음 읽는</em> 부모 되기</h1>
     <div class="orn">✦</div>
     <p class="sub">완벽한 부모가 되자는 게 아니에요.<br>AI를 조금 이해하고, 아이와 한 번 더 대화하기 위한 두 시간입니다.</p>
-    <div class="meta"><span>12.15(화) 10:00~12:00</span><span>아트팩토리참기름 카페</span><span>강사 이애진 · FlowDX</span></div>
+    <div class="meta"><span>12.15(화) 10:00~12:00</span><span>강사 이애진 · FlowDX</span></div>
   </div>
 </header>
 
@@ -332,10 +409,10 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 
   <div class="card">
     <h3>📲 앱 먼저 설치해 주세요</h3>
-    <p class="small">오늘 실습은 휴대폰으로 해요. 카페 와이파이가 느리면 데이터를 켜 주세요.</p>
+    <p class="small">오늘 실습은 휴대폰으로 해요. 카페 와이파이가 느리면 데이터를 켜 주세요. 버튼을 누르면 설치 페이지로 연결됩니다. <b>안드로이드</b>는 구글 플레이, <b>아이폰</b>은 앱스토어로 열려요.</p>
     <div class="grid2">
-      <div><b>제미나이</b> <span class="small">질문하는 AI 실습</span><div class="links"><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.bard" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/google-gemini/id6477489729" target="_blank" rel="noopener">아이폰</a></div></div>
-      <div><b>챗GPT</b> <span class="small">크리스마스 카드 만들기</span><div class="links"><a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/chatgpt/id6448311069" target="_blank" rel="noopener">아이폰</a></div></div>
+      <div><b>제미나이</b> <span class="small">질문하는 AI 실습 · 카드 만들기</span><div class="links"><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.bard" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/google-gemini/id6477489729" target="_blank" rel="noopener">아이폰</a></div></div>
+      <div><b>챗GPT</b> <span class="small">공부 모드 · 카드 만들기 (로그인 필요)</span><div class="links"><a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/chatgpt/id6448311069" target="_blank" rel="noopener">아이폰</a></div></div>
       <div><b>클로드</b> <span class="small">집에서 써 보기</span><div class="links"><a href="https://play.google.com/store/apps/details?id=com.anthropic.claude" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/claude-by-anthropic/id6473753684" target="_blank" rel="noopener">아이폰</a></div></div>
     </div>
   </div>
@@ -391,75 +468,54 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   <div class="sec-title"><span class="no">01</span><h2>“엄마는 몰라!” 디지털 세대 우리 아이와 통하는 법</h2></div>
   <p class="lead">우리 아이 세계를 정말 모르고 있었는지, 가볍게 확인해 봐요. 혼내기 전에 묻는 부모가 되는 게 오늘의 목표예요.</p>
 
-  <div class="card wine">
-    <span class="tag" style="background:rgba(255,255,255,.12);color:var(--gold2);border-color:rgba(226,200,143,.5)">지금 가장 뜨거운 뉴스</span>
-    <h3>수능 AI 컨닝 사태, 평가의 갈 길을 묻다</h3>
+  <details class="card lq" id="lq">
+    <summary>📮 실시간 퀴즈 <span class="lq-sub">눌러서 참여하기</span><span class="lq-live-dot" id="lqDot" hidden>● 진행 중</span></summary>
+    <div class="lq-in">
+      <p class="small lq-gift">문제마다 정답자 중 추첨으로 선물을 드려요 🎁</p>
+      <label class="fl" for="lqNick">내 닉네임</label>
+      <input class="field" id="lqNick" maxlength="12" placeholder="예) 하준맘, 산타아빠">
+      <div class="lq-nums" id="lqNums"></div>
+      <div id="lqBody" class="lq-body"></div>
+    </div>
+  </details>
+
+  <details class="card fp" id="fp">
+    <summary>✨ 프롬프트 활용법 (RAG) <span class="fp-open">눌러서 열기</span></summary>
+    <div class="fp-body">
+      <div class="chips fp-topic"><button type="button" class="chip on" data-t="0">💬 신조어</button><button type="button" class="chip" data-t="1">🎭 공연</button><button type="button" class="chip" data-t="2">📍 장소</button><button type="button" class="chip" data-t="3">🧳 여행</button></div>
+      <div class="chips fp-key"><button type="button" class="chip" data-k="m6">최근 6개월간</button><button type="button" class="chip" data-k="d">2026년 12월 기준</button><button type="button" class="chip" data-k="s">최신 정보를 검색해서</button><button type="button" class="chip" data-k="src">출처 링크와 함께</button></div>
+      <div class="pcard"><pre class="ptext" id="fpOut"></pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
+    </div>
+  </details>
+
+  <div class="card adg">
+    <span class="tag">🛡 광고 차단, 지금 바로 해 두세요</span>
+    <h3>PC 크롬·엣지에서는 애드가드</h3>
     <ul class="clean">
-      <li>2026년 11월, 세무사 시험 수석 합격자가 <b>AI를 이용한 부정행위</b>를 인정했어요.</li>
-      <li>수능을 앞두고 ‘수능을 미뤄 달라’는 요구까지 나왔고, 정부는 AI 안경을 반입 금지 물품으로 정하고 감독관을 8,400여 명 더 배치했어요.</li>
-      <li>수능 다음 날 공개된 실험에서는 AI가 <b>3분도 안 걸려 만점</b>에 해당하는 점수를 받았어요.</li>
+      <li><b>크롬</b>: 크롬 웹 스토어에서 AdGuard 검색 → <b>[Chrome에 추가]</b> → <b>[확장 프로그램 추가]</b></li>
+      <li><b>엣지</b>: Edge 추가 기능에서 AdGuard 검색 → <b>[받기]</b> → 설치 확인</li>
     </ul>
-    <p class="serif" style="color:#fff;font-weight:700;margin-top:.6rem">AI가 3분 만에 만점을 받는 시대, 우리 아이는 무엇을 배우고 무엇으로 평가받아야 할까요?</p>
-    <p class="src" style="color:#f2dfd5">출처: <a style="color:var(--gold2)" href="https://www.segye.com/newsView/20261116506400" target="_blank" rel="noopener">세계일보 11.16</a> · <a style="color:var(--gold2)" href="https://zdnet.co.kr/view?no=20261118105248" target="_blank" rel="noopener">지디넷코리아 11.18</a> · <a style="color:var(--gold2)" href="https://www.topstarnews.net/news/articleView.html?idxno=16281096" target="_blank" rel="noopener">톱스타뉴스 11.20</a></p>
+    <div class="links"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div>
+    <h3 style="margin-top:1rem">휴대폰에서는 브레이브 앱</h3>
+    <p>“광고 안 나오는 앱 있는데 써 볼래?” 막는 대신 권하면 아이도 스스로 옮겨 가요.</p>
+    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">아이폰</a></div>
   </div>
 
-  <div class="card quiz" data-quiz>
-    <span class="tag">신조어 퀴즈 1/5</span>
-    <p class="q">‘아자스’는 무슨 뜻일까요?</p>
-    <div class="opts"><button class="opt">① 아자아자 파이팅</button><button class="opt" data-right>② 고맙습니다</button><button class="opt">③ 아, 잘 자</button></div>
-    <div class="reveal">정답 ② 일본어 ‘아리가토 고자이마스’의 줄임말이에요.</div>
+  <div class="sec-title"><span class="no">✦</span><h2>우리 집에는 AI 규칙이 있나요?</h2></div>
+  <div class="flips">
+    <div class="flip"><div class="in"><div class="f"><small>퀴즈</small>보호자가 AI 이용을 안다는 청소년은 83.1%. 그럼 보호자와 이용 규칙을 함께 정한 청소년은?</div><div class="b"><small>정답</small><span class="big" style="color:var(--gold2)">2.5%</span>알고는 있는데, 대화는 안 하고 있어요.</div></div></div>
   </div>
-  <div class="card quiz" data-quiz>
-    <span class="tag">신조어 퀴즈 2/5</span>
-    <p class="q">‘밤티’는 무슨 뜻일까요?</p>
-    <div class="opts"><button class="opt">① 밤에 먹는 티</button><button class="opt" data-right>② 못생겼거나 별로인 것</button><button class="opt">③ 밤새 티 내기</button></div>
-    <div class="reveal">정답 ② 온라인 게임 이용자의 별명에서 시작된 말이라고 해요.</div>
+
+  <div class="card pine">
+    <h3>AI보다 우리 아이를 더 잘 아는 사람, 바로 여러분입니다</h3>
+    <p>막을 수 없다면, <b>함께 쓰는 법</b>을 정하자. 인천교육청 읽걷쓰AI의 <b>H-A-H</b>: 내가 먼저 생각하고(Human) → AI와 대화하고(AI) → 다시 내가 판단한다(Human).</p>
   </div>
-  <div class="card quiz" data-quiz>
-    <span class="tag">신조어 퀴즈 3/5</span>
-    <p class="q">‘샤갈’은 언제 쓸까요?</p>
-    <div class="opts"><button class="opt">① 화가 이야기할 때</button><button class="opt" data-right>② 어이없고 당황스러울 때</button><button class="opt">③ 샤워하러 갈 때</button></div>
-    <div class="reveal">정답 ② 어이없고 당황스러울 때 쓰는 말이에요.</div>
-  </div>
-  <div class="card quiz" data-quiz>
-    <span class="tag">신조어 퀴즈 4/5</span>
-    <p class="q">‘점메추’는 무슨 뜻일까요?</p>
-    <div class="opts"><button class="opt" data-right>① 점심 메뉴 추천해 줘</button><button class="opt">② 점점 메롱 추가</button><button class="opt">③ 점수 메기기 추첨</button></div>
-    <div class="reveal">정답 ① 네 글자로 “오늘 점심 뭐 먹지?”를 끝내요.</div>
-  </div>
-  <div class="card quiz" data-quiz>
-    <span class="tag">신조어 퀴즈 5/5</span>
-    <p class="q">‘롬곡웊눞’, 거꾸로 돌려 읽어 보세요!</p>
-    <div class="opts"><button class="opt" data-right>① 폭풍 눈물</button><button class="opt">② 롬곡 노래</button><button class="opt">③ 웃픈 눈빛</button></div>
-    <div class="reveal">정답 ① ‘폭풍 눈물’을 뒤집어 쓴 말이에요. 글자 모양을 바꿔 쓰는 ‘야민정음’이라고 해요.</div>
-  </div>
-  <p class="small">덤: 신날 때는 <b>야르!</b> 미국 아이들은 뜻 없이 “6-7(식스 세븐)”을 외친대요. 오늘 저녁 “샤갈이 무슨 뜻이야?” 하고 아이에게 물어보세요. 신나서 알려 줄 거예요.</p>
 
   <div class="card poll" data-poll="gh_poll_profile">
     <span class="tag">실시간 투표</span>
     <h3>여러분의 카톡 프로필 사진은?</h3>
     <div class="opts-poll" data-options="가족사진|내 사진(셀카)|풍경 등 얼굴 없는 사진|기본 프사|AI로 만든 사진"></div>
     <p class="small">오늘 마지막엔 모두 AI로 만든 크리스마스 카드를 하나씩 들고 가실 거예요.</p>
-  </div>
-
-  <div class="sec-title"><span class="no">✦</span><h2>우리 아이 AI 세계 맞히기</h2></div>
-  <div class="flips">
-    <div class="flip"><div class="in"><div class="f"><small>Q1</small>청소년(10~19세) 10명 중 몇 명이 스마트폰 과의존 위험군일까요?</div><div class="b"><small>정답</small><span class="big" style="color:var(--gold2)">43%</span>중학생은 47.6%, 유아동(3~9세)도 26%예요.</div></div></div>
-    <div class="flip"><div class="in"><div class="f"><small>Q2</small>만 14세 이상 청소년 중 AI 챗봇을 써 본 비율은?</div><div class="b"><small>정답</small><span class="big" style="color:var(--gold2)">94.4%</span>안 쓰는 아이를 찾기가 더 어려워요.</div></div></div>
-    <div class="flip"><div class="in"><div class="f"><small>Q3</small>이 앱 이름, 들어 보셨나요? <b>“제타”</b></div><div class="b"><small>공개</small>AI 캐릭터와 대화하며 이야기를 만드는 앱. 1인당 이용 시간이 챗GPT의 7.5배, 청소년 이용자 38만 명이에요.</div></div></div>
-    <div class="flip"><div class="in"><div class="f"><small>Q4</small>보호자가 AI 이용을 안다는 청소년은 83.1%. 그럼 보호자와 이용 규칙을 함께 정한 청소년은?</div><div class="b"><small>정답</small><span class="big" style="color:var(--gold2)">2.5%</span>알고는 있는데, 대화는 안 하고 있어요.</div></div></div>
-  </div>
-  <p class="src">카드를 누르면 정답이 보여요. 출처: 과기정통부·NIA 2025 스마트폰 과의존 실태조사, 초록우산 2026 아동·청소년 조사(머니투데이), 한국보건사회연구원 조사(보건복지부 2026.10 발표), YTN·프레시안 보도</p>
-
-  <div class="card">
-    <span class="tag">제타가 뭐예요?</span>
-    <p>‘이루다’를 만든 국내 회사의 <b>AI 캐릭터 채팅 앱</b>이에요. 웹툰·드라마 속 인물이나 내가 만든 캐릭터와 실시간으로 이야기를 만들어 가며 대화해요.</p>
-    <ul class="clean">
-      <li>앱 마켓에서는 12세 이용가인데 나이 확인이 허술해, 선정적인 대화 문제가 국회와 언론에서 지적됐어요.</li>
-      <li>회사는 청소년 이용을 하루 3시간, 결제 월 10만 원으로 제한하겠다고 밝혔어요.</li>
-      <li>미국의 비슷한 앱 ‘캐릭터AI’는 2025년 11월부터 18세 미만의 자유 대화를 아예 막았어요.</li>
-    </ul>
-    <p class="small">혼내기 전에 먼저 물어보세요. “그 캐릭터는 어떤 성격이야? 나도 궁금하다.”</p>
   </div>
 
   <div class="sec-title"><span class="no">✦</span><h2>아이들은 왜 AI에 마음을 열까?</h2></div>
@@ -503,17 +559,10 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <p class="small">평소에 하던 말(“숙제 했어?”, “폰 좀 그만 봐”)을 건네 보고, 아이 입장이 된 AI의 반응으로 내 말투를 돌아봐요.</p>
   </div>
 
-  <div class="sec-title"><span class="no">✦</span><h2>우리 가슴에 손을 얹어 봅시다</h2></div>
-  <div class="card poll" data-poll="gh_poll_app">
-    <span class="tag">실시간 투표</span>
-    <h3>하루에 가장 많이 쓰는 앱은?</h3>
-    <div class="opts-poll" data-options="유튜브·넷플릭스 등 영상|카카오톡·SNS|네이버·구글 검색|게임"></div>
-  </div>
-  <div class="card poll" data-poll="gh_poll_days">
-    <span class="tag">실시간 투표</span>
-    <h3>내일부터 스마트폰 없이 살아야 한다면, 며칠 버틸 수 있을까요?</h3>
-    <div class="opts-poll" data-options="하루도 힘들다|3일 정도|일주일 이상|없어도 아무 지장 없다"></div>
-    <p class="small">부모가 스마트폰 고의존형이면 자녀의 78.6%도 고의존형이었다는 연구가 있어요.</p>
+  <div class="card wine">
+    <h3>법으로 막으면 될까요?</h3>
+    <p>호주는 2025년 12월부터 세계 처음으로 16세 미만의 SNS 계정을 막았어요. 그런데 3개월 뒤에도 이용률은 86%에서 81%로 거의 그대로였어요.</p>
+    <p>학교도 바뀌고(올해 3월부터 수업 중 휴대폰 사용 금지), 나라도 막아 보지만 <b style="color:var(--gold2)">마지막에 남는 건 집에서의 대화와 약속</b>이에요.</p>
   </div>
 
   <div class="card">
@@ -531,10 +580,29 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div class="result" id="checkResult">해당하는 항목을 눌러 보세요.</div>
   </div>
 
+  <div class="sec-title"><span class="no">✦</span><h2>우리 가슴에 손을 얹어 봅시다</h2></div>
+  <div class="card poll" data-poll="gh_poll_app">
+    <span class="tag">실시간 투표</span>
+    <h3>하루에 가장 많이 쓰는 앱은?</h3>
+    <div class="opts-poll" data-options="유튜브·넷플릭스 등 영상|카카오톡·SNS|네이버·구글 검색|게임"></div>
+  </div>
+  <div class="card poll" data-poll="gh_poll_days">
+    <span class="tag">실시간 투표</span>
+    <h3>내일부터 스마트폰 없이 살아야 한다면, 며칠 버틸 수 있을까요?</h3>
+    <div class="opts-poll" data-options="하루도 힘들다|3일 정도|일주일 이상|없어도 아무 지장 없다"></div>
+    <p class="small">부모가 스마트폰 고의존형이면 자녀의 78.6%도 고의존형이었다는 연구가 있어요.</p>
+  </div>
+
   <div class="card wine">
-    <h3>법으로 막으면 될까요?</h3>
-    <p>호주는 2025년 12월부터 세계 처음으로 16세 미만의 SNS 계정을 막았어요. 그런데 3개월 뒤에도 이용률은 86%에서 81%로 거의 그대로였어요.</p>
-    <p>학교도 바뀌고(올해 3월부터 수업 중 휴대폰 사용 금지), 나라도 막아 보지만 <b style="color:var(--gold2)">마지막에 남는 건 집에서의 대화와 약속</b>이에요.</p>
+    <span class="tag" style="background:rgba(255,255,255,.12);color:var(--gold2);border-color:rgba(226,200,143,.5)">지난달 뉴스</span>
+    <h3>수능 AI 컨닝 사태, 평가의 갈 길을 묻다</h3>
+    <ul class="clean">
+      <li>2026년 11월, 세무사 시험 수석 합격자가 <b>AI를 이용한 부정행위</b>를 인정했어요.</li>
+      <li>수능을 앞두고 ‘수능을 미뤄 달라’는 요구까지 나왔고, 정부는 AI 안경을 반입 금지 물품으로 정하고 감독관을 8,400여 명 더 배치했어요.</li>
+      <li>수능 다음 날 공개된 실험에서는 AI가 <b>3분도 안 걸려 만점</b>에 해당하는 점수를 받았어요.</li>
+    </ul>
+    <p class="serif" style="color:#fff;font-weight:700;margin-top:.6rem">AI가 3분 만에 만점을 받는 시대, 우리 아이는 무엇을 배우고 무엇으로 평가받아야 할까요?</p>
+    <p class="src" style="color:#f2dfd5">출처: <a style="color:var(--gold2)" href="https://www.segye.com/newsView/20261116506400" target="_blank" rel="noopener">세계일보 11.16</a> · <a style="color:var(--gold2)" href="https://zdnet.co.kr/view?no=20261118105248" target="_blank" rel="noopener">지디넷코리아 11.18</a> · <a style="color:var(--gold2)" href="https://www.topstarnews.net/news/articleView.html?idxno=16281096" target="_blank" rel="noopener">톱스타뉴스 11.20</a></p>
   </div>
 
   <div class="sec-title"><span class="no">✦</span><h2>대화를 여는 말</h2></div>
@@ -615,26 +683,34 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 
 <!-- ================= 크리스마스 카드 ================= -->
 <section class="screen" data-screen="card">
-  <div class="sec-title"><span class="no">🎄</span><h2>H-A-H 크리스마스 카드</h2></div>
-  <p class="lead">나를 닮은 캐릭터로, 우리 아이에게 주는 카드를 만들어요. 예쁜 그림은 AI가 그려도, 아이 마음을 아는 건 부모예요.</p>
+  <div class="sec-title"><span class="no">🎄</span><h2>H-A-H 인사카드 만들기</h2></div>
+  <p class="lead">사진 한 장으로 나를 닮은 캐릭터를 만들고, 맞춤 인사카드를 완성해요. 오늘은 우리 아이에게, 집에 가서는 부모님·선생님·친구에게도 보낼 수 있어요. 예쁜 그림은 AI가 그려도, 마음을 아는 건 나예요.</p>
+  <p class="small">‘나를 닮은 캐릭터 인사카드 제작 챗봇’이 묻던 질문을 버튼으로 옮겼어요. 기념일 → 받는 사람 → 인사말 → 스타일 → 옷 순서로 누르면 요청 문장이 완성돼요. 오늘은 크리스마스, 집에 가서는 설날·추석·생일·어버이날 카드도 만들어 보세요.</p>
 
   <ol class="steps">
-    <li><span class="hah">H</span><b>부모가 먼저</b> · 올해 아이에게 고마웠던 일이나 하고 싶은 말을 내 말로 적어요.
-      <label class="fl" for="cMsg">아이에게 하고 싶은 말</label>
-      <textarea class="field" id="cMsg" placeholder="예) 올해 동생 잘 챙겨 줘서 정말 고마워. 네가 있어서 우리 집이 따뜻해."></textarea>
-      <label class="fl" for="cWho">아이를 부르는 이름(별명)</label>
-      <input class="field" id="cWho" placeholder="예) 우리 강아지, 하준이">
-      <label class="fl" for="cLike">아이가 좋아하는 것</label>
-      <input class="field" id="cLike" placeholder="예) 공룡, 축구, 고양이, 아이돌">
-    </li>
-    <li><span class="hah">A</span><b>AI 활용</b> · 아래 버튼으로 카드 챗봇을 열고, 내 얼굴 정면 사진을 올린 뒤 완성된 요청 문장을 붙여 넣어요.
-      <div class="pcard"><div class="ph">완성된 요청 문장</div><pre class="ptext" id="cOut"></pre><button class="copy">📋 요청 문장 복사</button></div>
-      <div class="btnrow">
-        <a class="btn wine" href="https://chatgpt.com/g/g-6760928c812481919adc78834e43ef8d-nareul-dalmeun-kaerigteo-insakadeu-jejag-caesbos" target="_blank" rel="noopener">🎨 크리스마스 카드 만들러 가기</a>
+    <li><span class="hah">H</span><b>내가 먼저</b> · 버튼으로 카드를 조립하고, 인사말은 고르거나 <b>내 말로</b> 써요.
+      <div class="kb-in">
+        <label class="fl" for="kName">받는 사람 이름 <span class="small">(선택)</span></label>
+        <input class="field" id="kName" placeholder="예) 하준이, ○○○ 선생님, 사랑하는 엄마">
+        <label class="fl" for="kSign">서명</label>
+        <input class="field" id="kSign" placeholder="예) 사랑하는 엄마가, 이애진 올림">
+        <label class="fl" for="kKw">나를 표현하는 키워드 3~4개 <span class="small">(선택 · 쉼표로)</span></label>
+        <input class="field" id="kKw" placeholder="예) 포메라니안, 바이올린, 아이스 아메리카노, 여행">
       </div>
-      <p class="small">챗GPT 로그인이 필요해요. 챗봇이 묻는 질문이 있으면 그대로 답하면 돼요.</p>
+      <div id="kOpts" class="kb"></div>
     </li>
-    <li><span class="hah">H</span><b>부모가 마무리</b> · AI가 바꾼 문구가 내 마음과 맞는지 확인하고, 마지막 한 줄은 카드를 보낼 때 직접 메시지로 덧붙여요.</li>
+    <li><span class="hah">A</span><b>AI 활용</b> · 챗GPT나 제미나이를 열고 사진과 완성된 문장을 넣어요.
+      <div class="kb-att" id="kAtt"></div>
+      <p class="small">👆 위 버튼을 누르면 문장에서 <b style="color:var(--wine)">바뀐 부분</b>이 잠깐 반짝여요.</p>
+      <div id="kOut"></div>
+      <div class="btnrow">
+        <a class="btn wine" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 챗GPT 열기</a>
+        <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ 제미나이 열기</a>
+      </div>
+      <p class="small">입력창의 ＋ 버튼으로 사진을 올려요. 한쪽이 느리면 다른 쪽에 같은 문장을 넣으면 돼요. 챗GPT는 로그인이 필요해요.</p>
+      <div class="pcard"><div class="ph">글자가 깨지거나 틀렸을 때</div><pre class="ptext">카드 속 글자를 모두 빼고 그림만 다시 만들어 줘. 캐릭터와 배경은 그대로 유지해 줘.</pre><button class="copy">📋 복사</button></div>
+    </li>
+    <li><span class="hah">H</span><b>내가 마무리</b> · AI가 바꾼 문구가 내 마음과 맞는지 확인하고, 마지막 한 줄은 카드를 보낼 때 직접 메시지로 덧붙여요.</li>
   </ol>
 
   <div class="card">
@@ -648,7 +724,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   </div>
 
   <div class="card">
-    <h3>🧸 챗GPT 로그인이 어려우면: 제미나이로 크리스마스 3D 피규어</h3>
+    <h3>🧸 더 간단하게: 글자 없는 크리스마스 3D 피규어 (제미나이·챗GPT 모두 가능)</h3>
     <p class="small">제미나이에 내 사진을 올리고 붙여 넣으세요. [대괄호] 부분은 취향대로 바꿔요.</p>
     <div class="pcard"><div class="ph">나를 닮은 크리스마스 피규어</div>
 <pre class="ptext">업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 만들어 주세요. 얼굴 특징과 헤어스타일을 반영해 실제 인물을 알아볼 수 있게 해 주세요. 피규어는 [빨간 니트 스웨터에 산타 모자]를 쓰고 [리본 달린 선물 상자를 안고] 있으며, [따뜻하게 웃는] 표정입니다. 배경은 [트리 불빛이 반짝이는 아늑한 거실]이고, 부드러운 금빛 조명으로 고급스럽게 표현해 주세요. 실제 판매되는 장난감처럼 약간의 광택과 세부 묘사를 더해 주세요.</pre>
@@ -978,9 +1054,9 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <p class="small">유튜브 앱을 열면 광고가 다시 나오니 ‘유튜브는 브레이브로 보기’를 가족 약속으로 정하세요. 유튜브가 차단을 감지해 가끔 광고가 보일 수 있고, 댓글·라이브 속 홍보는 못 막아요.</p>
     <div class="links"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">아이폰</a></div></div></div></div>
   <div class="card"><div class="gift"><div class="ico">🛡️</div><div>
-    <h3>애드가드 · PC 크롬 광고 차단</h3>
-    <p>아이 노트북·PC의 크롬에 설치하면 웹 광고를 막아 줘요. 휴대폰 크롬 앱에는 설치할 수 없어요.</p>
-    <div class="links"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a></div></div></div></div>
+    <h3>애드가드 · PC 크롬·엣지 광고 차단</h3>
+    <p>아이 노트북·PC의 크롬이나 엣지에 설치하면 웹 광고를 막아 줘요. 크롬: [Chrome에 추가] → [확장 프로그램 추가] · 엣지: [받기] → 설치 확인. 휴대폰 크롬 앱에는 설치할 수 없어요.</p>
+    <div class="links"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div></div></div></div>
   <div class="card"><div class="gift"><div class="ico">📓</div><div>
     <h3>제미나이 노트북(옛 노트북LM) · 내 자료로 공부하기</h3>
     <p>교과서·PDF·필기 등 내 자료를 올리면 요약·질문답변·오디오 정리까지 해 줘요.</p>
@@ -1145,11 +1221,279 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   POLLS.push({id,load});load();
 });
 
-/* ===== 크리스마스 카드 요청 문장 ===== */
-(function(){const m=document.getElementById('cMsg'),w=document.getElementById('cWho'),l=document.getElementById('cLike'),out=document.getElementById('cOut');
-  function upd(){const who=w.value.trim()||'우리 아이';const like=l.value.trim()||'[아이가 좋아하는 것]';const msg=m.value.trim()||'[아이에게 하고 싶은 말]';
-    out.textContent=`내가 올린 사진 속 인물을 닮은 귀여운 캐릭터로 크리스마스 카드를 만들어 줘.\n받는 사람: ${who}\n아이가 좋아하는 것: ${like} (카드 그림에 자연스럽게 넣어 줘)\n카드에 넣을 문장: "${msg}"\n분위기: 깊은 초록과 금빛이 어우러진 따뜻하고 고급스러운 크리스마스\n글자가 깨질 것 같으면 글자는 빼고 그림만 만들어 줘.`;}
-  [m,w,l].forEach(x=>x.addEventListener('input',upd));upd();})();
+
+
+/* ===== 프롬프트 활용법 (최신성 키워드 버튼) ===== */
+(function(){var box=document.getElementById('fp');if(!box)return;
+ var B=['초등학생, 중학생, 고등학생이 많이 쓰는 신조어를 뜻과 예문과 함께 알려줘.',
+  '인천에서 초등학생과 볼 만한 크리스마스 공연을 날짜, 장소, 가격과 함께 알려줘.',
+  '아이와 갈 만한 인천의 실내 놀이 공간을 운영 시간, 휴무일과 함께 알려줘.',
+  '12월 마지막 주에 초등학생 아이와 갈 2박 3일 가족 여행 일정을 짜 줘.'];
+ var out=document.getElementById('fpOut'),topic=0;
+ function on(k){var b=box.querySelector('[data-k="'+k+'"]');return b&&b.classList.contains('on');}
+ function render(){var pre=[];if(on('d'))pre.push('2026년 12월 기준으로');if(on('m6'))pre.push('최근 6개월간');if(on('s'))pre.push('최신 정보를 검색해서');
+  var s=(pre.length?pre.join(' ')+' ':'')+B[topic]+(on('src')?' 출처 링크도 함께 달아 줘.':'');
+  out.textContent=s;out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');}
+ box.querySelectorAll('.fp-topic .chip').forEach(function(c){c.onclick=function(){box.querySelectorAll('.fp-topic .chip').forEach(function(x){x.classList.toggle('on',x===c)});topic=+c.dataset.t;render();};});
+ box.querySelectorAll('.fp-key .chip').forEach(function(c){c.onclick=function(){var was=c.classList.contains('on');if(c.dataset.k!=='src'){box.querySelectorAll('.fp-key .chip').forEach(function(x){if(x.dataset.k!=='src')x.classList.remove('on');});}c.classList.toggle('on',!was);render();};});
+ render();})();
+/* ===== 실시간 퀴즈 (웹PPT와 연결: board gh_lq_ctl / gh_lq) ===== */
+(function(){
+  const LQ=[
+    {k:'1',q:'‘아자스’는 무슨 뜻일까요?',o:['아자아자 파이팅','아, 잘 자','고맙습니다'],a:2,ex:'일본어 ‘아리가토 고자이마스’의 줄임말이에요.'},
+    {k:'2',q:'‘밤티’는 무슨 뜻일까요?',o:['못생겼거나 별로인 것','밤에 먹는 티','밤새 티 내기'],a:0,ex:'온라인 게임 이용자의 별명에서 시작된 말이라고 해요.'},
+    {k:'3',q:'‘샤갈’은 언제 쓸까요?',o:['화가 이야기할 때','어이없고 당황스러울 때','샤워하러 갈 때'],a:1,ex:'어이없고 당황스러울 때, 짜증 날 때 쓰는 말이에요.'},
+    {k:'4',q:'‘점메추’는 무슨 뜻일까요?',o:['점심 메뉴 추천해 줘','점점 메롱 추가','점수 메기기 추첨'],a:0,ex:'네 글자로 “오늘 점심 뭐 먹지?”를 끝내요. 저녁은 ‘저메추’!'},
+    {k:'🎁',q:'‘롬곡웊눞’은 무슨 뜻일까요?',text:1,ans:'폭풍 눈물',ex:'‘폭풍 눈물’을 뒤집어 쓴 말이에요. 글자 모양을 바꿔 쓰는 ‘야민정음’이라고 해요.'},
+    {k:'AI',q:'최신 AI는 언제까지의 데이터를 학습했을까요?',o:['지난달','3~5개월 전','6개월~1년 전','1~2년 전'],poll:1}
+  ];
+  const C='①②③④';
+  const box=document.getElementById('lq'),body=document.getElementById('lqBody'),nums=document.getElementById('lqNums'),nick=document.getElementById('lqNick'),dot=document.getElementById('lqDot');if(!box)return;
+  const dev=lsGet('lqDev',null)||('d'+Math.random().toString(36).slice(2,10));lsSet('lqDev',dev);
+  nick.value=lsGet('lqNick','');nick.addEventListener('input',()=>lsSet('lqNick',nick.value.trim()));
+  let round=null,S={},sel=null,lastOpen=null,choice=null,drawn='';
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const sentOf=q=>round?lsGet('lqSent',{})[round+'_'+q]:undefined;
+  function drawNums(){
+    nums.innerHTML=LQ.map((Q,i)=>{const q=i+1,s=S[q]||'wait',sent=sentOf(q)!=null;
+      const cls='lq-n '+(s==='open'?'open':s==='closed'?'closed':'wait')+(sel===q?' sel':'')+(sent?' sent':'');
+      const lab=Q.text?'보너스':Q.poll?'AI 퀴즈':Q.k+'번';
+      const st=s==='open'?(sent?'보냄 ✓':'참여하기'):s==='closed'?'마감':'대기';
+      return `<button type="button" class="${cls}" data-q="${q}"><b>${lab}</b><small>${st}</small></button>`;}).join('');
+    nums.querySelectorAll('.lq-n').forEach(b=>b.onclick=()=>{sel=+b.dataset.q;drawn='';render();});
+    dot.hidden=!Object.values(S).includes('open');}
+  function render(){drawNums();
+    if(!sb){body.innerHTML='<p class="lq-wait">인터넷 연결이 필요해요. 화면을 보고 손을 들어 참여해 주세요!</p>';return;}
+    if(!sel){body.innerHTML='';return;}
+    const Q=LQ[sel-1],s=S[sel]||'wait',sent=sentOf(sel);
+    const key=sel+'|'+s+'|'+(sent!=null)+'|'+round;if(key===drawn)return;drawn=key;choice=null;
+    const lab=Q.text?'🎁 보너스 문제 · 주관식':Q.poll?'🤖 AI 퀴즈':'문제 '+sel;
+    if(s==='wait'){body.innerHTML=`<div class="lq-wait">⏳ 아직 열리지 않았어요. 선생님 안내를 기다려 주세요!</div>`;return;}
+    if(s==='closed'){
+      let ans=Q.text?esc(Q.ans)+' · '+esc(Q.ex):Q.poll?'선생님 설명을 들어 보세요!':C[Q.a]+' '+esc(Q.o[Q.a])+' · '+esc(Q.ex);
+      let mine=sent==null?'':Q.text?'내 답: '+esc(sent):'내가 고른 답: '+C[sent]+(!Q.poll&&sent===Q.a?' 🎉 정답!':'');
+      body.innerHTML=`<div class="lq-closed"><b>${lab} 마감!</b><br>${Q.poll?'':'정답: '}${ans}<br><span class="small">${mine}</span></div>`;return;}
+    if(sent!=null){body.innerHTML=`<div class="lq-done">✅ 보냈어요! (내 답: ${Q.text?esc(sent):C[sent]})<br><span class="small">화면에 내 닉네임이 떴는지 확인해 보세요!</span></div>`;return;}
+    if(Q.text){body.innerHTML=`<div class="lq-q"><small>${lab}</small>${esc(Q.q)}</div><input class="field lq-text" maxlength="20" placeholder="뜻을 짧게 적어 주세요"><button type="button" class="btn wine lq-send">📮 답 보내기</button><div class="lq-err"></div>`;}
+    else{body.innerHTML=`<div class="lq-q"><small>${lab}</small>${esc(Q.q)}</div><div class="lq-opts">${Q.o.map((t,i)=>`<button type="button" class="lq-opt" data-i="${i}">${C[i]} ${esc(t)}</button>`).join('')}</div><button type="button" class="btn wine lq-send">📮 보내기</button><div class="lq-err"></div>`;
+      body.querySelectorAll('.lq-opt').forEach(b=>b.onclick=()=>{choice=+b.dataset.i;body.querySelectorAll('.lq-opt').forEach(x=>x.classList.toggle('on',x===b));});}
+    const q=sel;
+    body.querySelector('.lq-send').onclick=async function(){
+      const err=body.querySelector('.lq-err');const n=nick.value.trim();
+      if(!n){err.textContent='닉네임을 먼저 적어 주세요!';nick.focus();return;}
+      let payload={r:round,q:q,n:n.slice(0,12),d:dev},val;
+      if(Q.text){val=body.querySelector('.lq-text').value.trim();if(!val){err.textContent='답을 적어 주세요!';return;}payload.t=val.slice(0,20);val=val.slice(0,20);}
+      else{if(choice==null){err.textContent='보기를 하나 골라 주세요!';return;}payload.a=choice;val=choice;}
+      this.disabled=true;this.textContent='보내는 중…';
+      const r=await sb.from('comments').insert({board:'gh_lq',text:JSON.stringify(payload)});
+      if(r.error){this.disabled=false;this.textContent='📮 보내기';err.textContent='전송이 안 됐어요. 다시 눌러 주세요.';return;}
+      const sv=lsGet('lqSent',{});sv[round+'_'+q]=val;lsSet('lqSent',sv);drawn='';render();};
+  }
+  async function load(){if(!sb)return render();
+    const res=await sb.from('comments').select('text,created_at').eq('board','gh_lq_ctl').order('created_at',{ascending:false}).limit(60);
+    if(res.error||!res.data)return;
+    const rows=res.data.map(x=>{try{return JSON.parse(x.text)}catch(e){return null}}).filter(Boolean);
+    if(!rows.length||rows[0].s==='reset'){round=null;S={};sel=null;lastOpen=null;drawn='';render();return;}
+    if(rows[0].r!==round){round=rows[0].r;sel=null;lastOpen=null;}
+    const ns={};rows.forEach(c=>{if(c.r===round&&!(c.q in ns))ns[c.q]=c.s;});S=ns;
+    const op=Object.keys(S).filter(q=>S[q]==='open').map(Number);const cur=op.length?Math.max(...op):null;
+    if(cur&&cur!==lastOpen){sel=cur;lastOpen=cur;drawn='';}
+    render();}
+  load();setInterval(load,2500);
+  if(sb){try{sb.channel('rt-gh_lq_ctl').on('postgres_changes',{event:'INSERT',schema:'public',table:'comments',filter:'board=eq.gh_lq_ctl'},load).subscribe();}catch(e){}}
+})();
+
+/* ===== 인사카드 조립기 v4 (고려대 module2 조립기 구조 · 맞춤 GPT 종료 대비) ===== */
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var host=$('kOpts'); if(!host) return;
+
+  var STYLE=[
+    {id:"chibi",t:"3D 치비",tip:"기본",v:"머리가 크고 몸이 작은 3등신 3D 치비 캐릭터. 매끈한 렌더링과 둥근 실루엣. 단, 얼굴은 치비 특유의 표준 형태로 단순화하지 말고 실제 이목구비의 생김새를 그대로 유지할 것"},
+    {id:"figure",t:"피규어",v:"손바닥에 올릴 만한 작은 굿즈 피규어. 3~4등신의 아기 같은 체형. 머리는 크고, 몸통·팔·다리는 모두 짧고 통통하게. 다리를 길거나 날씬하게 뽑지 말고 짧고 뭉툭하게, 손발도 작고 동그랗게. 얼굴은 볼살이 통통하고 턱선이 둥근 아기 얼굴형으로 하되, 이는 얼굴 윤곽에만 적용하고 눈·코·입의 위치와 간격 비율은 사진 그대로 유지할 것. 매끈하고 광택 있는 플라스틱 몸체. 얼굴도 같은 플라스틱 재질의 단순화된 피규어 양식으로 조형하고, 사진처럼 사실적인 얼굴을 붙인 느낌이 나지 않게. 얼굴 피부는 음영을 거의 넣지 않은 균일한 단색 면으로, 눈·눈썹·입은 또렷하게 살릴 것"},
+    {id:"chibi2d",t:"2D 치비",v:"머리가 크고 몸이 작은 3등신 2D 손그림 치비 일러스트. 선이 깔끔한 애니메이션 작화와 평면적인 채색, 부드러운 음영. 단, 얼굴은 치비 특유의 표준 형태로 단순화하지 말고, 눈·코·입의 위치와 간격 비율, 눈매의 각도, 눈썹 모양, 헤어라인과 머리 실루엣, 안경테 모양을 사진과 정확히 일치시킬 것"},
+    {id:"pixar",t:"3D 애니메이션",v:"극장용 3D 애니메이션풍 캐릭터. 6~7등신의 자연스러운 비율과 풍부한 입체감. 얼굴은 단순화하지 말고 실제 이목구비의 특징을 또렷하게 살릴 것"},
+    {id:"water",t:"수채화",v:"맑은 수채화 일러스트. 물감이 부드럽게 번지고 종이 위에 옅게 겹쳐진 느낌, 윤곽은 가느다란 선으로만. 번짐 표현이라 잔주름·법령선 같은 선은 그리지 않고, 피부는 맑고 균일한 한 톤으로. 얼굴은 이목구비의 모양과 간격 비율, 눈매 각도, 헤어라인을 사진과 일치시킬 것"},
+    {id:"sticker",t:"플랫 스티커",v:"납작한 플랫 벡터 스티커 일러스트. 그라데이션 없는 단색 면과 굵은 흰색 테두리, 메신저 이모티콘 같은 느낌. 눈·코·입의 위치와 간격 비율, 눈매의 각도, 눈썹 모양, 헤어라인과 머리 실루엣, 안경테 모양을 사진과 정확히 일치시킬 것. 눈가 주름·법령선·이마 주름은 선으로 옮기지 말고 생략할 것(플랫 스타일의 특성이며 얼굴 미화가 아님)"},
+    {id:"manga",t:"레트로 만화 컷",v:"옛 소년만화 한 컷처럼 그릴 것. 굵고 강한 윤곽선, 인물 뒤로 뻗는 방사형 집중선, 명암은 점묘 스크린톤으로. 얼굴은 이목구비의 위치와 간격 비율, 눈매 각도, 눈썹 모양, 헤어라인을 사진과 일치시키고, 얼굴 피부에는 스크린톤이나 어떤 무늬도 얹지 말고 티 없는 균일한 흰 면으로 둘 것"},
+    {id:"semi",t:"반실사 일러스트",v:"사진에 가까운 반실사 디지털 일러스트. 과장 없이 사실적인 묘사"}
+  ];
+  var LIKE=[
+    {id:"exact",t:"사진 그대로",tip:"기본",v:"사진 속 이목구비를 과장 없이 그대로 옮길 것"},
+    {id:"expr",t:"표정까지 그대로",v:"사진 속 이목구비를 과장 없이 그대로 옮기고, 표정도 사진에 있는 그대로 유지할 것. 웃는 표정으로 바꾸거나 표정을 과장하지 말 것"},
+    {id:"cari",t:"특징을 살짝 과장",tip:"안 닮을 때",v:"인물에게서 가장 눈에 띄는 부분(눈매, 코 모양, 입매, 턱선, 헤어라인, 안경 등)을 오히려 살짝 과장해서, 누구인지 더 잘 알아보게 그릴 것"}
+  ];
+  /* 기념일 */
+  var OCC=[
+    {id:"xmas",t:"크리스마스",tip:"기본",title:"Merry Christmas",mood:"깊은 초록과 금빛, 트리 불빛이 어우러진 따뜻한 크리스마스 분위기",rec:{t:"산타 옷",v:"빨간 산타 옷과 산타 모자"}},
+    {id:"newyear",t:"새해",title:"Happy New Year",mood:"따뜻한 금빛과 붉은색이 어우러진 희망찬 새해 분위기, 떠오르는 해",rec:{t:"단정한 겨울 코트",v:"단정한 겨울 코트와 목도리"}},
+    {id:"seol",t:"설날",title:"새해 복 많이 받으세요",mood:"복주머니·떡국·전통 문양이 어우러진 따뜻하고 단아한 설날 분위기",rec:{t:"한복",v:"단아하고 따뜻한 색감의 한복"}},
+    {id:"chuseok",t:"추석",title:"풍요로운 한가위",mood:"보름달·감·송편·단풍이 어우러진 풍요롭고 따뜻한 추석 분위기",rec:{t:"한복",v:"단아하고 따뜻한 색감의 한복"}},
+    {id:"bday",t:"생일",title:"Happy Birthday",mood:"케이크·풍선·꽃가루가 어우러진 밝고 즐거운 생일 분위기",rec:{t:"파티 고깔모자",v:"화사한 캐주얼 옷에 파티 고깔모자"}},
+    {id:"parents",t:"어버이날",title:"감사합니다, 사랑합니다",mood:"카네이션과 따뜻한 햇살이 어우러진 포근한 감사의 분위기",rec:{t:"단정한 니트",v:"단정하고 포근한 니트"}},
+    {id:"teacher",t:"스승의 날",title:"감사합니다, 선생님",mood:"카네이션과 책, 교실 창가의 햇살이 어우러진 단정하고 따뜻한 분위기",rec:{t:"단정한 정장",v:"단정한 정장 차림"}},
+    {id:"thanks",t:"감사 인사",title:"고맙습니다",mood:"꽃과 리본, 부드러운 햇살이 어우러진 따뜻한 감사의 분위기",rec:{t:"깔끔한 캐주얼",v:"깔끔하고 단정한 캐주얼"}},
+    {id:"custom",t:"✏️ 직접 쓰기",custom:true,ph:"예) 결혼기념일, 창립기념일, 졸업 축하",hint:"기념일 이름을 쓰면 분위기·제목을 그 기념일에 맞춰 달라고 넣어요.",title:"",mood:"",rec:{t:"깔끔한 캐주얼",v:"깔끔하고 단정한 캐주얼"}}
+  ];
+  /* 받는 대상 · reg: kid / close / polite */
+  var TO=[
+    {id:"kid_s",t:"아이(유아·초등)",tip:"기본",reg:"kid",tone:"아이가 좋아할 만한 밝고 귀여운 동화 같은 분위기"},
+    {id:"kid_m",t:"아이(중학생)",reg:"kid",tone:"너무 유치하지 않게, 요즘 감성의 캐주얼하고 세련된 분위기. 아기 같은 장식이나 과한 하트는 빼 줘"},
+    {id:"kid_h",t:"아이(고등학생)",reg:"kid",tone:"담백하고 세련된 분위기로, 꿈과 노력을 응원하는 느낌. 유치한 장식은 빼 줘"},
+    {id:"spouse",t:"배우자",reg:"close",tone:"다정하고 따뜻한 분위기, 로맨틱하지만 과하지 않게"},
+    {id:"parent",t:"부모님",reg:"polite",tone:"정중하고 따뜻한 분위기, 감사와 건강을 기원하는 느낌"},
+    {id:"family",t:"가족",reg:"close",tone:"가족 모두가 함께 웃는 포근하고 화목한 분위기"},
+    {id:"teacher",t:"선생님",reg:"polite",tone:"정중하고 단정한 분위기, 감사의 마음이 전해지게"},
+    {id:"friend",t:"친구·지인",reg:"close",tone:"유쾌하고 밝은 분위기"},
+    {id:"client",t:"고객",reg:"polite",tone:"정중하고 신뢰감 있는 분위기, 부담 없이 받을 수 있게"},
+    {id:"staff",t:"직원·동료",reg:"polite",tone:"깔끔하고 따뜻한 분위기, 함께 일한 고마움이 전해지게"},
+    {id:"student",t:"수강생",reg:"polite",tone:"밝고 응원하는 분위기, 배움을 함께한 고마움이 전해지게"},
+    {id:"partner",t:"비즈니스 파트너",reg:"polite",tone:"격식 있고 깔끔한 분위기, 신뢰와 감사가 전해지게"}
+  ];
+  var GREET={
+    xmas:{kid:["메리 크리스마스! 올 한 해 정말 멋졌어. 사랑해.","네가 있어서 우리 집은 매일이 크리스마스야.","올해도 씩씩하게 자라 줘서 고마워. 즐거운 크리스마스 보내!"],
+          close:["올해도 곁에 있어 줘서 고마워. 메리 크리스마스!","따뜻하고 행복한 크리스마스 보내.","함께여서 더 빛난 한 해였어. 메리 크리스마스!"],
+          polite:["따뜻하고 행복한 크리스마스 보내세요.","한 해 동안 감사했습니다. 즐거운 성탄 보내세요.","사랑과 기쁨이 가득한 크리스마스 되시길 바랍니다."]},
+    newyear:{kid:["새해에도 지금처럼 신나게 자라자! 늘 응원해.","새해에는 네가 하고 싶은 일 마음껏 해 보자.","올해도 고마웠어. 새해에도 사랑해."],
+          close:["새해에도 우리 지금처럼 웃자.","올해도 고마웠어. 새해 복 많이 받아!","새해에는 좋은 일만 가득하길."],
+          polite:["새해 복 많이 받으세요. 늘 건강하시길 바랍니다.","지난 한 해 감사했습니다. 새해에도 잘 부탁드립니다.","희망찬 새해, 좋은 일만 가득하시길 바랍니다."]},
+    seol:{kid:["새해 복 많이 받아! 떡국 먹고 한 살 더 멋져지자.","설날에도 우리 가족 함께라서 행복해.","올해도 건강하고 씩씩하게 지내자."],
+          close:["새해 복 많이 받아! 올해도 잘 부탁해.","따뜻하고 넉넉한 설 보내.","가족과 함께 행복한 설날 보내."],
+          polite:["새해 복 많이 받으세요.","따뜻하고 넉넉한 설 명절 보내세요.","가족과 함께 행복한 설날 되시길 바랍니다."]},
+    chuseok:{kid:["보름달처럼 환하게 웃는 한가위 보내자!","네 소원도 보름달님이 들어주실 거야.","가족과 함께라서 더 행복한 추석이야."],
+          close:["보름달처럼 넉넉하고 따뜻한 추석 보내.","풍성한 한가위, 웃음 가득하길.","가족과 함께 행복한 추석 보내."],
+          polite:["풍요로운 한가위, 행복과 웃음이 가득하시길 바랍니다.","보름달처럼 넉넉하고 따뜻한 추석 보내세요.","소중한 분들과 함께 행복 가득한 한가위 보내세요."]},
+    bday:{kid:["생일 축하해! 네가 태어나서 정말 고마워.","세상에서 제일 소중한 너의 생일을 축하해.","한 살 더 멋져진 너를 응원해!"],
+          close:["생일 축하해! 오늘 하루 제일 행복하길.","네가 있어서 고마워. 생일 축하해!","올해도 네 편이야. 생일 축하해!"],
+          polite:["생신 축하드립니다. 늘 건강하세요.","생일 진심으로 축하드립니다.","행복한 일만 가득한 한 해 되시길 바랍니다."]},
+    parents:{kid:["엄마 아빠의 아이로 태어나 줘서 고마워.","너는 우리에게 가장 큰 선물이야.","늘 사랑해, 우리 아이."],
+          close:["늘 고맙고 사랑해.","함께해 줘서 고마워.","오늘은 서로에게 고맙다고 말하는 날이야."],
+          polite:["낳아 주시고 길러 주셔서 감사합니다. 사랑합니다.","늘 건강하세요. 감사하고 사랑합니다.","받은 사랑 잊지 않겠습니다. 감사합니다."]},
+    teacher:{kid:["선생님처럼 따뜻한 어른이 되고 싶어.","배우는 즐거움을 알려 줘서 고마워.","오늘은 선생님께 고맙다고 말하는 날이야."],
+          close:["늘 좋은 선생님이 되어 줘서 고마워.","덕분에 많이 배웠어. 고마워.","너는 내 인생의 선생님이야."],
+          polite:["한 해 동안 아이를 따뜻하게 이끌어 주셔서 감사합니다.","선생님 덕분에 아이가 학교 가는 걸 즐거워했어요. 감사합니다.","가르쳐 주신 마음 오래 기억하겠습니다. 감사합니다."]},
+    thanks:{kid:["늘 웃게 해 줘서 고마워.","네가 있어서 우리 집이 따뜻해.","오늘도 고마워, 사랑해."],
+          close:["늘 곁에 있어 줘서 고마워.","덕분에 힘이 났어. 정말 고마워.","네 덕분에 웃은 날이 많았어."],
+          polite:["늘 보내 주신 마음에 감사드립니다.","덕분에 큰 힘이 되었습니다. 감사합니다.","깊은 감사의 마음을 전합니다."]},
+    custom:{kid:["오늘을 함께 축하해서 정말 행복해.","네가 있어서 더 특별한 날이야.","늘 응원해, 사랑해."],
+          close:["특별한 날 진심으로 축하해.","함께라서 더 뜻깊은 날이야.","앞으로도 잘 부탁해."],
+          polite:["뜻깊은 날을 진심으로 축하드립니다.","늘 감사드립니다. 앞으로도 잘 부탁드립니다.","좋은 일만 가득하시길 바랍니다."]}
+  };
+  var OUT_COMMON=[
+    {id:"biz",t:"비즈니스 캐주얼",v:"세련된 비즈니스 캐주얼"},
+    {id:"casual",t:"편안한 캐주얼",v:"편안하고 밝은 캐주얼"},
+    {id:"asis",t:"사진 속 옷 그대로",v:"첨부한 사진에서 입고 있는 옷을 그대로 유지. 옷의 종류·색·무늬를 바꾸지 말 것. 옷이 보이지 않는 사진이라면 단정한 평상복으로"},
+    {id:"custom",t:"✏️ 직접 쓰기",custom:true,ph:"예) 크림색 니트에 빨간 목도리, 루돌프 머리띠",hint:"색과 생김새를 <b>구체적으로</b> 쓰면 잘 나와요."}
+  ];
+  var SIZE=[
+    {id:"mv",t:"모바일 세로형",tip:"추천",v:"휴대폰 세로형 카드(9:16)"},
+    {id:"mh",t:"모바일 가로형",v:"휴대폰 가로형 카드(16:9)"},
+    {id:"sq",t:"정사각형",tip:"SNS·프로필",v:"정사각형 카드(1:1, SNS·단톡방 공유용)"},
+    {id:"a4",t:"A4 세로형",tip:"출력용",v:"A4 세로형 인쇄용 카드"},
+    {id:"auto",t:"알아서 추천",v:"받는 사람과 기념일에 가장 어울리는 비율"}
+  ];
+  var PHOTO=[{id:"photo",t:"내 사진으로 닮게",tip:"기본",v:""},{id:"none",t:"사진 없이 귀여운 캐릭터로",v:""}];
+  var MODE=[{id:"one",t:"한 번에 완성",tip:"강의용",v:""},{id:"two",t:"2단계 (더 닮게)",tip:"집에서",v:""}];
+
+  var pick={occ:"xmas",to:"kid_s",greet:0,style:"chibi",outfit:"rec",like:"exact",size:"mv",photo:"photo",mode:"one",occ_t:"",greet_t:"",outfit_t:""};
+  var lastKey=null;
+
+  function occ(){for(var i=0;i<OCC.length;i++)if(OCC[i].id===pick.occ)return OCC[i];}
+  function to(){for(var i=0;i<TO.length;i++)if(TO[i].id===pick.to)return TO[i];}
+  function greetOpts(){var g=GREET[pick.occ][to().reg];var o=g.map(function(s,i){return {id:i,t:s,v:s};});o.push({id:"custom",t:"✏️ 직접 쓰기",custom:true,ph:"예) 올해 동생 잘 챙겨 줘서 정말 고마워. 네가 있어서 우리 집이 따뜻해.",hint:"<b>내 말로</b> 쓰면 AI가 못 하는 카드가 돼요."});return o;}
+  function outfitOpts(){var r=occ().rec;return [{id:"rec",t:r.t,tip:"추천",v:r.v}].concat(OUT_COMMON);}
+  var GROUPS=function(){return [
+    {key:"occ",label:"① 어떤 기념일인가요?",note:"1개",opts:OCC},
+    {key:"to",label:"② 누구에게 보내나요?",note:"1개",opts:TO},
+    {key:"greet",label:"③ 인사말",note:"기념일·받는 사람에 맞춰 바뀌어요",opts:greetOpts(),wide:true},
+    {key:"style",label:"④ 그림 스타일",note:"1개",opts:STYLE},
+    {key:"outfit",label:"⑤ 내 캐릭터의 옷",note:"기념일 추천",opts:outfitOpts()},
+    {adv:true,key:"like",label:"닮음 처리",note:"1개",opts:LIKE},
+    {adv:true,key:"size",label:"카드 사이즈",note:"1개",opts:SIZE},
+    {adv:true,key:"photo",label:"내 캐릭터",note:"1개",opts:PHOTO},
+    {adv:true,key:"mode",label:"만드는 방법",note:"1개",opts:MODE}
+  ];};
+  function sel(g){for(var i=0;i<g.opts.length;i++)if(String(g.opts[i].id)===String(pick[g.key]))return g.opts[i];return g.opts[0];}
+  function val(k){var gs=GROUPS();for(var i=0;i<gs.length;i++)if(gs[i].key===k){var o=sel(gs[i]);return o.custom?(pick[k+"_t"]||"").trim():o.v;}return "";}
+
+  function renderOpts(){
+    var prev=host.querySelector('details.more');var open=prev?prev.open:false;
+    host.innerHTML="";
+    var more=document.createElement('details');more.className='more';more.open=open;
+    more.innerHTML='<summary>더 바꾸기 <span>세부 설정 · 닮음 처리 · 카드 사이즈 · 사진 없이 · 2단계</span></summary>';
+    GROUPS().forEach(function(g){
+      var box=document.createElement('div');box.className='kb-g';
+      box.innerHTML='<h5>'+g.label+' <em>'+g.note+'</em></h5>';
+      var wrap=document.createElement('div');wrap.className='chips'+(g.wide?' wide':'');
+      g.opts.forEach(function(o){
+        var b=document.createElement('button');b.type='button';b.className='chip'+(String(pick[g.key])===String(o.id)?' on':'');
+        b.textContent=o.t;if(o.tip){var s=document.createElement('span');s.className='tip';s.textContent=o.tip;b.appendChild(s);}
+        b.onclick=function(){pick[g.key]=o.id;
+          if(g.key==='occ'||g.key==='to'){ if(pick.greet!=='custom')pick.greet=0; }
+          if(g.key==='occ'&&pick.outfit!=='custom'&&pick.outfit!=='asis'&&pick.outfit!=='biz'&&pick.outfit!=='casual')pick.outfit='rec';
+          lastKey=g.key;renderOpts();renderOut();};
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+      var s=sel(g);
+      if(s&&s.custom){var tk=g.key+'_t';var ta=document.createElement('textarea');ta.className='field kb-free';ta.rows=2;ta.placeholder=s.ph||'';ta.value=pick[tk]||'';
+        ta.oninput=function(){pick[tk]=ta.value;renderOut();};ta.onchange=function(){lastKey=g.key;renderOut();};box.appendChild(ta);
+        if(s.hint){var p=document.createElement('p');p.className='small kb-hint';p.innerHTML=s.hint;box.appendChild(p);}}
+      (g.adv?more:host).appendChild(box);
+    });
+    host.appendChild(more);
+  }
+
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var FACE="첨부한 사진 속 인물(나)을 캐릭터로 만들어 주세요. 아래 [얼굴] 규칙이 다른 모든 지시보다 우선합니다.\n\n[얼굴 — 고정]\n다음을 사진 그대로 유지하세요.\n- 얼굴 형태와 이목구비의 배치, 눈·코·입 사이의 간격 비율\n- 실제 눈동자 색 / 실제 피부색\n- 헤어스타일, 머리색, 헤어라인 모양\n- 얼굴 피부에 보이는 특징은 사진 그대로. 사진에 없는 것은 얼굴에 하나도 더하지 말 것\n- 안경 유무와 안경테 모양 / 체형과 비율 (사진에 안경이 없으면 안경을 씌우지 말 것)\n금지 — 눈을 크게 키우기, 코를 작게 만들기, 턱선을 갸름하게 깎기, 피부를 매끈하게 보정하기, 표준적인 미남·미녀 얼굴형으로 바꾸기.\n반대 방향도 금지 — 사진에 없는 주름·기미·피부 처짐을 추가하기, 사진보다 나이 들어 보이게 만들기.\n눈은 사람을 알아보게 하는 가장 중요한 부분입니다. 흰자와 눈동자, 쌍꺼풀 유무, 눈매의 각도와 길이, 눈썹 모양을 사진과 같게, 선택한 스타일의 양식 안에서 그리세요.\n얼굴에는 밝고 고른 빛을 주고, 강한 그림자를 드리우지 마세요.\n'예쁘게' 또는 '잘생기게' 만들지 마세요. 닮은 것이 훨씬 중요합니다.";
+  var NOFACE="나를 표현하는 귀여운 캐릭터를 만들어 주세요. 실제 인물이 특정되지 않는, 따뜻한 인상의 캐릭터로 해 주세요.";
+
+  function build(){
+    var seg=[];function f(t){seg.push([t,0]);}function p(k,t){seg.push([t==null?val(k):t,1,k]);}
+    var O=occ(),T=to();var occName=O.custom?((pick.occ_t||"").trim()||"[기념일]"):O.t;
+    var name=$('kName').value.trim(),sign=$('kSign').value.trim(),kw=$('kKw').value.trim();
+    var greet=val('greet')||"[인사말]";
+    function head(){ if(pick.photo==='photo'){f(FACE);f("\n\n[닮음 처리]\n");p('like');} else f(NOFACE);
+      f("\n\n[스타일]\n");p('style');f("\n→ 이 그림체는 인물뿐 아니라 배경·소품까지 카드 전체에 똑같이 적용할 것");}
+    function card(){
+      f("\n\n[카드 설정 — ");p('occ',occName+" 인사카드");f("]");
+      f("\n- 받는 사람: ");p('to',T.t.replace(/\(.*\)/,'')+(T.id.indexOf('kid')===0?' ('+T.t.match(/\((.*)\)/)[1]+')':''));f(" — ");p('to',T.tone);
+      f("\n- 분위기: ");p('occ',O.custom?(occName+"에 어울리는 따뜻한 분위기"):O.mood);
+      if(kw){f("\n- 나다움: 나를 표현하는 키워드 '");seg.push([kw,1,'kw']);f("' 중 기념일과 받는 사람에 어울리는 것만 골라 표정·포즈·소품·배경에 자연스럽게 넣을 것. 모든 키워드를 억지로 넣지 말고, 키워드 때문에 얼굴·헤어·체형을 바꾸지 말 것");}
+      f("\n- 의상: ");p('outfit');
+      f("\n- 카드 사이즈: ");p('size');
+      f("\n\n[카드 문구 — 내가 쓴 그대로]");
+      f("\n- 제목: ");p('occ',O.custom?(occName+"에 맞는 짧은 제목"):O.title);
+      if(name){f("\n- 받는 사람 이름: ");seg.push([name,1,'name']);}
+      f("\n- 인사말: \"");p('greet',greet);f("\"");
+      f("\n- 서명: \"");seg.push([sign||"[서명]",1,'sign']);f("\" (본문보다 작게, 서명처럼)");
+      f("\n\n[마무리]\n- 캐릭터와 소품이 글자를 가리지 않게 배치하고, 한글 가독성을 가장 우선할 것\n- 오탈자·띄어쓰기·조사·이름·날짜를 검수하고, 위 문구 외의 글자는 넣지 말 것\n- 소품이 얼굴을 가리지 않게 할 것\n- 질문하지 말고 정확히 한 장만 생성");
+    }
+    var out=[];
+    if(pick.mode==='one'){head();card();out.push({t:"완성된 요청 문장",s:seg});}
+    else{
+      head();f("\n\n[1단계 — 기본 캐릭터만]\n- 전신 단독 캐릭터 한 명\n- 반려동물·악기·음식·소품·기념일 장식은 넣지 말 것\n- 중립적이고 깔끔한 의상, 단순한 배경으로 캐릭터 자체가 잘 보이게\n- 질문하지 말고 정확히 한 장만 생성");
+      out.push({t:"1단계 · 사진과 함께 먼저 보내기",s:seg});
+      seg=[];f("방금 만든 캐릭터의 얼굴, 눈동자 색, 피부색, 헤어스타일, 머리색, 체형 비율과 그림 스타일을 그대로 유지한 채 아래 설정으로 최종 인사카드를 만들어 주세요. 표정·포즈·소품·배경만 바꿔 주세요.");card();
+      out.push({t:"2단계 · 캐릭터가 나오면 같은 대화창에 이어서",s:seg});
+    }
+    return out;
+  }
+  function renderOut(){
+    var box=$('kOut');var parts=build();box.innerHTML="";
+    parts.forEach(function(pt){
+      var c=document.createElement('div');c.className='pcard';
+      var html=pt.s.map(function(x){return x[1]?'<span class="pk'+(x[2]===lastKey?' flash':'')+'">'+esc(x[0])+'</span>':esc(x[0]);}).join('');
+      c.innerHTML='<div class="ph">'+pt.t+'</div><pre class="ptext">'+html+'</pre><button class="copy" type="button">📋 복사</button>';
+      box.appendChild(c);
+    });
+    var fl=box.querySelector('.pk.flash');if(fl){setTimeout(function(){box.querySelectorAll('.pk.flash').forEach(function(e){e.classList.remove('flash');});},900);}
+    $('kAtt').innerHTML=pick.photo==='photo'?'📷 <b>내 얼굴이 잘 보이는 정면 사진 1장</b>을 먼저 올린 뒤 아래 문장을 붙여 넣어요.':'🙂 사진 없이 문장만 붙여 넣으면 돼요.';
+  }
+  ['kName','kSign','kKw'].forEach(function(id){$(id).addEventListener('input',function(){lastKey=id==='kKw'?'kw':(id==='kName'?'name':'sign');renderOut();});});
+  renderOpts();renderOut();
+})();
 
 /* ===== 가족 약속 ===== */
 (function(){const st={};const areas=[...document.querySelectorAll('#builder [data-area]')];
@@ -1206,6 +1550,24 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
 (function(){const box=document.getElementById('interp');if(!box)return;const pre=box.querySelector('.ptext');
   box.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('on',x===b));const L=b.dataset.lang;
     pre.textContent=`구글 라이브 기능을 켜고, 내가 한국어로 말하면 ${L}로 말해주고, ${L}로 말하면 한국어로 말해줘.`;});})();
+</script>
+<div id="nickGate" class="ngate" hidden><div class="nbox">
+  <div class="nico">🎄</div>
+  <h3>반가워요! 닉네임을 정하고 입장해 주세요</h3>
+  <p class="small">오늘 퀴즈와 보너스 문제에 이 이름이 강의 화면에 떠요.<br>실명 대신 별명도 좋아요.</p>
+  <input class="field" id="gateNick" maxlength="12" placeholder="예) 하준맘, 산타아빠" autocomplete="off">
+  <button class="btn wine" id="gateGo" type="button">입장하기</button>
+  <div class="lq-err" id="gateErr"></div>
+</div></div>
+<script>
+(function(){var g=document.getElementById('nickGate');if(!g)return;
+ var has=false;try{has=!!JSON.parse(localStorage.getItem('incheon-parent-lqNick')||'""');}catch(e){}
+ if(has)return;g.hidden=false;var inp=document.getElementById('gateNick');setTimeout(function(){inp.focus()},300);
+ function go(){var v=inp.value.trim();if(!v){document.getElementById('gateErr').textContent='닉네임을 적어 주세요!';return;}
+  try{localStorage.setItem('incheon-parent-lqNick',JSON.stringify(v.slice(0,12)));}catch(e){}
+  var n=document.getElementById('lqNick');if(n)n.value=v.slice(0,12);g.hidden=true;}
+ document.getElementById('gateGo').onclick=go;inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+})();
 </script>
 </body>
 </html>
