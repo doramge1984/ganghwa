@@ -3553,6 +3553,7 @@ function show(i,toEnd){
  i=Math.max(0,Math.min(slides.length-1,i));
  slides.forEach((s,k)=>{s.classList.toggle('on',k===i)});
  const s=slides[i];cur=i;
+ if(s.dataset.lq)toEnd=false; // 퀴즈 장은 어느 방향으로 들어와도 처음부터 · 다시 열림
  // 리셋 후 재생
  s.classList.remove('revealed');
  s.querySelectorAll('.a').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
