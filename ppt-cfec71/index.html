@@ -3562,7 +3562,7 @@ function show(i,toEnd){
  setTimeout(()=>{s.querySelectorAll('.count').forEach(c=>{if(!c.closest('.frag'))runCount(c)})},500);
  if(toEnd){fs.forEach(f=>{f.classList.add('shown');f.querySelectorAll('.count').forEach(runCount)});step=fs.length;if(s.classList.contains('quiz'))s.classList.add('revealed')}
  location.hash=i+1;ui();
- if(s.dataset.lq){lqEnter(s);if(toEnd){lqClose(s);}}else{clearInterval(lqTimer);lqCur=null;}
+ if(s.dataset.lq){lqEnter(s,toEnd);if(toEnd){lqClose(s);}}else{clearInterval(lqTimer);lqCur=null;}
 }
 function next(){if(lqOv){lqDrawClose();return;}const s=slides[cur],fs=frags(s);
  if(step<fs.length){fs.forEach(f=>f.classList.remove('cur'));const f=fs[step++];f.classList.add('shown','cur');f.querySelectorAll('.count').forEach(runCount);if(f.classList.contains('count'))runCount(f);
@@ -3636,9 +3636,9 @@ function lqDraw(s,list,done){if(s.classList.contains('lqpoll')){const os=s.query
  const box=s.querySelector('.lq-list');box.innerHTML='';
   list.forEach(o=>{const sp=document.createElement('span');sp.textContent=o.t!=null?(o.n+' · '+o.t):o.n;if(done)sp.className=lqOK(+s.dataset.lq,o)?'ok':'no';box.appendChild(sp);});
   s.querySelector('.lq-n').textContent=list.length;}
-function lqEnter(s){const q=+s.dataset.lq;clearInterval(lqTimer);lqCur=s;
+function lqEnter(s,toEnd){const q=+s.dataset.lq;clearInterval(lqTimer);lqCur=s;
   if(!LQsb){s.querySelector('.lq-live').innerHTML='<span class="lq-off">인터넷 연결이 없어 손 들기로 진행해요</span>';return;}
-  if(s.classList.contains('lqpoll')&&lqClosed()[q]){try{const m=lqClosed();delete m[q];localStorage.setItem('lqClosed_'+lqRound(),JSON.stringify(m));}catch(e){}s.querySelectorAll('.lq-close.shown').forEach(f=>f.classList.remove('shown'));}
+  if(!toEnd&&lqClosed()[q]){try{const m=lqClosed();delete m[q];localStorage.setItem('lqClosed_'+lqRound(),JSON.stringify(m));}catch(e){}s.querySelectorAll('.lq-close.shown').forEach(f=>f.classList.remove('shown'));}
   const c=lqClosed()[q];
   if(c){lqFetch(q,c).then(l=>{lqDraw(s,l,true);s._lq=l;});return;}
   lqCtl(q,'open');const tick=()=>lqFetch(q).then(l=>{if(lqCur===s&&!lqClosed()[q])lqDraw(s,l,false);});tick();lqTimer=setInterval(tick,2000);}
