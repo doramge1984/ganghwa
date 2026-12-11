@@ -365,6 +365,11 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .fp-go .fp-gem{width:100%;font-size:1.02rem;padding:14px 16px;border:0;cursor:pointer}
 .fp-go .small{margin-top:8px}
 .fp-go .fp-gem{justify-content:center;background:var(--wine);color:#fff}
+.pc-steps{display:flex;gap:.7rem;overflow-x:auto;padding:.4rem .1rem .8rem;scroll-snap-type:x mandatory}
+.pc-steps figure{flex:0 0 62%;max-width:240px;margin:0;scroll-snap-align:start;position:relative}
+.pc-steps img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
+.pc-steps figcaption{font-size:.85rem;margin-top:.35rem;line-height:1.4}
+.pc-n{position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:1}
 </style>
 </head>
 <body>
@@ -1091,6 +1096,25 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <h3>애드가드 · PC 크롬·엣지 광고 차단</h3>
     <p>아이 노트북·PC의 크롬이나 엣지에 설치하면 웹 광고를 막아 줘요. 크롬: [Chrome에 추가] → [확장 프로그램 추가] · 엣지: [받기] → 설치 확인. 휴대폰 크롬 앱에는 설치할 수 없어요.</p>
     <div class="links"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div></div></div></div>
+  <div class="card"><div class="gift"><div class="ico">👨‍👩‍👧</div><div>
+    <h3>구글 패밀리 링크 · 제미나이·유튜브 관리</h3>
+    <p>아이 구글 계정을 부모 휴대폰에서 관리해요. <b>제미나이 켜고 끄기</b>, 기기 사용 시간, 앱 설치 승인, 유튜브 감독 환경까지 한 곳에서 정할 수 있어요.</p>
+    <p class="small">제미나이 켜고 끄기: 패밀리 링크 앱 → 자녀 선택 → 제어 → 콘텐츠 제한 → Gemini (앱 버전에 따라 메뉴 이름이 조금 다를 수 있어요)</p>
+    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.kids.familylink" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/kr/app/id1150085200" target="_blank" rel="noopener">아이폰</a><a href="https://support.google.com/gemini/answer/16109150?hl=ko" target="_blank" rel="noopener">도움말</a></div>
+  </div></div></div>
+  <details class="card fp pc" id="gptPc" open>
+    <summary>🔒 챗GPT 자녀 보호 켜기 <span class="fp-open">집에서 따라 하기</span></summary>
+    <p class="small">부모 휴대폰 챗GPT 앱에서 아이 계정을 연결해요. <b>아이와 이야기하고 같이 켜는 기능</b>이에요. 대화 내용은 부모도 볼 수 없고, 안전과 관련된 드문 상황에만 알림이 와요.</p>
+    <div class="pc-steps">
+      <figure><span class="pc-n">1</span><img src="img/gpt-pc-1.jpg" alt="왼쪽 메뉴 아래 톱니바퀴 설정 버튼" loading="lazy"><figcaption>왼쪽 메뉴를 열고 <b>⚙ 설정</b></figcaption></figure>
+      <figure><span class="pc-n">2</span><img src="img/gpt-pc-2.jpg" alt="설정 화면의 안전 메뉴" loading="lazy"><figcaption><b>안전</b></figcaption></figure>
+      <figure><span class="pc-n">3</span><img src="img/gpt-pc-3.jpg" alt="안전 화면의 자녀 보호 메뉴" loading="lazy"><figcaption><b>자녀 보호</b></figcaption></figure>
+      <figure><span class="pc-n">4</span><img src="img/gpt-pc-4.jpg" alt="자녀 보호 화면의 가족 구성원 추가" loading="lazy"><figcaption><b>가족 구성원 추가</b></figcaption></figure>
+      <figure><span class="pc-n">5</span><img src="img/gpt-pc-5.jpg" alt="가족 구성원 초대하기 화면" loading="lazy"><figcaption>아이 이메일 입력 → 관계 <b>‘내 자녀’</b> 선택 → <b>보내기</b></figcaption></figure>
+    </div>
+    <p class="small">✅ <b>아이가 자기 챗GPT에서 초대를 수락</b>해야 연결돼요. 연결되면 같은 메뉴에서 아이를 눌러 <b>민감한 콘텐츠 줄이기</b>, <b>사용 금지 시간</b> 등을 정할 수 있어요.<br>⚠️ 관계가 처음엔 ‘내 부모/보호자’로 되어 있어요. 꼭 <b>‘내 자녀’</b>로 바꿔 주세요. 메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요.</p>
+  </details>
+
   <div class="card"><div class="gift"><div class="ico">📓</div><div>
     <h3>제미나이 노트북(옛 노트북LM) · 내 자료로 공부하기</h3>
     <p>교과서·PDF·필기 등 내 자료를 올리면 요약·질문답변·오디오 정리까지 해 줘요.</p>
