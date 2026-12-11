@@ -2867,7 +2867,7 @@ addEventListener('keydown',e=>{const h=document.getElementById('help');if(h.clas
  else if(k==='Escape'){grid.classList.remove('on')}
  else if(c==='KeyB'){stage.style.opacity=stage.style.opacity==='0'?'1':'0'}
  else if(k==='?'){h.classList.add('on')}});
-document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('.clock,a,.qrwrap'))return;next()});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('.clock,a,.qrwrap'))return;if(slides[cur].classList.contains('lqs')&&!lqOv)return;next()});
 let jbuf='',jT=null;
 function jShow(){const el=document.getElementById('jump');clearTimeout(jT);if(!jbuf){el.classList.remove('on');return}el.innerHTML='<b>'+jbuf+'</b>번 슬라이드로 <kbd>Enter</kbd>';el.classList.add('on');jT=setTimeout(()=>{jbuf='';el.classList.remove('on')},3500)}
 function jMsg(m){const el=document.getElementById('jump');el.textContent=m;el.classList.add('on');clearTimeout(jT);jT=setTimeout(()=>el.classList.remove('on'),1800)}
