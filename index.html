@@ -384,6 +384,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .pc-n{position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:1}
 .fl-search{width:100%;max-width:340px;border-radius:12px;margin:.4rem 0 .2rem;display:block}
 .glbar{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}.glbar button{border:1.5px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:.45rem .9rem;font:inherit;font-weight:700;cursor:pointer}.glbar button.on{background:var(--pine,#1f4d3d);color:#fff;border-color:transparent}.glgo{display:block;width:100%;margin-top:9px;padding:.7rem;border-radius:14px;border:0;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.adbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0}.adbtns a{display:block;text-align:center;padding:.85rem .5rem;border-radius:14px;background:var(--pine,#1f4d3d);color:#fff!important;font-weight:800;text-decoration:none}.addt{margin-top:.5rem;border:1px solid var(--line,#e2dccf);border-radius:12px;padding:.5rem .8rem;background:#fff}.addt summary{cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
@@ -548,20 +549,24 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 
   <div class="card adg">
     <span class="tag">🛡 광고 차단, 지금 바로 해 두세요</span>
-    <h3>📱 휴대폰에서는 브레이브 앱</h3>
-    <p>“광고 안 나오는 앱 있는데 써 볼래?” 막는 대신 권하면 아이도 스스로 옮겨 가요.</p>
-    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">아이폰</a></div>
-    <p style="margin-top:.8rem"><b>🔧 아이의 폰에서는 기본 브라우저로 설정!</b> 링크를 누르면 브레이브로 열려요.</p>
-    <ul class="clean">
-      <li><b>안드로이드</b>: 설정 → 애플리케이션 → 기본 앱 선택 → 브라우저 앱 → Brave <small>(기기마다 메뉴 이름이 조금 다를 수 있어요)</small></li>
-      <li><b>아이폰</b>: 설정 → 앱 → 기본 앱 → 브라우저 앱 → Brave</li>
-    </ul>
-    <h3 style="margin-top:1rem">💻 집 컴퓨터(크롬·엣지)에서는 애드가드</h3>
-    <ul class="clean">
-      <li><b>크롬</b>: 크롬 웹 스토어에서 AdGuard 검색 → <b>[Chrome에 추가]</b> → <b>[확장 프로그램 추가]</b></li>
-      <li><b>엣지</b>: Edge 추가 기능에서 AdGuard 검색 → <b>[받기]</b> → 설치 확인</li>
-    </ul>
-    <div class="links"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div>
+    <h3>📱 휴대폰 · 브레이브 앱</h3>
+    <div class="adbtns"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">🤖 안드로이드 설치</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">🍎 아이폰 설치</a></div>
+    <details class="addt"><summary>설치 뒤 기본 브라우저로 바꾸기</summary>
+      <p class="small">아이 폰에서 기본 브라우저로 정해 두면 링크를 누를 때 브레이브로 열려요.</p>
+      <ul class="clean">
+        <li><b>안드로이드</b>: 설정 → 애플리케이션 → 기본 앱 선택 → 브라우저 앱 → Brave <small>(기기마다 메뉴 이름이 조금 달라요)</small></li>
+        <li><b>아이폰</b>: 설정 → 앱 → 기본 앱 → 브라우저 앱 → Brave</li>
+      </ul>
+      <p class="small">💬 “광고 안 나오는 앱 있는데 써 볼래?” 막는 대신 권하면 아이도 스스로 옮겨 가요.</p>
+    </details>
+    <h3 style="margin-top:1rem">💻 집 컴퓨터 · 애드가드</h3>
+    <div class="adbtns"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div>
+    <details class="addt"><summary>설치 방법 자세히</summary>
+      <ul class="clean">
+        <li><b>크롬</b>: [크롬에 설치] → <b>[Chrome에 추가]</b> → <b>[확장 프로그램 추가]</b></li>
+        <li><b>엣지</b>: [엣지에 설치] → <b>[받기]</b> → 설치 확인</li>
+      </ul>
+    </details>
   </div>
 
   </section>
@@ -578,13 +583,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <p>막을 수 없다면, <b>함께 쓰는 법</b>을 정하자. 인천교육청 읽걷쓰AI의 <b>H-A-H</b>: 내가 먼저 생각하고(Human) → AI와 대화하고(AI) → 다시 내가 판단한다(Human).</p>
   </div>
 
-  <div class="card poll" data-poll="gh_poll_profile">
-    <span class="tag">실시간 투표</span>
-    <h3>여러분의 카톡 프로필 사진은?</h3>
-    <div class="opts-poll" data-options="가족사진|내 사진(셀카)|풍경 등 얼굴 없는 사진|기본 프사|AI로 만든 사진"></div>
-    <p class="small">오늘 마지막엔 모두 AI로 만든 크리스마스 카드를 하나씩 들고 가실 거예요.</p>
-  </div>
-
+  
   <div class="sec-title"><span class="no">✦</span><h2>아이들은 왜 AI에 마음을 열까?</h2></div>
   <div class="card pine">
     <h3>같은 땅, 다른 언어</h3>
