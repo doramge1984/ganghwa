@@ -361,6 +361,10 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .vsbox p{margin:.2rem 0}
 .vsbox .small{text-decoration:line-through;opacity:.7}
 .lq-err{color:var(--wine);font-size:.85rem;margin-top:.4rem;font-weight:700}
+.fp-go{margin-top:12px;text-align:center}
+.fp-go .fp-gem{width:100%;font-size:1.02rem;padding:14px 16px;border:0;cursor:pointer}
+.fp-go .small{margin-top:8px}
+.fp-go .fp-gem{justify-content:center;background:var(--wine);color:#fff}
 </style>
 </head>
 <body>
@@ -506,8 +510,9 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <summary>✨ 프롬프트 활용법 (RAG) <span class="fp-open">눌러서 열기</span></summary>
     <div class="fp-body">
       <div class="chips fp-topic"><button type="button" class="chip on" data-t="0">💬 신조어</button><button type="button" class="chip" data-t="1">🎭 공연</button><button type="button" class="chip" data-t="2">📍 장소</button><button type="button" class="chip" data-t="3">🧳 여행</button></div>
-      <div class="chips fp-key"><button type="button" class="chip" data-k="m6">최근 6개월간</button><button type="button" class="chip" data-k="d">2026년 12월 기준</button><button type="button" class="chip" data-k="s">최신 정보를 검색해서</button><button type="button" class="chip" data-k="src">출처 링크와 함께</button><button type="button" class="chip" data-k="map">📍 구글 지도로 위치도</button></div>
+      <p class="small fp-hint">주제를 누르면 화면과 같은 프롬프트가 나와요. <b style="color:#c8102e">빨간 글씨</b>가 최신성 키워드예요.</p>
       <div class="pcard"><pre class="ptext" id="fpOut"></pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
+      <div class="fp-go"><button type="button" class="btn fp-gem">✨ 복사하고 제미나이에서 해 보기</button><p class="small">제미나이가 열리면 입력창을 꾹 눌러 <b>붙여넣기</b> → 보내기만 누르세요.</p></div>
     </div>
   </details>
 
@@ -1183,6 +1188,11 @@ function copyText(t,btn,msg){
   const fb=()=>{try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}catch(e){alert('자동 복사가 안 됐어요. 글상자를 길게 눌러 복사해 주세요.');}};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb);}else fb();
 }
+document.addEventListener('click',e=>{const g=e.target.closest('.fp-gem');if(!g)return;const t=(document.getElementById('fpOut')||{}).textContent||'';
+  try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(_){}
+  try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});}catch(_){}
+  const o=g.textContent;g.textContent='✓ 복사됐어요! 제미나이로 이동해요';setTimeout(()=>{g.textContent=o;},2500);
+  window.open('https://gemini.google.com/app','_blank','noopener');});
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const p=b.closest('.pcard');const pre=p&&p.querySelector('.ptext');if(pre)copyText(pre.textContent,b);});
 
 /* ===== 퀴즈 ===== */
@@ -1290,17 +1300,13 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
 
 /* ===== 프롬프트 활용법 (최신성 키워드 버튼) ===== */
 (function(){var box=document.getElementById('fp');if(!box)return;
- var B=['초등학생, 중학생, 고등학생이 많이 쓰는 신조어를 뜻과 예문과 함께 알려줘.',
-  '인천에서 초등학생과 볼 만한 크리스마스 공연을 날짜, 장소, 가격과 함께 알려줘.',
-  '아이와 갈 만한 인천의 실내 놀이 공간을 운영 시간, 휴무일과 함께 알려줘.',
-  '12월 마지막 주에 초등학생 아이와 갈 2박 3일 가족 여행 일정을 짜 줘.'];
+ var F=['<b style="color:#c8102e">최근 6개월간</b> 초등학생, 중학생, 고등학생이 많이 쓰는 신조어를 뜻과 예문과 함께 알려줘.',
+  '이번 달 인천에서 초등학생과 볼 만한 크리스마스 공연을 <b style="color:#c8102e">최신 정보로 검색해서</b> 날짜·가격과 함께 알려줘.',
+  '이번 주말 아이와 갈 만한 인천 실내 놀이 공간 중 <b style="color:#c8102e">지금 운영 중인 곳</b>만, 휴무일까지 확인해 줘.',
+  '12월 마지막 주 2박 3일 가족 여행 일정 짜 줘. <b style="color:#c8102e">최근 3개월 후기</b>와 현재 운영 여부를 반영해 줘.'];
  var out=document.getElementById('fpOut'),topic=0;
- function on(k){var b=box.querySelector('[data-k="'+k+'"]');return b&&b.classList.contains('on');}
- function render(){var pre=[];if(on('d'))pre.push('2026년 12월 기준으로');if(on('m6'))pre.push('최근 6개월간');if(on('s'))pre.push('최신 정보를 검색해서');
-  var s=(pre.length?pre.join(' ')+' ':'')+B[topic]+(on('map')?' 구글 지도로 위치와 영업시간도 보여 줘.':'')+(on('src')?' 출처 링크도 함께 달아 줘.':'');
-  out.textContent=s;out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');}
+ function render(){out.innerHTML=F[topic];out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');}
  box.querySelectorAll('.fp-topic .chip').forEach(function(c){c.onclick=function(){box.querySelectorAll('.fp-topic .chip').forEach(function(x){x.classList.toggle('on',x===c)});topic=+c.dataset.t;render();};});
- box.querySelectorAll('.fp-key .chip').forEach(function(c){c.onclick=function(){var was=c.classList.contains('on');var G=['m6','d','s'];if(G.indexOf(c.dataset.k)>=0){box.querySelectorAll('.fp-key .chip').forEach(function(x){if(G.indexOf(x.dataset.k)>=0)x.classList.remove('on');});}c.classList.toggle('on',!was);render();};});
  render();})();
 /* ===== 실시간 퀴즈 (웹PPT와 연결: board gh_lq_ctl / gh_lq) ===== */
 (function(){
