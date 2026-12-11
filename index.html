@@ -1315,13 +1315,13 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
 /* ===== 실시간 퀴즈 (웹PPT와 연결: board gh_lq_ctl / gh_lq) ===== */
 (function(){
   const LQ=[
-    {k:'1',q:'‘아자스’는 무슨 뜻일까요?',o:['아자아자 파이팅','아, 잘 자','고맙습니다'],a:2,ex:'일본어 ‘아리가토 고자이마스’의 줄임말이에요.'},
-    {k:'2',q:'‘밤티’는 무슨 뜻일까요?',o:['못생겼거나 별로인 것','밤에 먹는 티','밤새 티 내기'],a:0,ex:'온라인 게임 이용자의 별명에서 시작된 말이라고 해요.'},
-    {k:'3',q:'‘샤갈’은 언제 쓸까요?',o:['화가 이야기할 때','어이없고 당황스러울 때','샤워하러 갈 때'],a:1,ex:'어이없고 당황스러울 때, 짜증 날 때 쓰는 말이에요.'},
-    {k:'4',q:'‘점메추’는 무슨 뜻일까요?',o:['점심 메뉴 추천해 줘','점점 메롱 추가','점수 메기기 추첨'],a:0,ex:'네 글자로 “오늘 점심 뭐 먹지?”를 끝내요. 저녁은 ‘저메추’!'},
-    {k:'🎁',q:'‘롬곡웊눞’은 무슨 뜻일까요?',text:1,ans:'폭풍 눈물',ex:'‘폭풍 눈물’을 뒤집어 쓴 말이에요. 글자 모양을 바꿔 쓰는 ‘야민정음’이라고 해요.'},
+    {k:'1',q:'‘아자스’는 무슨 뜻일까요?',o:['아자아자 파이팅','아, 잘 자','고맙습니다']},
+    {k:'2',q:'‘밤티’는 무슨 뜻일까요?',o:['못생겼거나 별로인 것','밤에 먹는 티','밤새 티 내기']},
+    {k:'3',q:'‘샤갈’은 언제 쓸까요?',o:['화가 이야기할 때','어이없고 당황스러울 때','샤워하러 갈 때']},
+    {k:'4',q:'‘점메추’는 무슨 뜻일까요?',o:['점심 메뉴 추천해 줘','점점 메롱 추가','점수 메기기 추첨']},
+    {k:'🎁',q:'‘롬곡웊눞’은 무슨 뜻일까요?',text:1},
     {k:'AI',q:'최신 AI는 언제까지의 데이터를 학습했을까요?',o:['지난달','3~5개월 전','6개월~1년 전','1~2년 전'],poll:1},
-    {k:'보너스',bonus:1,q:'‘야르’는 언제 쓸까요?',o:['신나고 기분 좋을 때','화가 날 때','졸릴 때'],a:0,ex:'기분이 좋거나 신날 때 쓰는 말이에요. ‘이 카페 야르하다’처럼도 써요.'}
+    {k:'보너스',bonus:1,q:'‘야르’는 언제 쓸까요?',o:['신나고 기분 좋을 때','화가 날 때','졸릴 때']}
   ];
   const C='①②③④';
   const aiBox=document.getElementById('lqAi'),aiBody=document.getElementById('lqAiBody'),aiDot=document.getElementById('lqAiDot');let aiSeen=null;
@@ -1349,9 +1349,8 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
     const lab=Q.bonus?'🎁 보너스 문제':Q.text?'🎁 보너스 문제 · 주관식':Q.poll?'🤖 AI 퀴즈':'문제 '+sel;
     if(s==='wait'){const n=Q.text?0:Q.o.length;body.innerHTML=`<div class="lq-blur"><div class="lq-bin" aria-hidden="true"><div class="lq-q"><small>${lab}</small>${Q.text?'‘○○○○’은 무슨 뜻일까요?':Q.poll?'○○ ○○는 ○○○○의 ○○○를 ○○○○○○?':'‘○○○’는 무슨 뜻일까요?'}</div>${Q.text?'<div class="field">○○○○○</div>':'<div class="lq-opts">'+Array.from({length:n},(_,i)=>`<div class="lq-opt">${C[i]} ○○○○○○○</div>`).join('')+'</div>'}</div><div class="lq-lock">🔒 곧 열려요</div></div>`;return;}
     if(s==='closed'){
-      let ans=Q.text?esc(Q.ans)+' · '+esc(Q.ex):Q.poll?'선생님 설명을 들어 보세요!':C[Q.a]+' '+esc(Q.o[Q.a])+' · '+esc(Q.ex);
-      let mine=sent==null?'':Q.text?'내 답: '+esc(sent):'내가 고른 답: '+C[sent]+(!Q.poll&&sent===Q.a?' 🎉 정답!':'');
-      body.innerHTML=`<div class="lq-closed"><b>${lab} 마감!</b><br>${Q.poll?'':'정답: '}${ans}<br><span class="small">${mine}</span></div>`;return;}
+      let mine=sent==null?'':Q.text?'내 답: '+esc(sent):'내가 고른 답: '+C[sent];
+      body.innerHTML=`<div class="lq-closed"><b>${lab} 마감!</b><br>${Q.poll?'선생님 설명을 들어 보세요!':'정답은 앞 화면에서 함께 확인해요 👀'}<br><span class="small">${mine}</span></div>`;return;}
     if(sent!=null){body.innerHTML=`<div class="lq-done">✅ 보냈어요! (내 답: ${Q.text?esc(sent):C[sent]})<br><span class="small">화면에 내 닉네임이 떴는지 확인해 보세요!</span></div>`;return;}
     if(Q.text){body.innerHTML=`<div class="lq-q"><small>${lab}</small>${esc(Q.q)}</div><input class="field lq-text" maxlength="20" placeholder="뜻을 짧게 적어 주세요"><button type="button" class="btn wine lq-send">📮 답 보내기</button><div class="lq-err"></div>`;}
     else{body.innerHTML=`<div class="lq-q"><small>${lab}</small>${esc(Q.q)}</div><div class="lq-opts">${Q.o.map((t,i)=>`<button type="button" class="lq-opt" data-i="${i}">${C[i]} ${esc(t)}</button>`).join('')}</div><button type="button" class="btn wine lq-send">📮 보내기</button><div class="lq-err"></div>`;
