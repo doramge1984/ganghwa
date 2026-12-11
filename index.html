@@ -1301,9 +1301,9 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
 /* ===== 프롬프트 활용법 (최신성 키워드 버튼) ===== */
 (function(){var box=document.getElementById('fp');if(!box)return;
  var F=['<b style="color:#c8102e">최근 6개월간</b> 초등학생, 중학생, 고등학생이 많이 쓰는 신조어를 뜻과 예문과 함께 알려줘.',
-  '이번 달 인천에서 초등학생과 볼 만한 크리스마스 공연을 <b style="color:#c8102e">최신 정보로 검색해서</b> 날짜·가격, 구글 지도 위치와 함께 알려줘.',
-  '이번 주말 7살 아이와 갈 만한 인천 실내 놀이 공간 중 <b style="color:#c8102e">지금 운영 중인 곳</b>만, 휴무일과 구글 지도 위치까지 확인해 줘.',
-  '인천에서 출발하는 중학생 아이와 12월 마지막 주 2박 3일 가족 여행 일정 짜 줘. <b style="color:#c8102e">최근 3개월 후기</b>와 현재 운영 여부를 반영하고, 장소마다 구글 지도 위치도 붙여 줘.'];
+  '이번 달 인천(강화도 포함)에서 초등학생과 볼 만한 크리스마스 공연을 <b style="color:#c8102e">최신 정보로 검색해서</b> 날짜·가격, 구글 지도 위치와 함께 알려줘.',
+  '이번 주말 7살 아이와 갈 만한 인천(강화도 포함) 실내 놀이 공간 중 <b style="color:#c8102e">지금 운영 중인 곳</b>만, 휴무일과 구글 지도 위치까지 확인해 줘.',
+  '강화도에서 출발하는 중학생 아이와 12월 마지막 주 2박 3일 가족 여행 일정 짜 줘. <b style="color:#c8102e">최근 3개월 후기</b>와 현재 운영 여부를 반영하고, 장소마다 구글 지도 위치도 붙여 줘.'];
  var out=document.getElementById('fpOut'),topic=0;
  function render(){out.innerHTML=F[topic];out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');}
  box.querySelectorAll('.fp-topic .chip').forEach(function(c){c.onclick=function(){box.querySelectorAll('.fp-topic .chip').forEach(function(x){x.classList.toggle('on',x===c)});topic=+c.dataset.t;render();};});
