@@ -1670,6 +1670,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 .slide.kn.lt .tag::before{background:linear-gradient(90deg,transparent,#9b1f2f)}
 .slide.kn.lt .tag{color:#7d6b5d!important}
 .slide.v2.kn.lt::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#9b1f2f 0 28px,#f3ece1 28px 34px,#1d4a3c 34px 62px,#f3ece1 62px 68px);opacity:.0}
+.kidsv .kreset{position:absolute;right:40px;top:34px;background:transparent;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.35);font-size:15px;border-radius:999px;padding:6px 14px;cursor:pointer;opacity:.5;transition:opacity .2s}.kidsv .kreset:hover{opacity:1;color:#f0d48a;border-color:#f0d48a}
 </style>
 </head>
 <body>
@@ -1698,7 +1699,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 <div class="center kidsv">
   <div class="tag a">시작 투표 · 웹페이지 1교시 탭 맨 위</div>
   <h2 class="a">오늘 오신 분들의 <em>아이들</em>은?</h2>
-  <p class="lead a">첫째·둘째·셋째, 아이마다 하나씩 눌러 주세요</p>
+  <p class="lead a">첫째·둘째·셋째, 아이마다 하나씩 · 첫째만 눌러도 돼요</p>
   <div class="kbars a">
     <div class="kb"><i></i><b>0</b><span>유아</span></div>
     <div class="kb"><i></i><b>0</b><span>초1~3</span></div>
@@ -1708,6 +1709,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
     <div class="kb"><i></i><b>0</b><span>대학생</span></div>
   </div>
   <p class="knum a">참여 <b class="kp">0</b>명 · 아이 <b class="kc">0</b>명</p>
+  <button class="kreset" type="button" title="투표 기록 비우기">↺ 기록 비우기</button>
 </div>
 <script>(function(){var root=document.currentScript.previousElementSibling,slide=root.closest('.slide'),bars=root.querySelectorAll('.kb'),t=null;
 function draw(list){var c=[0,0,0,0,0,0];list.forEach(function(a){a.forEach(function(k){if(k>=0&&k<6)c[k]++;});});var mx=Math.max(1,Math.max.apply(null,c)),tot=c.reduce(function(a,b){return a+b;},0),top=c.indexOf(Math.max.apply(null,c));
@@ -1715,6 +1717,7 @@ function draw(list){var c=[0,0,0,0,0,0];list.forEach(function(a){a.forEach(funct
  root.querySelector('.kp').textContent=list.length;root.querySelector('.kc').textContent=tot;}
 async function load(){if(typeof LQsb==='undefined'||!LQsb)return;var r=await LQsb.from('comments').select('text').eq('board','gh_kids');if(r.error)return;
  draw((r.data||[]).map(function(x){try{var a=JSON.parse(x.text);return Array.isArray(a)?a.map(Number):[];}catch(e){return [];}}).filter(function(a){return a.length;}));}
+root.querySelector('.kreset').addEventListener('click',async function(e){e.stopPropagation();if(typeof LQsb==='undefined'||!LQsb){alert('인터넷 연결을 확인해 주세요.');return;}if(!confirm('학교급 투표 기록을 모두 지울까요? 되돌릴 수 없어요.'))return;var r=await LQsb.from('comments').delete().eq('board','gh_kids');if(r.error){alert('지우지 못했어요: '+r.error.message);return;}draw([]);});
 new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load();t=setInterval(load,3000);}}else if(t){clearInterval(t);t=null;}}).observe(slide,{attributes:true,attributeFilter:['class']});})();</script></div><div class="snum">3</div><template class="notes"><p>"강의 시작 전에 하나만 여쭤볼게요. 웹페이지 1교시 탭 맨 위에 ‘우리 아이는 지금 어디에 다니나요?’가 있어요. 첫째, 둘째, 셋째, 아이마다 하나씩 눌러 주세요. 둘째가 없으시면 ‘없음’을 누르시면 됩니다."</p><p>(막대가 올라가는 것을 보며) "오, 초등 어머님들이 많으시네요. / 중고등 자녀를 둔 분이 많으시네요. 오늘 예시는 그쪽 이야기를 더 많이 해 볼게요."</p><p class="cue"><b>진행</b> 30초~1분. 막대는 3초마다 저절로 올라갑니다. 가장 많은 학교급 막대가 금색으로 빛나니, 그 학교급에 맞춰 이후 예시(초등: 게임·유튜브 / 중고등: SNS·디스코드·진로)를 조절합니다.</p></template></section>
 <section class="slide th-wine title" data-sec="1교시 · 엄마는 몰라!" data-i="3"><div class="inner">
 <div class="center">
@@ -2059,7 +2062,7 @@ new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load()
     <p>✅ 제미나이 앱 열어 두기</p>
   </div>
   <div class="clock a" data-min="10">10:00</div>
-</div><a class="nextfile" href="웹PPT_2교시.html">▶ 2교시 웹PPT 열기</a></div><div class="snum">30</div><template class="notes"><p>"그럼 AI를 아이와 어떻게 함께 쓸까요? 쉬는 시간 뒤에 직접 휴대폰으로 해 보겠습니다."</p><p>"쉬는 동안 챗GPT 앱에 로그인해 두세요. 크리스마스 카드 만들 때 필요합니다. 제미나이 앱도 열어 두시고요. 10분 뒤에 뵙겠습니다."</p><p class="cue"><b>진행</b> 화면의 시계를 클릭하면 10분 타이머가 시작됩니다. 쉬는 동안 로그인이 어려운 분을 돕습니다.</p></template></section>
+</div><a class="nextfile" href="2교시.html">▶ 2교시 웹PPT 열기</a></div><div class="snum">30</div><template class="notes"><p>"그럼 AI를 아이와 어떻게 함께 쓸까요? 쉬는 시간 뒤에 직접 휴대폰으로 해 보겠습니다."</p><p>"쉬는 동안 챗GPT 앱에 로그인해 두세요. 크리스마스 카드 만들 때 필요합니다. 제미나이 앱도 열어 두시고요. 10분 뒤에 뵙겠습니다."</p><p class="cue"><b>진행</b> 화면의 시계를 클릭하면 10분 타이머가 시작됩니다. 쉬는 동안 로그인이 어려운 분을 돕습니다.</p></template></section>
 <section class="slide th-pine " data-sec="1교시 보너스 · 예비" data-i="30"><div class="inner">
 <div class="center">
   <div class="tag a">“엄마는 몰라” 퀴즈 Q2</div>
@@ -2377,7 +2380,7 @@ new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load()
   <div class="eyebrow a">2교시 · 11:00~11:50</div>
   <h1 class="hero a">AI와 함께하는<br>우리 가족 소통 레시피</h1>
   <p class="sub a">막을 수 없다면 · AI 바로 알기 · 우리 가족 소통 레시피 · 아이 혼자 쓸 때 · 우리 가족 약속</p>
-</div><a class="nextfile prevfile" href="웹PPT_1교시.html">◀ 1교시로</a></div><div class="snum">62</div><template class="notes"><p>"다들 돌아오셨죠? 챗GPT 로그인 하신 분 손 한번 들어 주세요. 아직 못 하신 분은 크리스마스 카드 만들 때 옆 분과 같이 하셔도 됩니다."</p></template></section>
+</div><a class="nextfile prevfile" href="1교시.html">◀ 1교시로</a></div><div class="snum">62</div><template class="notes"><p>"다들 돌아오셨죠? 챗GPT 로그인 하신 분 손 한번 들어 주세요. 아직 못 하신 분은 크리스마스 카드 만들 때 옆 분과 같이 하셔도 됩니다."</p></template></section>
 <section class="slide th-pine v2 kn" data-sec="2교시 ① 막을 수 없다면" data-i="62"><div class="inner">
 <div class="center s0b">
   <p class="b0 a"><span class="b0i ok"><svg viewBox="0 0 24 24" width="46" height="46"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#fff"/><path d="m8.5 12 2.5 2.5 4.8-5" fill="none" stroke="#1d6b4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>광고는 <em class="g">막을 수 있어요.</em></p>
@@ -3449,7 +3452,7 @@ if(slide.classList.contains('on'))start();
 </div></div><div class="snum">155</div><template class="notes"><p>"지금까지 보여 드린 레시피는 모두 부모용이에요. 그럼 아이 혼자 AI를 쓸 때는 어떨까요?"</p><p class="clk"><b>▶ 클릭</b> "특히 사진 한 장 공부법을 아이 혼자, 어린 아이가 쓰면 답만 뚝딱 나오는 걸 공부라고 오해할 수 있어요. 그래서 아이에게는 이 방법을 추천하지 않습니다."</p><p class="clk"><b>▶ 클릭</b> "아이는 제미나이의 가이드 학습, 챗GPT의 공부 모드처럼 질문을 돌려주는 모드로 공부하게 도와주세요."</p><p class="clk"><b>▶ 클릭</b> "그리고 부모님이 먼저 이 모드로 공부해 보시면 아이에게 설명하기가 훨씬 쉬워요. 그럼 아이 혼자 AI를 쓸 때는 어떻게 해야 할까요?"</p></template></section>
 </div></div>
 <aside id="notes"><header><b id="nTitle">강사 대본</b><span>N 닫기 · 지금 화면에서 할 말</span></header><div id="notesBody"></div><div id="nextPrev"></div></aside>
-<div id="nav"><span id="partSw"><a href="웹PPT_1교시.html" data-p="1">1교시</a><a href="웹PPT_2교시.html" data-p="2">2교시</a></span><button id="bNotes" class="wide" title="강사 대본 (N)">📝 대본</button><button id="bGrid" class="wide" title="목록 (G)">☰ 목록</button><button id="bFS" class="wide" title="전체화면 (F)">⛶ 전체</button><button id="bPrev" title="이전">‹</button><button id="bNext" title="다음">›</button></div>
+<div id="nav"><span id="partSw"><a href="1교시.html" data-p="1">1교시</a><a href="2교시.html" data-p="2">2교시</a></span><button id="bNotes" class="wide" title="강사 대본 (N)">📝 대본</button><button id="bGrid" class="wide" title="목록 (G)">☰ 목록</button><button id="bFS" class="wide" title="전체화면 (F)">⛶ 전체</button><button id="bPrev" title="이전">‹</button><button id="bNext" title="다음">›</button></div>
 <div id="hud"><span class="sec" id="hudSec"></span><span><kbd>→</kbd>다음 <kbd>N</kbd>대본 <kbd>F</kbd>전체화면 <kbd>G</kbd>목록 <kbd>숫자+Enter</kbd>이동 <kbd>?</kbd>도움말</span><span id="hudNum"></span></div>
 <div id="grid"></div>
 <div id="jump"></div>
