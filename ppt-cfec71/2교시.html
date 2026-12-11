@@ -387,6 +387,16 @@ h2.mid{font-size:68px}
 .m15f figcaption b{color:var(--wine)}
 .m15ph{width:300px;height:475px;display:flex;justify-content:center}
 .m15ph .mphone{transform:scale(.74);transform-origin:top center;margin:0}
+.m15web{width:262px;height:475px;border-radius:38px;background:#1d2420;padding:11px;box-sizing:border-box;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.m15web{display:block;position:relative;text-decoration:none;cursor:pointer}
+.m15web img{width:100%!important;height:auto!important;object-fit:fill!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+.m15tap{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;background:rgba(24,128,56,.92);color:#fff;font-size:15px;font-weight:800;border-radius:999px;padding:6px 14px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.m15web .scr{width:100%;height:100%;overflow:hidden;border-radius:28px;background:#fff}
+.m15web img{width:100%;display:block;transform:translateY(0)}
+.m15res.shown .m15web img{animation:m15scroll 26s ease-in-out 1s infinite alternate}
+@keyframes m15scroll{0%,8%{transform:translateY(0)}100%{transform:translateY(calc(-100% + 453px))}}
+.m15f figcaption small{font-size:17px;color:#6b6f69}
+.m15go{display:inline-block;margin-top:6px;font-size:15px!important;padding:5px 12px!important}
 .m15done{width:300px;height:475px;border-radius:18px;background:#fff;border:3px solid var(--pine);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;box-sizing:border-box}
 .m15done .m15big{font-size:80px;line-height:1}.m15done>b{font-size:30px;color:var(--pine)}.m15done p{font-size:20px;line-height:1.5;margin:0}
 .m15done .gbtns{display:flex;flex-direction:column;gap:8px;margin-top:6px}
