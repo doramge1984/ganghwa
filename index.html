@@ -933,7 +933,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 ① 아이·부모·선생님 입장에서 각각 생각해 줘
 ② 선택지 3가지를 장단점과 함께 펼쳐 줘
 ③ 각 선택지를 아이와 나눌 질문으로 바꿔 줘</pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
-        <div class="pcard"><div class="ptitle">🤝 학부모 사이 · 아이 싸움이 어른 싸움으로 번지지 않게</div><pre class="ptext">[상황] 초3 아들이 놀이터에서 친구와 싸워서 얼굴에 긁힌 상처가 생겼어. 상대 아이 엄마와는 같은 아파트에 살고 아는 사이야.
+        <div class="pcard"><div class="ptitle">🤝 학부모 사이 · 아이 싸움이 어른 싸움으로 번지지 않게</div><pre class="ptext">[상황] 초3 아들이 놀이터에서 친구와 싸워서 얼굴에 긁힌 상처가 생겼어. 상대 아이 엄마와는 같은 동네에 살고 아는 사이야.
 ① 우리 아이·상대 아이·상대 부모·선생님 입장에서 각각 생각해 줘
 ② 선택지 3가지를 장단점과 함께 펼쳐 줘
 ③ 우리 아이와 나눌 질문, 그리고 상대 부모에게 보낼 차분한 첫 메시지를 써 줘</pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
@@ -1227,7 +1227,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.glbar button');
   ];
   var WHO={none:[
     {id:"fam",t:"우리 가족",tip:"기본",v:"엄마, 아빠, 아이 가족"},
-    {id:"kid",t:"아이 혼자",v:"잠옷 입은 아이 한 명"},
+    {id:"kid",t:"아이 혼자",v:"아이 한 명"},
     {id:"ani",t:"동물 친구들",v:"곰, 토끼, 여우 같은 동물 친구들"},
     {id:"no",t:"사람 없이 풍경만",v:"사람 없이 풍경과 사물만"},
     {id:"custom",t:"✏️ 직접 쓰기",custom:true,ph:"예) 엄마와 딸 둘, 강아지 한 마리"}
@@ -1366,7 +1366,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.glbar button');
       f("\n\n[장면]\n- 장면: "); p("scene"); f("\n- 옷: "); p("outfit"); f("\n- 표정: "); p("face"); }
     f("\n- 소품: "); p("props");
     f("\n- 분위기: 따뜻하고 포근한 크리스마스, 빨강·초록·금색 포인트, 반짝이는 조명");
-    if(pick[mode].place!=="none"){ f("\n\n[카드 문구]\n- "); p("place"); f(" '"); p("msg"); f("'라고 "); p("font"); f("로 또렷하게 써 주세요.\n- 글자는 한 글자도 틀리거나 빠지지 않게, 적은 그대로 정확하게 쓸 것. 다른 글자는 넣지 말 것"); }
+    if(pick[mode].place!=="none"){ f("\n\n[카드 문구]\n- "); p("place"); f(" '"); p("msg"); f("'라고 또렷하게 써 주세요.\n- 글자체: "); p("font"); f("\n- 글자는 한 글자도 틀리거나 빠지지 않게, 적은 그대로 정확하게 쓸 것. 다른 글자는 넣지 말 것"); }
     else { f("\n\n[카드 문구]\n- 그림 안에 글자는 넣지 말 것"); }
     f("\n\n- 세로로 긴 카드 비율, 정확히 한 장만 생성");
     out.innerHTML="";
