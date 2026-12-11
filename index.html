@@ -388,6 +388,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .adbtns.onebtn{grid-template-columns:1fr;margin:.7rem 0 0}.adbtns a.gem{background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}.adbtns a.gpt{background:#111}
 .adbtns.tri{grid-template-columns:1fr 1fr 1fr}.adbtns.tri a{font-size:.92em;padding:.75rem .3rem}
 .xtabs{display:flex;gap:8px;margin:.6rem 0}.xtabs button,.xdes button{border:1.5px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:.5rem .9rem;font:inherit;font-weight:700;cursor:pointer}.xtabs button.on{background:var(--wine,#8a2b2b);color:#fff;border-color:transparent}.xdes{display:flex;flex-wrap:wrap;gap:8px;margin:.4rem 0 .8rem}.xdes button.on{background:var(--pine,#1f4d3d);color:#fff;border-color:transparent}
+#xcard .xb-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0}#xcard .xb-tab{font:inherit;font-weight:800;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:.55rem .9rem;text-align:left}#xcard .xb-tab small{display:block;font-size:.72em;font-weight:600;opacity:.7}#xcard .xb-tab[aria-selected="true"]{background:var(--wine);border-color:var(--wine);color:#fff}#xcard .xb-safe{background:#fff3ee;border:1.5px dashed #e3a993;border-radius:12px;padding:.7rem .9rem;margin:.4rem 0 .8rem;font-size:.9em}#xcard .xb-g{margin:0 0 14px}#xcard .xb-g h5{margin:0 0 6px;font-size:.95em;display:flex;gap:8px;align-items:baseline}#xcard .xb-g h5 em{font-style:normal;font-size:.78em;color:var(--muted);font-weight:600}#xcard .xb-chips{display:flex;flex-wrap:wrap;gap:6px}#xcard .xb-chip{font:inherit;font-size:.9em;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.38rem .85rem}#xcard .xb-chip[aria-pressed="true"]{background:var(--pine3);border-color:var(--pine3);color:#fff}#xcard .xb-chip .tip{font-size:.75em;opacity:.75;margin-left:5px}#xcard .xb-free{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:.9em;border:1.5px solid var(--wine2);border-radius:10px;padding:.5rem .7rem}#xcard .xb-note{margin:6px 0 0;font-size:.82em;font-weight:700;color:var(--wine)}#xcard details.more{border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;margin:4px 0 14px;background:#fffdf8}#xcard details.more summary{cursor:pointer;font-weight:800}#xcard details.more summary span{font-weight:600;font-size:.82em;color:var(--muted);margin-left:6px}#xcard details.more[open] summary{margin-bottom:10px}#xcard .xb-att{background:#eef5ef;border:1px solid #cfe1d3;border-radius:10px;padding:.55rem .8rem;margin:0 0 8px;font-size:.9em}#xcard .xb-hint{font-size:.82em;color:var(--muted);margin:0 0 6px}#xcard .xb-pre{max-height:320px;overflow:auto;white-space:pre-wrap}#xcard .xb-pre .pk{color:var(--wine);font-weight:800;transition:background .45s,box-shadow .45s}#xcard .xb-pre .pk.flash{background:rgba(255,201,60,.4);box-shadow:0 0 0 4px rgba(255,201,60,.4);border-radius:4px}@media(min-width:900px){#xcard .xb{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}#xcard .xb-out{position:sticky;top:70px}}
 </style>
 </head>
 <body>
@@ -593,24 +594,28 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   <div class="card">
     <h3>🎓 켜는 법</h3>
     <div class="grid2">
-      <div class="pcard" style="margin:0"><div class="ph">제미나이 ‘가이드 학습’</div>
-        <p class="small" style="color:var(--ink)">입력창 <b>＋</b> → <b>도구 더보기</b> → <b>가이드 학습</b><br>또는 질문 끝에 “가이드 학습 기능을 사용해”라고 덧붙이기</p>
+      <div class="pcard" style="margin:0"><div class="ph">제미나이 · 가이드 학습</div>
+        <p class="small" style="color:var(--ink)">입력창 <b>＋</b> → <b>가이드 학습</b></p>
         <div class="adbtns onebtn"><a class="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ 제미나이 열기</a></div></div>
-      <div class="pcard" style="margin:0"><div class="ph">챗GPT ‘공부 모드’</div>
-        <p class="small" style="color:var(--ink)">입력창에 <b>“스터디 모드”</b>라고 쓰면 → <b>[스터디 모드 시작하기]</b> 누르기<br>또는 입력창 <b>＋</b> → <b>공부하기</b> · 아래 버튼으로 바로 열기 (로그인 필요)</p>
-        <p class="small" style="color:#8a2b2b;font-weight:700;margin:.5rem 0 0">💻 스터디 모드는 지금 업데이트 중이라 휴대폰에서는 안 될 수 있어요. 안 되면 노트북이나 PC에서 해 보세요.</p>
-        <div class="adbtns onebtn"><a class="gpt" href="https://chatgpt.com/?hints=study" target="_blank" rel="noopener">📖 챗GPT 공부 모드 열기</a></div></div>
+      <div class="pcard" style="margin:0"><div class="ph">챗GPT · 공부하기</div>
+        <p class="small" style="color:var(--ink)">입력창에 <b>“스터디 모드”</b> → <b>[스터디 모드 시작하기]</b></p>
+        <div class="adbtns onebtn"><a class="gpt" href="https://chatgpt.com/?hints=study" target="_blank" rel="noopener">📖 챗GPT 공부하기 열기</a></div>
+        <p class="small" style="color:#8a2b2b;margin:.4rem 0 0">💻 휴대폰에서 안 되면 노트북·PC로</p></div>
     </div>
-    <p class="small">둘 다 무료 계정에서 쓸 수 있어요. 메뉴 위치는 앱 업데이트에 따라 조금씩 달라질 수 있어요.<br>챗GPT는 자녀 계정을 보호자와 연결하면 ‘공부 시간’(정한 시간에 공부 모드로 시작)과 ‘방해 금지 시간’(정한 시간에 사용 차단)을 정할 수 있어요.</p>
+    <details class="addt"><summary>더 알아보기</summary>
+      <ul class="clean"><li>둘 다 무료 계정에서 쓸 수 있어요. 메뉴 위치는 업데이트로 조금씩 바뀔 수 있어요.</li>
+      <li>제미나이는 질문 끝에 “가이드 학습 기능을 사용해”라고 써도 돼요.</li>
+      <li>챗GPT는 자녀 계정을 보호자와 연결하면 ‘공부 시간’과 ‘방해 금지 시간’을 정할 수 있어요.</li></ul>
+    </details>
   </div>
 
   <div class="card">
     <h3>🌍 같은 질문, 학년만 바꿔 봤어요</h3>
-    <p class="small"><b>제미나이 가이드 학습</b>에 “○학년이야. 지구의 자전과 공전이 뭐야?”라고만 물었어요. 학년에 따라 AI가 쓰는 말과 질문이 달라져요. (실제 대화)</p>
-    <div class="adbtns tri"><a class="gem" href="https://share.gemini.google/gsnSVnzbEeu7" target="_blank" rel="noopener">초등 4학년</a><a class="gem" href="https://share.gemini.google/Zy3hzcT4DeJT" target="_blank" rel="noopener">중학교 1학년</a><a class="gem" href="https://share.gemini.google/1t2zPkqa60dM" target="_blank" rel="noopener">고등학교 1학년</a></div>
-    <p class="small" style="margin-top:.8rem"><b>챗GPT 공부하기</b>로도 똑같이 물어봤어요. 설명 뒤에 퀴즈로 확인해 줘요.</p>
-    <div class="adbtns tri"><a class="gpt" href="https://chatgpt.com/share/6b1c414b-2b4c-83e8-87af-ab74431dc2c2" target="_blank" rel="noopener">초등 4학년</a><a class="gpt" href="https://chatgpt.com/share/6b1c4165-86ac-83ec-9097-362c73fd20df" target="_blank" rel="noopener">중학교 1학년</a><a class="gpt" href="https://chatgpt.com/share/6b1c4177-1894-83ee-8fa3-3d43e4603c0a" target="_blank" rel="noopener">고등학교 1학년</a></div>
-    <p class="small">💡 질문할 때 아이 학년을 꼭 말해 주세요. 너무 어렵거나 쉬우면 “더 쉽게”, “더 어렵게”라고 다시 말하면 돼요.</p>
+    <p class="small">“○학년이야. 지구의 자전과 공전이 뭐야?” 실제 대화예요. <b>학년을 말하면 설명이 달라져요.</b></p>
+    <p class="small" style="margin:.5rem 0 0"><b>제미나이</b></p>
+    <div class="adbtns tri"><a class="gem" href="https://share.gemini.google/gsnSVnzbEeu7" target="_blank" rel="noopener">초4</a><a class="gem" href="https://share.gemini.google/Zy3hzcT4DeJT" target="_blank" rel="noopener">중1</a><a class="gem" href="https://share.gemini.google/1t2zPkqa60dM" target="_blank" rel="noopener">고1</a></div>
+    <p class="small" style="margin:.5rem 0 0"><b>챗GPT</b></p>
+    <div class="adbtns tri"><a class="gpt" href="https://chatgpt.com/share/6b1c414b-2b4c-83e8-87af-ab74431dc2c2" target="_blank" rel="noopener">초4</a><a class="gpt" href="https://chatgpt.com/share/6b1c4165-86ac-83ec-9097-362c73fd20df" target="_blank" rel="noopener">중1</a><a class="gpt" href="https://chatgpt.com/share/6b1c4177-1894-83ee-8fa3-3d43e4603c0a" target="_blank" rel="noopener">고1</a></div>
   </div>
 
   <div class="card">
@@ -668,19 +673,28 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   <p class="small">‘나를 닮은 캐릭터 인사카드 제작 챗봇’이 묻던 질문을 버튼으로 옮겼어요. 기념일 → 받는 사람 → 인사말 → 스타일 → 옷 순서로 누르면 요청 문장이 완성돼요. 오늘은 크리스마스, 집에 가서는 설날·추석·생일·어버이날 카드도 만들어 보세요.</p>
 
   <div class="card" id="xcard">
-    <span class="tag">레시피 4 · 1분 완성</span>
-    <h3>🎄 디자인 골라 크리스마스 카드 만들기 (제미나이)</h3>
-    <div class="xtabs"><button type="button" data-x="A" class="on">🎄 그림으로</button><button type="button" data-x="B">📷 사진으로</button></div>
-    <p class="small xph" hidden>📷 제미나이 입력창 <b>＋ → 사진</b>으로 먼저 사진을 올리고 붙여 넣어요. 올리기 전에 아이에게 <b>“이 사진으로 카드 만들어도 돼?”</b> 먼저 물어봐 주세요.</p>
-    <div class="xdes"></div>
-    <label class="fl" for="xText">카드에 넣을 문구 <span class="small">(짧을수록 글자가 잘 나와요 · 12자 안팎)</span></label>
-    <input class="field" id="xText" maxlength="30">
-    <div class="pcard"><div class="ph">완성된 프롬프트</div><pre class="ptext" id="xOut"></pre>
-      <button class="copy" type="button">📋 프롬프트 복사</button>
-      <button class="glgo" type="button" id="xGo">✨ 복사하고 제미나이에서 만들기</button></div>
-    <details class="addt"><summary>마음에 안 들 때 이렇게 말해요</summary>
-      <ul class="clean"><li>“색을 더 따뜻하게 / 더 밝게 바꿔 줘”</li><li>“글씨를 더 크게, 가운데로 옮겨 줘”</li><li>“배경만 눈 오는 밤으로 바꿔 줘”</li><li>“얼굴이 달라졌어. 사진 속 얼굴과 더 닮게 해 줘”</li><li>글자가 깨지면 “글자만 ‘(내 문구)’로 정확하게 고쳐 줘”</li></ul>
-    </details>
+    <span class="tag">레시피 4 · 우리 가족 크리스마스 카드</span>
+    <h3>🎄 버튼만 골라 크리스마스 카드 만들기 (제미나이)</h3>
+    <p class="small">모드 → 스타일 → 장면 → 문구 순서로 고르면 아래에 <b>완성된 프롬프트</b>가 만들어져요. 복사해서 제미나이에 붙여 넣기만 하면 돼요.</p>
+    <div class="xb-tabs" role="tablist">
+      <button type="button" class="xb-tab" data-m="none" aria-selected="true">🎄 그림으로<small>사진 없이</small></button>
+      <button type="button" class="xb-tab" data-m="kid" aria-selected="false">🧒 우리 아이 사진<small>사진 1장</small></button>
+      <button type="button" class="xb-tab" data-m="fam" aria-selected="false">👨‍👩‍👧 가족사진<small>사진 1장</small></button>
+    </div>
+    <div class="xb-safe" hidden>🔒 <b>사진 올리기 전에</b> 아이에게 먼저 <b>“이 사진으로 카드 만들어도 돼?”</b> 물어봐 주세요. 학습에 쓰이는 게 신경 쓰이면 제미나이 <b>임시 채팅</b>으로 하세요. 임시 채팅은 기록이 남지 않으니 결과가 나오면 바로 저장하세요.</div>
+    <div class="xb">
+      <div class="xb-opts" id="xbOpts"></div>
+      <div class="xb-out">
+        <div class="xb-att" id="xbAtt"></div>
+        <p class="xb-hint">👆 버튼을 누르면 프롬프트에서 <b style="color:var(--wine)">바뀐 부분</b>이 잠깐 반짝여요.</p>
+        <div class="pcard" style="margin:0"><pre class="ptext xb-pre" id="xbOut"></pre>
+          <button class="copy" type="button">📋 프롬프트 복사</button>
+          <button class="glgo" type="button" id="xbGo">✨ 복사하고 제미나이에서 만들기</button></div>
+        <details class="addt"><summary>마음에 안 들 때 이렇게 말해요</summary>
+          <ul class="clean"><li>“색을 더 따뜻하게 / 더 밝게 바꿔 줘”</li><li>“글씨를 더 크게, 가운데로 옮겨 줘”</li><li>“배경만 눈 오는 밤으로 바꿔 줘”</li><li>“얼굴이 달라졌어. 사진 속 얼굴과 더 닮게 해 줘”</li><li>글자가 깨지면 “글자만 ‘(내 문구)’로 정확하게 고쳐 줘”</li></ul>
+        </details>
+      </div>
+    </div>
   </div>
 
   <ol class="steps">
@@ -1200,7 +1214,170 @@ document.addEventListener('click',e=>{const g=e.target.closest('.fp-gem');if(!g)
   const o=g.textContent;g.textContent='✓ 복사됐어요! 제미나이로 이동해요';setTimeout(()=>{g.textContent=o;},2500);
   window.open('https://gemini.google.com/app','_blank','noopener');});
 document.addEventListener('click',e=>{const c=e.target.closest('.glbar button');if(c){document.querySelectorAll('.glbar button').forEach(b=>b.classList.toggle('on',b===c));document.querySelectorAll('.glp').forEach(p=>p.hidden=p.dataset.gl!==c.dataset.gl);return;}const g=e.target.closest('.glgo');if(!g)return;const t=g.closest('.pcard').querySelector('.ptext').textContent;try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(_){}try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});}catch(_){}const o=g.textContent;g.textContent='✓ 복사됐어요! 제미나이로 이동해요';setTimeout(()=>{g.textContent=o;},2500);window.open('https://gemini.google.com/app','_blank','noopener');});
-(function(){const D={"A": [{"n": "🎨 포근한 수채화", "p": "따뜻한 수채화 느낌의 크리스마스 카드를 만들어 줘. 눈 내리는 작은 마을, 창문에 노란 불빛, 크리스마스트리와 선물 상자. 부드러운 파스텔 색감. 카드 가운데에 손글씨로 \"{T}\"라고 써 줘. 세로 카드 비율.", "t": "메리 크리스마스, 사랑해"}, {"n": "🧸 3D 클레이", "p": "귀여운 3D 클레이 인형 스타일의 크리스마스 카드를 만들어 줘. 엄마, 아빠, 아이 가족이 함께 트리를 꾸미는 장면, 빨강·초록·금색, 반짝이는 조명. 위쪽에 둥근 글씨로 \"{T}\"라고 써 줘. 정사각형 비율.", "t": "우리 가족 메리 크리스마스"}, {"n": "🔮 스노우볼", "p": "유리 스노우볼 안에 작은 집과 눈사람, 트리가 들어 있는 크리스마스 카드를 만들어 줘. 눈송이가 반짝이고 배경은 짙은 남색 밤하늘. 스노우볼 아래 나무 받침에 \"{T}\"라고 새겨 줘.", "t": "함께라서 따뜻한 겨울"}, {"n": "📮 빈티지 엽서", "p": "1950년대 빈티지 크리스마스 엽서 스타일로 만들어 줘. 빨간 썰매, 산타, 순록, 따뜻한 크림색 종이 질감. 아래쪽 리본 배너에 \"{T}\"라고 써 줘.", "t": "행복한 크리스마스 보내"}, {"n": "📖 동화책 그림", "p": "그림책 일러스트 스타일의 크리스마스 카드를 만들어 줘. 잠옷 입은 아이가 창밖 첫눈을 보며 웃고, 벽난로 옆에 양말이 걸려 있어. 포근하고 따뜻한 색감. 하늘에 별처럼 \"{T}\"라고 써 줘.", "t": "네가 있어 고마워"}, {"n": "✂️ 페이퍼아트", "p": "종이를 여러 겹 오려 붙인 페이퍼컷 아트 스타일의 크리스마스 카드를 만들어 줘. 겹겹이 쌓인 눈 덮인 숲과 트리, 은은한 그림자. 빨강·초록·흰색. 가운데에 \"{T}\"라고 써 줘.", "t": "메리 크리스마스"}], "B": [{"n": "🛋 크리스마스 거실", "p": "올린 사진 속 사람들의 얼굴과 표정은 그대로 두고, 따뜻한 크리스마스 거실로 배경을 바꿔 줘. 트리, 벽난로, 반짝이는 조명. 모두 빨간 산타 모자를 써 줘. 아래쪽에 \"{T}\"라고 써서 카드로 만들어 줘.", "t": "우리 가족 메리 크리스마스"}, {"n": "🧸 가족 3D 캐릭터", "p": "올린 사진 속 가족을 얼굴 특징이 잘 살아 있는 귀여운 3D 애니메이션 캐릭터로 바꿔 줘. 눈 내리는 밤, 모두 크리스마스 스웨터를 입고 트리 앞에 서 있어. 위쪽에 \"{T}\"라고 써서 크리스마스 카드로 만들어 줘.", "t": "사랑해, 우리 가족"}, {"n": "🔮 아이가 스노우볼 안에", "p": "올린 사진 속 아이의 얼굴은 그대로 두고, 유리 스노우볼 안에서 눈사람과 함께 웃고 있는 모습으로 만들어 줘. 눈송이가 반짝여. 받침에 \"{T}\"라고 새겨 줘.", "t": "우리 아이의 크리스마스"}, {"n": "🎨 수채화 초상화", "p": "올린 사진을 얼굴 특징이 잘 살아 있는 부드러운 수채화 그림으로 바꿔 줘. 주변을 호랑가시나무 잎, 빨간 열매, 작은 전구로 둥글게 꾸며 줘. 아래에 손글씨로 \"{T}\"라고 써서 카드로 만들어 줘.", "t": "메리 크리스마스"}, {"n": "🛷 산타 썰매", "p": "올린 사진 속 아이의 얼굴은 그대로 두고, 루돌프가 끄는 산타 썰매를 타고 밤하늘을 나는 모습으로 만들어 줘. 아래로 불빛 반짝이는 마을이 보여. 달 옆에 \"{T}\"라고 써서 카드로 만들어 줘.", "t": "꿈을 향해 날아라"}]};let g='A',k=0;const des=document.querySelector('#xcard .xdes'),inp=document.getElementById('xText'),out=document.getElementById('xOut'),ph=document.querySelector('#xcard .xph');function rd(){des.innerHTML=D[g].map((d,i)=>'<button type="button" data-i="'+i+'"'+(i===k?' class="on"':'')+'>'+d.n+'</button>').join('');}function up(){out.textContent=D[g][k].p.replace('{T}',(inp.value.trim()||D[g][k].t));}function pick(i){k=i;inp.value=D[g][k].t;rd();up();}document.querySelectorAll('#xcard .xtabs button').forEach(b=>b.onclick=()=>{g=b.dataset.x;document.querySelectorAll('#xcard .xtabs button').forEach(x=>x.classList.toggle('on',x===b));ph.hidden=g!=='B';pick(0);});des.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i);};inp.oninput=up;document.getElementById('xGo').onclick=function(){const t=out.textContent;try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(_){}try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});}catch(_){}const o=this.textContent;this.textContent='✓ 복사됐어요! 제미나이에 붙여 넣으세요';setTimeout(()=>{this.textContent=o;},2500);window.open('https://gemini.google.com/app','_blank','noopener');};pick(0);})();
+(function(){
+  var STYLE=[
+    {id:"fig",t:"3D 피규어",tip:"기본",v:"손바닥에 올릴 만한 작은 크리스마스 굿즈 피규어. 머리가 조금 크고 몸이 짧은 귀여운 3~4등신 비율. 매끈하고 살짝 광택 있는 플라스틱 몸체에 세부 묘사를 더해, 실제 판매되는 장난감처럼. 배경과 소품도 같은 축척의 미니어처 세트(디오라마)로 만들 것"},
+    {id:"clay",t:"3D 클레이",v:"말랑한 점토 인형으로 빚은 듯한 3D 클레이 스타일. 동글동글한 형태, 부드러운 손자국 질감은 옷과 배경에만"},
+    {id:"water",t:"포근한 수채화",v:"맑은 수채화 일러스트. 물감이 부드럽게 번지고 종이 위에 옅게 겹쳐진 느낌, 부드러운 파스텔 색감"},
+    {id:"book",t:"동화책 그림",v:"따뜻한 그림책 일러스트. 포근한 색연필·과슈 느낌, 둥근 선"},
+    {id:"vin",t:"빈티지 엽서",v:"1950년대 빈티지 크리스마스 엽서 스타일. 따뜻한 크림색 종이 질감, 살짝 바랜 빨강·초록"},
+    {id:"paper",t:"페이퍼아트",v:"종이를 여러 겹 오려 붙인 페이퍼컷 아트. 겹겹이 쌓인 종이와 은은한 그림자"},
+    {id:"sticker",t:"플랫 스티커",v:"납작한 플랫 벡터 스티커 일러스트. 그라데이션 없는 단색 면과 굵은 흰색 테두리, 메신저 이모티콘 같은 느낌"},
+    {id:"chibi",t:"2D 치비",v:"머리가 크고 몸이 작은 3등신 2D 손그림 치비 일러스트. 깔끔한 선과 평면 채색"}
+  ];
+  var WHO={none:[
+    {id:"fam",t:"우리 가족",tip:"기본",v:"엄마, 아빠, 아이 가족"},
+    {id:"kid",t:"아이 혼자",v:"잠옷 입은 아이 한 명"},
+    {id:"ani",t:"동물 친구들",v:"곰, 토끼, 여우 같은 동물 친구들"},
+    {id:"no",t:"사람 없이 풍경만",v:"사람 없이 풍경과 사물만"},
+    {id:"custom",t:"✏️ 직접 쓰기",custom:true,ph:"예) 엄마와 딸 둘, 강아지 한 마리"}
+  ]};
+  var SCENE=[
+    {id:"tree",t:"트리 꾸미기",tip:"기본",v:"함께 크리스마스트리를 꾸미는 장면. 트리 꼭대기에 반짝이는 별, 반짝이는 전구"},
+    {id:"fire",t:"벽난로 옆 양말",v:"따뜻한 벽난로 옆에 양말이 걸려 있고, 코코아를 마시며 쉬는 장면"},
+    {id:"snow",t:"눈사람 만들기",v:"눈 내리는 마당에서 눈사람을 만드는 장면. 하얀 입김과 빨간 목도리"},
+    {id:"globe",t:"스노우볼 안",v:"커다란 유리 스노우볼 안의 작은 마을. 눈송이가 반짝이고 배경은 짙은 남색 밤하늘"},
+    {id:"sled",t:"산타 썰매",v:"루돌프가 끄는 산타 썰매를 타고 밤하늘을 나는 장면. 아래로 불빛 반짝이는 마을"},
+    {id:"gift",t:"선물 여는 아침",v:"크리스마스 아침 트리 아래에서 선물 상자를 여는 장면"},
+    {id:"town",t:"눈 내리는 마을",v:"눈 내리는 작은 마을, 창문마다 노란 불빛"},
+    {id:"custom",t:"✏️ 직접 쓰기",custom:true,ph:"예) 우리 집 거실 소파에서 다 같이 영화 보는 장면"}
+  ];
+  var OUTFIT=[
+    {id:"xmas",t:"크리스마스 스웨터",tip:"기본",v:"빨강·초록 크리스마스 스웨터"},
+    {id:"santa",t:"산타 옷",v:"빨간 산타 옷과 산타 모자"},
+    {id:"rudolf",t:"루돌프 머리띠",v:"편안한 겨울옷에 루돌프 뿔 머리띠"},
+    {id:"pj",t:"크리스마스 잠옷",v:"체크무늬 크리스마스 잠옷"},
+    {id:"asis",t:"사진 속 옷 그대로",photo:true,v:"첨부한 사진 속 옷을 그대로 유지. 옷의 종류·색·무늬를 바꾸지 말 것"},
+    {id:"custom",t:"✏️ 직접 쓰기",custom:true,ph:"예) 하얀 털모자와 노란 목도리"}
+  ];
+  var PROPS=[
+    {id:"gift",t:"선물 상자",v:"리본 달린 선물 상자"},
+    {id:"cocoa",t:"코코아 머그",v:"김이 나는 코코아 머그컵"},
+    {id:"candy",t:"캔디케인",v:"빨강·흰색 줄무늬 캔디케인"},
+    {id:"star",t:"트리 별",v:"반짝이는 금색 별"},
+    {id:"dog",t:"강아지",v:"빨간 목도리를 한 작은 강아지"},
+    {id:"bell",t:"종",v:"금색 크리스마스 종"},
+    {id:"cookie",t:"진저쿠키",v:"진저브레드 쿠키"}
+  ];
+  var FACE=[
+    {id:"bright",t:"환하게 웃는",tip:"기본",v:"환하게 웃는 표정"},
+    {id:"shy",t:"수줍은 미소",v:"수줍게 미소 짓는 표정"},
+    {id:"wow",t:"깜짝 놀란",v:"선물을 받고 깜짝 놀란 표정"},
+    {id:"asis",t:"사진 표정 그대로",photo:true,v:"사진 속 표정을 그대로 유지할 것. 웃는 표정으로 바꾸거나 과장하지 말 것"}
+  ];
+  var PLACE=[
+    {id:"top",t:"위쪽에 크게",tip:"기본",v:"카드 위쪽 가운데에 크게"},
+    {id:"ribbon",t:"아래 리본 배너",v:"카드 아래쪽 리본 배너 안에"},
+    {id:"star",t:"밤하늘에 별처럼",v:"하늘에 반짝이는 별빛처럼"},
+    {id:"sign",t:"손에 든 작은 팻말",v:"인물이 손에 든 작은 나무 팻말에"},
+    {id:"none",t:"글자 없이",v:""}
+  ];
+  var FONT=[
+    {id:"hand",t:"손글씨",tip:"기본",v:"따뜻한 손글씨"},
+    {id:"pop",t:"둥근 팝 글씨",v:"둥글고 통통한 팝 스타일 글씨, 두꺼운 흰색 외곽선"},
+    {id:"gold",t:"금박 캘리그래피",v:"반짝이는 금박 캘리그래피"},
+    {id:"bold",t:"굵은 고딕",v:"굵고 깔끔한 고딕체"}
+  ];
+  var LIKE=[
+    {id:"exact",t:"사진 그대로",tip:"기본",v:"사진 속 이목구비를 과장 없이 그대로 옮길 것"},
+    {id:"cari",t:"특징을 살짝 과장",tip:"안 닮을 때",v:"가장 눈에 띄는 특징(눈매, 코 모양, 입매, 헤어스타일, 안경 등)을 살짝 과장해서 누구인지 더 잘 알아보게 그릴 것"}
+  ];
+  var MODES={
+    none:{att:"📎 <b>사진은 필요 없어요.</b> 프롬프트만 붙여 넣으세요.",groups:[
+      {key:"style",label:"스타일",note:"1개",opts:STYLE},
+      {key:"who",label:"등장인물",note:"1개",opts:WHO.none},
+      {key:"scene",label:"장면",note:"1개",opts:SCENE},
+      {key:"msg",label:"카드 문구",note:"짧을수록 정확해요 · 12자 안팎",text:true,ph:"예) 우리 가족 메리 크리스마스"},
+      {adv:true,key:"outfit",label:"옷",note:"1개",opts:OUTFIT.filter(function(o){return !o.photo;})},
+      {adv:true,key:"props",label:"소품",note:"3개까지",multi:true,max:3,opts:PROPS},
+      {adv:true,key:"place",label:"문구 위치",note:"1개",opts:PLACE},
+      {adv:true,key:"font",label:"글자체",note:"1개",opts:FONT}
+    ]},
+    kid:{att:"📎 <b>아이 사진 1장</b>을 먼저 올리세요. 얼굴이 크고 또렷한 <b>정면 사진</b>일수록 잘 닮게 나와요.",groups:[
+      {key:"style",label:"스타일",note:"1개",opts:STYLE},
+      {key:"scene",label:"장면",note:"1개",opts:SCENE},
+      {key:"msg",label:"카드 문구",note:"짧을수록 정확해요 · 12자 안팎",text:true,ph:"예) 하준아 메리 크리스마스"},
+      {adv:true,key:"outfit",label:"옷",note:"1개",opts:OUTFIT},
+      {adv:true,key:"face",label:"표정",note:"1개",opts:FACE},
+      {adv:true,key:"props",label:"소품",note:"3개까지",multi:true,max:3,opts:PROPS},
+      {adv:true,key:"like",label:"닮음 처리",note:"1개",opts:LIKE},
+      {adv:true,key:"place",label:"문구 위치",note:"1개",opts:PLACE},
+      {adv:true,key:"font",label:"글자체",note:"1개",opts:FONT}
+    ]},
+    fam:{att:"📎 <b>가족이 함께 나온 사진 1장</b>을 먼저 올리세요. 모두 얼굴이 잘 보이는 사진이 좋아요.",groups:[
+      {key:"style",label:"스타일",note:"1개",opts:STYLE},
+      {key:"scene",label:"장면",note:"1개",opts:SCENE},
+      {key:"msg",label:"카드 문구",note:"짧을수록 정확해요 · 12자 안팎",text:true,ph:"예) 하준이네 메리 크리스마스"},
+      {adv:true,key:"outfit",label:"옷",note:"1개 · 모두 공통",opts:OUTFIT},
+      {adv:true,key:"face",label:"표정",note:"1개",opts:FACE},
+      {adv:true,key:"props",label:"소품",note:"3개까지",multi:true,max:3,opts:PROPS},
+      {adv:true,key:"like",label:"닮음 처리",note:"1개",opts:LIKE},
+      {adv:true,key:"place",label:"문구 위치",note:"1개",opts:PLACE},
+      {adv:true,key:"font",label:"글자체",note:"1개",opts:FONT}
+    ]}
+  };
+  var pick={
+    none:{style:"clay",who:"fam",scene:"tree",msg:"우리 가족 메리 크리스마스",outfit:"xmas",props:["gift","star"],place:"top",font:"pop",who_t:"",scene_t:"",outfit_t:""},
+    kid:{style:"fig",scene:"globe",msg:"메리 크리스마스",outfit:"xmas",face:"bright",props:["gift"],like:"exact",place:"top",font:"hand",scene_t:"",outfit_t:""},
+    fam:{style:"fig",scene:"tree",msg:"우리 가족 메리 크리스마스",outfit:"xmas",face:"bright",props:["star"],like:"exact",place:"top",font:"pop",scene_t:"",outfit_t:""}
+  };
+  var FACE_KID="첨부한 사진 속 아이를 크리스마스 카드 속 캐릭터로 만들어 주세요. 아래 [얼굴] 규칙이 다른 모든 지시보다 우선합니다.\n\n[얼굴 — 고정]\n- 얼굴 형태와 이목구비의 배치, 눈·코·입 사이의 간격 비율, 눈매와 눈썹 모양\n- 실제 피부색, 헤어스타일, 머리색, 앞머리 모양\n- 안경은 사진에 있을 때만 그릴 것\n- 아이의 나이와 체형 그대로. 어른스럽게 만들거나 화장을 더하지 말 것\n사진 속 아이가 누구인지 그대로 알아볼 수 있어야 합니다. '예쁘게' 고치지 말고, 닮은 것이 가장 중요합니다.\n\n[닮음 처리]\n";
+  var FACE_FAM="첨부한 사진 속 가족 모두를 크리스마스 카드 속 캐릭터로 만들어 주세요. 아래 [얼굴] 규칙이 다른 모든 지시보다 우선합니다.\n\n[얼굴 — 고정]\n- 사진 속 사람 수와 위치(누가 어디에 서 있는지)를 그대로\n- 한 사람 한 사람의 얼굴 형태, 이목구비의 배치와 간격 비율, 헤어스타일, 머리색, 피부색\n- 안경은 사진에 있는 사람에게만\n- 어른과 아이의 나이와 체형 그대로\n가족의 얼굴을 서로 섞거나 닮게 만들지 말고, 각각 누구인지 알아볼 수 있어야 합니다. '예쁘게' 고치지 말고, 닮은 것이 가장 중요합니다.\n\n[닮음 처리]\n";
+  var mode="none",lastKey=null;
+  var opts=document.getElementById("xbOpts"),att=document.getElementById("xbAtt"),out=document.getElementById("xbOut"),safe=document.querySelector("#xcard .xb-safe");
+  if(!opts||!out) return;
+  function grp(k){var g=MODES[mode].groups;for(var i=0;i<g.length;i++) if(g[i].key===k) return g[i];return null;}
+  function val(k){var g=grp(k);if(!g) return "";var c=pick[mode][k];
+    if(g.text) return (c||"").trim()||"메리 크리스마스";
+    if(g.multi){var o=[];g.opts.forEach(function(x){if(c.indexOf(x.id)>-1)o.push(x.v);});return o.length?o.join(", "):"없음";}
+    for(var j=0;j<g.opts.length;j++) if(g.opts[j].id===c){ if(g.opts[j].custom) return (pick[mode][k+"_t"]||"").trim()||"(직접 쓴 내용)"; return g.opts[j].v;}
+    return "";}
+  function renderOpts(){
+    var prev=opts.querySelector("details.more"),openAdv=prev?prev.open:false;
+    opts.innerHTML="";
+    var more=document.createElement("details");more.className="more";more.open=openAdv;
+    var sm=document.createElement("summary");sm.innerHTML="더 바꾸기 <span>옷 · 소품 · 문구 위치 · 글자체"+(mode==="none"?"":" · 표정 · 닮음")+"</span>";more.appendChild(sm);
+    MODES[mode].groups.forEach(function(g){
+      var host=g.adv?more:opts,box=document.createElement("div");box.className="xb-g";
+      var h=document.createElement("h5");h.appendChild(document.createTextNode(g.label));var em=document.createElement("em");em.textContent=g.note;h.appendChild(em);box.appendChild(h);
+      if(g.text){var inp=document.createElement("input");inp.className="field";inp.maxLength=30;inp.placeholder=g.ph;inp.value=pick[mode][g.key];
+        inp.addEventListener("input",function(){pick[mode][g.key]=inp.value;renderOut();});inp.addEventListener("change",function(){lastKey=g.key;renderOut();});box.appendChild(inp);host.appendChild(box);return;}
+      var wrap=document.createElement("div");wrap.className="xb-chips";
+      g.opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="xb-chip";b.appendChild(document.createTextNode(o.t));
+        if(o.tip){var sp=document.createElement("span");sp.className="tip";sp.textContent=o.tip;b.appendChild(sp);}
+        var c=pick[mode][g.key];b.setAttribute("aria-pressed",(g.multi?c.indexOf(o.id)>-1:c===o.id)?"true":"false");
+        b.addEventListener("click",function(){ if(g.multi){var a=pick[mode][g.key],k=a.indexOf(o.id);if(k>-1)a.splice(k,1);else a.push(o.id);} else pick[mode][g.key]=o.id; lastKey=g.key;renderOpts();renderOut();});
+        wrap.appendChild(b);});
+      box.appendChild(wrap);
+      if(!g.multi){var sel=null;g.opts.forEach(function(o){if(o.id===pick[mode][g.key])sel=o;});
+        if(sel&&sel.custom){var tk=g.key+"_t",ta=document.createElement("textarea");ta.className="xb-free";ta.rows=2;ta.placeholder=sel.ph||"";ta.value=pick[mode][tk]||"";
+          ta.addEventListener("input",function(){pick[mode][tk]=ta.value;renderOut();});ta.addEventListener("change",function(){lastKey=g.key;renderOut();});box.appendChild(ta);}}
+      if(g.max&&pick[mode][g.key].length>g.max){var n=document.createElement("p");n.className="xb-note";n.textContent="소품이 "+pick[mode][g.key].length+"개예요. "+g.max+"개까지 줄이면 그림이 깔끔해져요.";box.appendChild(n);}
+      host.appendChild(box);});
+    opts.appendChild(more);}
+  function renderOut(){
+    att.innerHTML=MODES[mode].att;
+    var seg=[];function f(t){seg.push([t,0]);}function p(k){seg.push([val(k),1,k]);}
+    if(mode==="none"){ f("크리스마스 카드 그림을 한 장 만들어 주세요.\n\n[스타일]\n"); p("style");
+      f("\n\n[장면]\n- 등장인물: "); p("who"); f("\n- 장면: "); p("scene");
+      if(pick.none.who!=="no"&&pick.none.who!=="ani"){ f("\n- 옷: "); p("outfit"); }
+    } else { f(mode==="kid"?FACE_KID:FACE_FAM); p("like");
+      f("\n\n[스타일]\n"); p("style"); f("\n→ 이 그림체를 인물뿐 아니라 배경과 소품까지 화면 전체에 똑같이 적용할 것. 단 얼굴은 위 [얼굴] 규칙대로");
+      f("\n\n[장면]\n- 장면: "); p("scene"); f("\n- 옷: "); p("outfit"); f("\n- 표정: "); p("face"); }
+    f("\n- 소품: "); p("props");
+    f("\n- 분위기: 따뜻하고 포근한 크리스마스, 빨강·초록·금색 포인트, 반짝이는 조명");
+    if(pick[mode].place!=="none"){ f("\n\n[카드 문구]\n- "); p("place"); f(" '"); p("msg"); f("'라고 "); p("font"); f("로 또렷하게 써 주세요.\n- 글자는 한 글자도 틀리거나 빠지지 않게, 적은 그대로 정확하게 쓸 것. 다른 글자는 넣지 말 것"); }
+    else { f("\n\n[카드 문구]\n- 그림 안에 글자는 넣지 말 것"); }
+    f("\n\n- 세로로 긴 카드 비율, 정확히 한 장만 생성");
+    out.innerHTML="";
+    seg.forEach(function(x){var sp=document.createElement("span");if(x[1]){sp.className="pk";if(x[2])sp.setAttribute("data-k",x[2]);}sp.textContent=x[0];out.appendChild(sp);});
+    if(lastKey){var tg=out.querySelector('[data-k="'+lastKey+'"]');if(tg){out.scrollTop=Math.max(0,tg.offsetTop-out.offsetTop-out.clientHeight/3);tg.classList.add("flash");setTimeout(function(){tg.classList.remove("flash");},1200);}lastKey=null;}
+  }
+  document.querySelectorAll("#xcard .xb-tab").forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.m;document.querySelectorAll("#xcard .xb-tab").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false");});if(safe)safe.hidden=(mode==="none");renderOpts();renderOut();});});
+  document.getElementById("xbGo").addEventListener("click",function(){var t=out.textContent,me=this;try{var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){});}catch(e){}var o=me.textContent;me.textContent="✓ 복사됐어요! 제미나이에 붙여 넣으세요";setTimeout(function(){me.textContent=o;},2500);window.open("https://gemini.google.com/app","_blank","noopener");});
+  renderOpts();renderOut();
+})();
+
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const p=b.closest('.pcard');const pre=p&&p.querySelector('.ptext');if(pre)copyText(pre.textContent,b);});
 
 /* ===== 퀴즈 ===== */
