@@ -2573,7 +2573,8 @@ function lqDraw(s,list,done){if(s.classList.contains('lqpoll')){const os=s.query
  const box=s.querySelector('.lq-list');box.innerHTML='';
   list.forEach(o=>{const sp=document.createElement('span');sp.textContent=o.t!=null?(o.n+' · '+o.t):o.n;if(done)sp.className=lqOK(+s.dataset.lq,o)?'ok':'no';box.appendChild(sp);});
   s.querySelector('.lq-n').textContent=list.length;}
-function lqEnter(s,toEnd){const q=+s.dataset.lq;clearInterval(lqTimer);lqCur=s;
+function lqWinReset(s){s.querySelectorAll('.lq-win').forEach(w=>{const l=w.querySelector('.lqlab');if(l)l.textContent='🎁 정답자 중 추첨하기';w.querySelectorAll('.lq-who,.lq-more').forEach(x=>x.textContent='');});s._lq=[];}
+function lqEnter(s,toEnd){const q=+s.dataset.lq;clearInterval(lqTimer);lqCur=s;if(!toEnd)lqWinReset(s);
   if(!LQsb){s.querySelector('.lq-live').innerHTML='<span class="lq-off">인터넷 연결이 없어 손 들기로 진행해요</span>';return;}
   if(!toEnd&&lqClosed()[q]){try{const m=lqClosed();delete m[q];localStorage.setItem('lqClosed_'+lqRound(),JSON.stringify(m));}catch(e){}s.querySelectorAll('.lq-close.shown').forEach(f=>f.classList.remove('shown'));}
   const c=lqClosed()[q];
@@ -2609,7 +2610,7 @@ function lqBoom(cv){const x=cv.getContext('2d');const C=['#e2c88f','#c6a15b','#b
   const st=performance.now();(function f(){const el=performance.now()-st;x.clearRect(0,0,1600,900);
     P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
     if(el<5000&&cv.isConnected)requestAnimationFrame(f);else x.clearRect(0,0,1600,900);})();}
-function lqNewRound(){try{localStorage.removeItem('lqRound');}catch(x){}if(LQsb)LQsb.from('comments').insert({board:'gh_lq_ctl',text:JSON.stringify({r:lqRound(),q:0,s:'reset'})});}
+function lqNewRound(){document.querySelectorAll('.slide[data-lq]').forEach(lqWinReset);try{localStorage.removeItem('lqRound');}catch(x){}if(LQsb)LQsb.from('comments').insert({board:'gh_lq_ctl',text:JSON.stringify({r:lqRound(),q:0,s:'reset'})});}
 addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='KeyR'&&confirm('실시간 퀴즈를 처음부터 다시 시작할까요? (이전 답은 화면에서 사라져요)')){lqNewRound();show(cur);}});
 
 fit();show((parseInt(location.hash.slice(1))||1)-1);
