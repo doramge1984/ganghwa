@@ -1685,6 +1685,9 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 .lqpoll:has(.lq-close.shown) .opt:not(.right){opacity:.4}
 .lq-win.lqb .lqlab{pointer-events:none}
 .fc em{font-style:normal;font-weight:900;color:#d0102a}
+.fc mark.hl{color:inherit;background-color:transparent;background-image:linear-gradient(transparent 52%,rgba(255,214,64,.85) 52%,rgba(255,214,64,.85) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .7s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.slide:has(.hltip.shown) .fc mark.hl{background-size:100% 100%;font-weight:700}
+.hltip{font-size:26px;font-weight:600;color:#3a2a1a;margin:22px 0 -6px}.hltip b{background:linear-gradient(transparent 55%,rgba(255,214,64,.85) 55%);padding:0 3px}
 </style>
 </head>
 <body>
@@ -1813,12 +1816,13 @@ new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load()
   <div class="tag a">📅 아이와 함께할 계획을 세울 때</div>
   <h2 class="huge a mid">이럴 땐 꼭 <em>최신성 프롬프트</em></h2>
   <div class="fresh">
-    <div class="fc frag"><b>🎭 공연</b>“이번 달 인천에서 초등학생과 볼 만한 크리스마스 공연을 <em>최신 정보로 검색해서</em> 날짜·가격, 구글 지도 위치와 함께 알려줘”</div>
-    <div class="fc frag"><b>📍 장소</b>“이번 주말 아이와 갈 만한 인천 실내 놀이 공간 중 <em>지금 운영 중인 곳</em>만, 휴무일과 구글 지도 위치까지 확인해 줘”</div>
-    <div class="fc frag"><b>🧳 여행</b>“12월 마지막 주 2박 3일 가족 여행 일정 짜 줘. <em>최근 3개월 후기</em>와 현재 운영 여부를 반영하고, 장소마다 구글 지도 위치도 붙여 줘”</div>
+    <div class="fc frag"><b>🎭 공연</b>“이번 달 인천에서 초등학생과 볼 만한 크리스마스 공연을 <em>최신 정보로 검색해서</em> 날짜·가격, <mark class="hl">구글 지도 위치</mark>와 함께 알려줘”</div>
+    <div class="fc frag"><b>📍 장소</b>“이번 주말 아이와 갈 만한 인천 실내 놀이 공간 중 <em>지금 운영 중인 곳</em>만, <mark class="hl">휴무일</mark>과 <mark class="hl">구글 지도 위치</mark>까지 확인해 줘”</div>
+    <div class="fc frag"><b>🧳 여행</b>“12월 마지막 주 2박 3일 가족 여행 일정 짜 줘. <em>최근 3개월 후기</em>와 <mark class="hl">현재 운영 여부</mark>를 반영하고, 장소마다 <mark class="hl">구글 지도 위치</mark>도 붙여 줘”</div>
   </div>
+  <p class="hltip frag">🖍️ 덤 팁 · <b>구글 지도 위치</b> · <b>휴무일</b> · <b>운영 여부</b>까지 물으면, 답을 받자마자 바로 출발!</p>
   <p class="foot a">답에 출처 링크를 달라고 하고, 예약 전엔 공식 홈페이지에서 한 번 더 확인!</p>
-</div></div><div class="snum">13</div><template class="notes"><p>"이 최신성 프롬프트, 신조어 말고도 쓸 데가 아주 많아요. 특히 아이와 함께할 계획을 세울 때요."</p><p class="clk"><b>▶ 클릭</b> "공연이요. '이번 달 인천에서 초등학생과 볼 만한 크리스마스 공연을 최신 정보로 검색해서 날짜, 가격, 구글 지도 위치와 함께 알려줘.' 작년 공연을 알려 주면 곤란하잖아요."</p><p class="clk"><b>▶ 클릭</b> "장소요. '이번 주말 갈 만한 실내 놀이 공간 중 지금 운영 중인 곳만, 휴무일과 구글 지도 위치까지 확인해 줘.' 문 닫은 곳에 헛걸음하지 않게요."</p><p class="clk"><b>▶ 클릭</b> "여행이요. '12월 마지막 주 2박 3일 가족 여행 일정을 짜 줘. 최근 3개월 후기와 현재 운영 여부를 반영하고, 장소마다 구글 지도 위치도 붙여 줘.'"</p><p>"그리고 꼭 출처 링크를 달라고 하세요. 예약 전에는 공식 홈페이지에서 한 번 더 확인하시고요."</p></template></section>
+</div></div><div class="snum">13</div><template class="notes"><p>"이 최신성 프롬프트, 신조어 말고도 쓸 데가 아주 많아요. 특히 아이와 함께할 계획을 세울 때요."</p><p class="clk"><b>▶ 클릭</b> "공연이요. '이번 달 인천에서 초등학생과 볼 만한 크리스마스 공연을 최신 정보로 검색해서 날짜, 가격, 구글 지도 위치와 함께 알려줘.' 작년 공연을 알려 주면 곤란하잖아요."</p><p class="clk"><b>▶ 클릭</b> "장소요. '이번 주말 갈 만한 실내 놀이 공간 중 지금 운영 중인 곳만, 휴무일과 구글 지도 위치까지 확인해 줘.' 문 닫은 곳에 헛걸음하지 않게요."</p><p class="clk"><b>▶ 클릭</b> "여행이요. '12월 마지막 주 2박 3일 가족 여행 일정을 짜 줘. 최근 3개월 후기와 현재 운영 여부를 반영하고, 장소마다 구글 지도 위치도 붙여 줘.'"</p><p class="clk"><b>▶ 클릭</b> "그리고 덤 팁 하나! 구글 지도 위치, 휴무일, 운영 여부까지 같이 물어보세요. 형광펜 칠한 부분이요. 답을 받자마자 길 찾기까지 바로 할 수 있어요."</p><p>"그리고 꼭 출처 링크를 달라고 하세요. 예약 전에는 공식 홈페이지에서 한 번 더 확인하시고요."</p></template></section>
 <section class="slide th-ivory " data-sec="1교시 · 엄마는 몰라!" data-i="13"><div class="inner">
 <div class="split mapsl">
   <div>
