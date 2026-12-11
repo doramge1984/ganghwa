@@ -1684,6 +1684,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 .lqpoll:has(.lq-close.shown) .opt.right,.lqpoll:has(.lq-close.shown) .opt.right b,.lqpoll:has(.lq-close.shown) .opt.right .pc{color:#fff}
 .lqpoll:has(.lq-close.shown) .opt:not(.right){opacity:.4}
 .lq-win.lqb .lqlab{pointer-events:none}
+.fc em{font-style:normal;font-weight:900;color:#d0102a}
 </style>
 </head>
 <body>
@@ -1825,15 +1826,15 @@ new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load()
     <h2 class="a">지도까지 한 번에<br><em>최신성 프롬프트</em></h2>
     <ol class="msteps">
       <li class="a">웹페이지 1교시 탭 <b>✨ 프롬프트 활용법</b> 열기</li>
-      <li class="a"><b>📍 장소</b> · <b>최신 정보를 검색해서</b> · <b>📍 구글 지도로 위치도</b> 누르기</li>
-      <li class="a"><b>📋 복사</b> → 제미나이에 붙여 넣기</li>
+      <li class="a"><b>📍 장소</b> 누르기</li>
+      <li class="a"><b>✨ 복사하고 제미나이에서 해 보기</b> → 입력창에 붙여 넣고 보내기</li>
       <li class="a">지도 카드 확인 → <b>예약 전엔 공식 홈페이지</b>에서 한 번 더!</li>
     </ol>
-    <div class="mprompt a">“최신 정보를 검색해서 아이와 갈 만한 인천의 실내 놀이 공간을 운영 시간, 휴무일과 함께 알려줘. 구글 지도로 위치와 영업시간도 보여 줘.”</div>
+    <div class="mprompt a">“이번 주말 아이와 갈 만한 인천 실내 놀이 공간 중 지금 운영 중인 곳만, 휴무일과 구글 지도 위치까지 확인해 줘.”</div>
   </div>
   <div class="mphone a"><div class="mshot mock" id="mapShot">
       <div class="mk-top">✦ Gemini</div>
-      <div class="mk-user">최신 정보를 검색해서 아이와 갈 만한 인천의 실내 놀이 공간을… 구글 지도로 위치와 영업시간도 보여 줘.</div>
+      <div class="mk-user">이번 주말 아이와 갈 만한 인천 실내 놀이 공간 중 지금 운영 중인 곳만, 휴무일과 구글 지도 위치까지 확인해 줘.</div>
       <div class="mk-ai">인천에서 아이와 가기 좋은 실내 놀이 공간 3곳을 찾았어요.</div>
       <div class="mk-map"><svg viewBox="0 0 260 120"><rect width="260" height="120" fill="#e8f0e4"/><path d="M0 80 C60 60 120 95 260 50" stroke="#fff" stroke-width="10" fill="none"/><path d="M90 0 L110 120" stroke="#fff" stroke-width="7"/><path d="M180 0 C170 50 200 80 190 120" stroke="#cfe0f0" stroke-width="14" fill="none"/><g fill="#d93025"><circle cx="70" cy="62" r="8"/><circle cx="140" cy="40" r="8"/><circle cx="215" cy="78" r="8"/></g><g fill="#fff" font-size="9" font-weight="700" text-anchor="middle"><text x="70" y="65">A</text><text x="140" y="43">B</text><text x="215" y="81">C</text></g></svg></div>
       <div class="mk-card"><b>A · ○○ 실내 놀이터</b><span>★ 4.5 · 영업 중 · 10:00~19:00</span><span>월요일 휴무</span></div>
@@ -1841,10 +1842,10 @@ new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load()
       <div class="mk-card"><b>C · □□ 어린이 체험관</b><span>★ 4.6 · 09:30~18:00</span><span>화요일 휴무</span></div>
       <div class="mk-badge">예시 화면 · 실제 결과와 달라요</div>
     </div></div>
-</div></div><div class="snum">14</div><template class="notes"><p class="cue"><b>진행: 2분</b> 웹페이지 1교시 탭 → '✨ 프롬프트 활용법 (RAG)' 열기 → 📍 장소 / 최신 정보를 검색해서 / 📍 구글 지도로 위치도 → 복사 → 제미나이 앱에 붙여 넣기.</p><p>"이번엔 직접 해 볼게요. 웹페이지 1교시 탭에서 프롬프트 활용법을 열고, 장소, 최신 정보를 검색해서, 구글 지도로 위치도, 이 세 개를 눌러 주세요. 복사해서 제미나이에 붙여 넣으면 됩니다."</p><p>"이렇게 지도 카드로 위치랑 영업시간까지 나와요. 주말에 아이랑 어디 갈지 고민될 때 바로 쓰실 수 있어요."</p><p>"다만 AI가 알려 준 곳도 예약하기 전에는 꼭 공식 홈페이지에서 한 번 더 확인하세요. 문을 닫았거나 시간이 바뀌었을 수 있어요."</p><p class="cue"><b>주의</b> 제미나이 지도 연동은 개인 구글 계정 로그인이 필요하고 일부 기능은 18세 이상입니다. 한국에서 지도 카드가 어디까지 뜨는지는 강의 전에 직접 확인하세요. 안 뜨는 분은 장소 이름으로 구글 지도 앱에서 검색하면 됩니다.</p></template></section>
+</div></div><div class="snum">14</div><template class="notes"><p class="cue"><b>진행: 2분</b> 웹페이지 1교시 탭 → '✨ 프롬프트 활용법 (RAG)' 열기 → 📍 장소 누르기 → '✨ 복사하고 제미나이에서 해 보기' → 제미나이 입력창에 붙여 넣고 보내기.</p><p>"이번엔 직접 해 볼게요. 웹페이지 1교시 탭에서 프롬프트 활용법을 열고, 장소를 눌러 주세요. 화면에서 본 그 문장이 나와요. 그 아래 '복사하고 제미나이에서 해 보기'를 누르면 제미나이가 열려요. 입력창을 꾹 눌러 붙여 넣고 보내기만 누르세요."</p><p>"이렇게 지도 카드로 위치랑 영업시간까지 나와요. 주말에 아이랑 어디 갈지 고민될 때 바로 쓰실 수 있어요."</p><p>"다만 AI가 알려 준 곳도 예약하기 전에는 꼭 공식 홈페이지에서 한 번 더 확인하세요. 문을 닫았거나 시간이 바뀌었을 수 있어요."</p><p class="cue"><b>주의</b> 제미나이 지도 연동은 개인 구글 계정 로그인이 필요하고 일부 기능은 18세 이상입니다. 안 뜨는 분은 장소 이름으로 구글 지도 앱에서 검색하면 됩니다.</p><p>"자, 지금까지는 AI로 아이와 함께할 세상을 찾아봤어요. 그런데 숫자로 봐야 보이는 것도 있어요. 이제 '엄마는 몰라' 퀴즈입니다. 우리 아이들은 화면에 얼마나 붙어 있을까요?"</p></template></section>
 <section class="slide th-pine " data-sec="1교시 · 엄마는 몰라!" data-i="14"><div class="inner">
 <div class="center">
-  <div class="tag a">숫자로 보는 우리 아이</div>
+  <div class="tag a">📊 AI로 찾아봤다면, 이번엔 숫자로 · 숫자로 보는 우리 아이</div>
   <h2 class="a">청소년(10~19세)<br>스마트폰 <em>과의존 위험군</em></h2>
   <div class="ovd">
     <div class="ovl a">
