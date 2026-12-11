@@ -523,7 +523,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div class="fp-body">
       <div class="chips fp-topic"><button type="button" class="chip on" data-t="0">💬 신조어</button><button type="button" class="chip" data-t="1">🎭 공연</button><button type="button" class="chip" data-t="2">📍 장소</button><button type="button" class="chip" data-t="3">🧳 여행</button></div>
       <p class="small fp-hint">주제를 누르면 화면과 같은 프롬프트가 나와요. <b style="color:#c8102e">빨간 글씨</b>가 최신성 키워드예요.</p>
-      <p class="small fp-tip" id="fpTip" hidden><mark class="fg">초록색</mark>은 <b>우리 집 상황</b>(사는 곳·아이 나이·출발지), <mark class="fy">노란색</mark>은 <b>바로 출발 정보</b>예요. 프롬프트 글자를 눌러 초록색을 우리 집에 맞게 고친 뒤 보내 보세요!</p>
+      <p class="small fp-tip" id="fpTip" hidden><mark class="fg">초록색</mark>은 <b>우리 집 상황</b>(사는 곳·아이 나이·출발지), <mark class="fy">노란색</mark>은 <b>바로 출발 정보</b>(운영 여부·후기·휴무일·지도)예요. 프롬프트 글자를 눌러 초록색을 우리 집에 맞게 고친 뒤 보내 보세요!</p>
       <div class="pcard"><pre class="ptext" id="fpOut" contenteditable="true" spellcheck="false"></pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
       <div class="fp-res" id="fpRes" hidden><span>👀 강사가 미리 해 본 결과</span><a class="fr1" target="_blank" rel="noopener">✦ 제미나이 결과</a><a class="fr2" target="_blank" rel="noopener">🌐 웹페이지</a></div>
       <div class="fp-go"><button type="button" class="btn fp-gem">✨ 복사하고 제미나이에서 해 보기</button><p class="small">제미나이가 열리면 입력창을 꾹 눌러 <b>붙여넣기</b> → 보내기만 누르세요.</p></div>
@@ -1338,9 +1338,9 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
 /* ===== 프롬프트 활용법 (최신성 키워드 버튼) ===== */
 (function(){var box=document.getElementById('fp');if(!box)return;
  var F=['<b style="color:#c8102e">최근 6개월간</b> 초등학생, 중학생, 고등학생이 많이 쓰는 신조어를 뜻과 예문과 함께 알려줘.',
-  '이번 달 <mark class="fg">인천(강화도 포함)</mark>에서 <mark class="fg">초등학생</mark>과 볼 만한 크리스마스 공연을 <b style="color:#c8102e">최신 정보로 검색해서</b> 날짜·가격, <mark class="fy">구글 지도 위치</mark>와 함께 알려줘.',
-  '이번 주말 <mark class="fg">7살 아이</mark>와 갈 만한 <mark class="fg">인천(강화도 포함)</mark> 실내 놀이 공간 중 <b style="color:#c8102e">지금 운영 중인 곳</b>만, <mark class="fy">휴무일</mark>과 <mark class="fy">구글 지도 위치</mark>까지 확인해 줘.',
-  '<mark class="fg">강화도에서 출발</mark>하는 <mark class="fg">중학생</mark> 아이와 12월 마지막 주 2박 3일 가족 여행 일정 짜 줘. <b style="color:#c8102e">최근 3개월 후기</b>와 현재 운영 여부를 반영하고, 장소마다 <mark class="fy">구글 지도 위치</mark>도 붙여 줘.'];
+  '<b style="color:#c8102e">이번 달</b> <mark class="fg">인천(강화도 포함)</mark>에서 <mark class="fg">초등학생</mark>과 볼 만한 크리스마스 공연을 <b style="color:#c8102e">최신 정보로 검색해서</b> 날짜·가격, <mark class="fy">구글 지도 위치</mark>와 함께 알려줘.',
+  '<b style="color:#c8102e">이번 주말</b> <mark class="fg">7살 아이</mark>와 갈 만한 <mark class="fg">인천(강화도 포함)</mark> 실내 놀이 공간 중 <mark class="fy">지금 운영 중인 곳</mark>만, <mark class="fy">휴무일</mark>과 <mark class="fy">구글 지도 위치</mark>까지 확인해 줘.',
+  '<mark class="fg">강화도에서 출발</mark>하는 <mark class="fg">중학생</mark> 아이와 <b style="color:#c8102e">12월 마지막 주 2박 3일</b> 가족 여행 일정 짜 줘. <mark class="fy">최근 3개월 후기</mark>와 <mark class="fy">현재 운영 여부</mark>를 반영하고, 장소마다 <mark class="fy">구글 지도 위치</mark>도 붙여 줘.'];
  var RES=[null,['https://gemini.google.com/app/996670c7a65636f8','https://share.gemini.google/cpLS02GCYIMS'],['https://gemini.google.com/app/b8762f86e2226dc8','https://share.gemini.google/8MBxVIiXLvsN'],['https://gemini.google.com/app/4d14d783d77648f9','https://share.gemini.google/wPDZ5GqQCxxV']];
  var out=document.getElementById('fpOut'),topic=0;
  function render(){var rs=document.getElementById('fpRes'),r=RES[topic];if(rs){rs.hidden=!r;if(r){rs.querySelector('.fr1').href=r[0];rs.querySelector('.fr2').href=r[1];}}var tp=document.getElementById('fpTip');if(tp)tp.hidden=!r;out.innerHTML=F[topic];out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');}
