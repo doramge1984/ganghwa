@@ -1698,7 +1698,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 </div></div><div class="snum">2</div><template class="notes"><p>"시작하기 전에 휴대폰 카메라를 켜고 화면의 QR을 한번 찍어 주세요. 오늘 실습은 전부 이 페이지에서 합니다."</p><p>"들어가셨으면 옆 분도 들어가셨는지 한번 봐 주세요. QR이 안 되시는 분은 손 들어 주시면 도와드릴게요."</p><p class="cue"><b>진행</b> 30초 정도 기다리며 접속을 확인합니다. 안 되는 분은 주소를 불러 드립니다.</p></template></section>
 <section class="slide th-pine " data-sec="오프닝" data-i="2"><div class="inner">
 <div class="center kidsv">
-  <div class="tag a">시작 투표 · 웹페이지 1교시 탭 맨 위</div>
+  <div class="tag a">시작 투표 · 웹페이지 홈 화면</div>
   <h2 class="a">오늘 오신 분들의 <em>아이들</em>은?</h2>
   <p class="lead a">첫째·둘째·셋째, 아이마다 하나씩 · 첫째만 눌러도 돼요</p>
   <div class="kbars a">
@@ -1719,7 +1719,7 @@ function draw(list){var c=[0,0,0,0,0,0];list.forEach(function(a){a.forEach(funct
 async function load(){if(typeof LQsb==='undefined'||!LQsb)return;var r=await LQsb.from('comments').select('text').eq('board','gh_kids');if(r.error)return;
  draw((r.data||[]).map(function(x){try{var a=JSON.parse(x.text);return Array.isArray(a)?a.map(Number):[];}catch(e){return [];}}).filter(function(a){return a.length;}));}
 root.querySelector('.kreset').addEventListener('click',async function(e){e.stopPropagation();if(typeof LQsb==='undefined'||!LQsb){alert('인터넷 연결을 확인해 주세요.');return;}if(!confirm('학교급 투표 기록을 모두 지울까요? 되돌릴 수 없어요.'))return;var r=await LQsb.from('comments').delete().eq('board','gh_kids');if(r.error){alert('지우지 못했어요: '+r.error.message);return;}await LQsb.from('comments').insert({board:'gh_kids_reset',text:String(Date.now())});draw([]);});
-new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load();t=setInterval(load,3000);}}else if(t){clearInterval(t);t=null;}}).observe(slide,{attributes:true,attributeFilter:['class']});})();</script></div><div class="snum">3</div><template class="notes"><p>"강의 시작 전에 하나만 여쭤볼게요. 웹페이지 1교시 탭 맨 위에 ‘우리 아이는 지금 어디에 다니나요?’가 있어요. 첫째, 둘째, 셋째, 아이마다 하나씩 눌러 주세요. 둘째가 없으시면 ‘없음’을 누르시면 됩니다."</p><p>(막대가 올라가는 것을 보며) "오, 초등 어머님들이 많으시네요. / 중고등 자녀를 둔 분이 많으시네요. 오늘 예시는 그쪽 이야기를 더 많이 해 볼게요."</p><p class="cue"><b>진행</b> 30초~1분. 막대는 3초마다 저절로 올라갑니다. 가장 많은 학교급 막대가 금색으로 빛나니, 그 학교급에 맞춰 이후 예시(초등: 게임·유튜브 / 중고등: SNS·디스코드·진로)를 조절합니다.</p></template></section>
+new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load();t=setInterval(load,3000);}}else if(t){clearInterval(t);t=null;}}).observe(slide,{attributes:true,attributeFilter:['class']});})();</script></div><div class="snum">3</div><template class="notes"><p>"강의 시작 전에 하나만 여쭤볼게요. 웹페이지 첫 화면(홈)에 ‘우리 아이는 지금 어디에 다니나요?’가 있어요. 첫째, 둘째, 셋째, 아이마다 하나씩 눌러 주세요. 둘째가 없으시면 ‘없음’을 누르시면 됩니다."</p><p>(막대가 올라가는 것을 보며) "오, 초등 어머님들이 많으시네요. / 중고등 자녀를 둔 분이 많으시네요. 오늘 예시는 그쪽 이야기를 더 많이 해 볼게요."</p><p class="cue"><b>진행</b> 30초~1분. 막대는 3초마다 저절로 올라갑니다. 가장 많은 학교급 막대가 금색으로 빛나니, 그 학교급에 맞춰 이후 예시(초등: 게임·유튜브 / 중고등: SNS·디스코드·진로)를 조절합니다.</p></template></section>
 <section class="slide th-wine title" data-sec="1교시 · 엄마는 몰라!" data-i="3"><div class="inner">
 <div class="center">
   <div class="eyebrow a">1교시 · 10:00~10:50</div>

@@ -409,6 +409,56 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
       <div class="btnrow"><button class="btn gold" id="qrBigBtn" type="button">🔍 QR 크게 보기</button></div>
     </div>
   </div>
+  <div class="card poll kids" id="kidsPoll">
+    <span class="tag">시작 투표</span>
+    <h3>우리 아이는 지금 어디에 다니나요?</h3>
+    <p class="small">첫째만 눌러도 보낼 수 있어요. 둘째·셋째가 있으면 이어서 눌러 주세요.</p>
+    <div class="krows"></div>
+    <button class="ksend" disabled>보내기</button>
+    <div class="kres"></div>
+      </div>
+  <details class="card lq" id="lq">
+    <summary>📮 실시간 퀴즈 <span class="lq-sub">눌러서 참여하기</span><span class="lq-live-dot" id="lqDot" hidden>● 진행 중</span></summary>
+    <div class="lq-in">
+      <p class="small lq-gift">문제마다 정답자 중 추첨으로 선물을 드려요 🎁</p>
+      <label class="fl" for="lqNick">내 닉네임</label>
+      <input class="field" id="lqNick" maxlength="12" placeholder="예) 하준맘, 산타아빠">
+      <div class="lq-nums" id="lqNums"></div>
+      <div id="lqBody" class="lq-body"></div>
+    </div>
+  </details>
+
+  <details class="card lq" id="lqAi">
+    <summary>🤖 AI 퀴즈 <span class="lq-sub">눌러서 참여하기</span><span class="lq-live-dot" id="lqAiDot" hidden>● 진행 중</span></summary>
+    <div class="lq-in"><div id="lqAiBody" class="lq-body"></div></div>
+  </details>
+
+  <details class="card fp" id="fp">
+    <summary>✨ 프롬프트 활용법 (RAG) <span class="fp-open">눌러서 열기</span></summary>
+    <div class="fp-body">
+      <div class="chips fp-topic"><button type="button" class="chip on" data-t="0">💬 신조어</button><button type="button" class="chip" data-t="1">🎭 공연</button><button type="button" class="chip" data-t="2">📍 장소</button><button type="button" class="chip" data-t="3">🧳 여행</button></div>
+      <div class="chips fp-key"><button type="button" class="chip" data-k="m6">최근 6개월간</button><button type="button" class="chip" data-k="d">2026년 12월 기준</button><button type="button" class="chip" data-k="s">최신 정보를 검색해서</button><button type="button" class="chip" data-k="src">출처 링크와 함께</button><button type="button" class="chip" data-k="map">📍 구글 지도로 위치도</button></div>
+      <div class="pcard"><pre class="ptext" id="fpOut"></pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
+    </div>
+  </details>
+
+  <div class="card adg">
+    <span class="tag">🛡 광고 차단, 지금 바로 해 두세요</span>
+    <h3>📱 휴대폰에서는 브레이브 앱</h3>
+    <p>“광고 안 나오는 앱 있는데 써 볼래?” 막는 대신 권하면 아이도 스스로 옮겨 가요.</p>
+    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">아이폰</a></div>
+    <p style="margin-top:.8rem"><b>🔧 아이의 폰에서는 기본 브라우저로 설정!</b> 링크를 누르면 브레이브로 열려요.</p>
+    <ul class="clean">
+      <li><b>안드로이드</b>: 설정 → 애플리케이션 → 기본 앱 선택 → 브라우저 앱 → Brave <small>(기기마다 메뉴 이름이 조금 다를 수 있어요)</small></li>
+      <li><b>아이폰</b>: 설정 → 앱 → 기본 앱 → 브라우저 앱 → Brave</li>
+    </ul>
+    <h3 style="margin-top:1rem">💻 집 컴퓨터(크롬·엣지)에서는 애드가드</h3>
+    <ul class="clean">
+      <li><b>크롬</b>: 크롬 웹 스토어에서 AdGuard 검색 → <b>[Chrome에 추가]</b> → <b>[확장 프로그램 추가]</b></li>
+      <li><b>엣지</b>: Edge 추가 기능에서 AdGuard 검색 → <b>[받기]</b> → 설치 확인</li>
+    </ul>
+    <div class="links"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div>
+  </div>
   <div class="card pine">
     <h3>오늘의 한 문장</h3>
     <p class="serif" style="font-size:1.25rem;font-weight:700;color:#fff">“막을 수 없다면, 함께 쓰는 법을 정하자”</p>
@@ -487,56 +537,6 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   <p class="lead">우리 아이 세계를 정말 모르고 있었는지, 가볍게 확인해 봐요. 혼내기 전에 묻는 부모가 되는 게 오늘의 목표예요.</p>
 
 
-  <div class="card poll kids" id="kidsPoll">
-    <span class="tag">시작 투표</span>
-    <h3>우리 아이는 지금 어디에 다니나요?</h3>
-    <p class="small">첫째만 눌러도 보낼 수 있어요. 둘째·셋째가 있으면 이어서 눌러 주세요.</p>
-    <div class="krows"></div>
-    <button class="ksend" disabled>보내기</button>
-    <div class="kres"></div>
-      </div>
-  <details class="card lq" id="lq">
-    <summary>📮 실시간 퀴즈 <span class="lq-sub">눌러서 참여하기</span><span class="lq-live-dot" id="lqDot" hidden>● 진행 중</span></summary>
-    <div class="lq-in">
-      <p class="small lq-gift">문제마다 정답자 중 추첨으로 선물을 드려요 🎁</p>
-      <label class="fl" for="lqNick">내 닉네임</label>
-      <input class="field" id="lqNick" maxlength="12" placeholder="예) 하준맘, 산타아빠">
-      <div class="lq-nums" id="lqNums"></div>
-      <div id="lqBody" class="lq-body"></div>
-    </div>
-  </details>
-
-  <details class="card lq" id="lqAi">
-    <summary>🤖 AI 퀴즈 <span class="lq-sub">눌러서 참여하기</span><span class="lq-live-dot" id="lqAiDot" hidden>● 진행 중</span></summary>
-    <div class="lq-in"><div id="lqAiBody" class="lq-body"></div></div>
-  </details>
-
-  <details class="card fp" id="fp">
-    <summary>✨ 프롬프트 활용법 (RAG) <span class="fp-open">눌러서 열기</span></summary>
-    <div class="fp-body">
-      <div class="chips fp-topic"><button type="button" class="chip on" data-t="0">💬 신조어</button><button type="button" class="chip" data-t="1">🎭 공연</button><button type="button" class="chip" data-t="2">📍 장소</button><button type="button" class="chip" data-t="3">🧳 여행</button></div>
-      <div class="chips fp-key"><button type="button" class="chip" data-k="m6">최근 6개월간</button><button type="button" class="chip" data-k="d">2026년 12월 기준</button><button type="button" class="chip" data-k="s">최신 정보를 검색해서</button><button type="button" class="chip" data-k="src">출처 링크와 함께</button><button type="button" class="chip" data-k="map">📍 구글 지도로 위치도</button></div>
-      <div class="pcard"><pre class="ptext" id="fpOut"></pre><button class="copy" type="button">📋 프롬프트 복사</button></div>
-    </div>
-  </details>
-
-  <div class="card adg">
-    <span class="tag">🛡 광고 차단, 지금 바로 해 두세요</span>
-    <h3>📱 휴대폰에서는 브레이브 앱</h3>
-    <p>“광고 안 나오는 앱 있는데 써 볼래?” 막는 대신 권하면 아이도 스스로 옮겨 가요.</p>
-    <div class="links"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">안드로이드</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">아이폰</a></div>
-    <p style="margin-top:.8rem"><b>🔧 아이의 폰에서는 기본 브라우저로 설정!</b> 링크를 누르면 브레이브로 열려요.</p>
-    <ul class="clean">
-      <li><b>안드로이드</b>: 설정 → 애플리케이션 → 기본 앱 선택 → 브라우저 앱 → Brave <small>(기기마다 메뉴 이름이 조금 다를 수 있어요)</small></li>
-      <li><b>아이폰</b>: 설정 → 앱 → 기본 앱 → 브라우저 앱 → Brave</li>
-    </ul>
-    <h3 style="margin-top:1rem">💻 집 컴퓨터(크롬·엣지)에서는 애드가드</h3>
-    <ul class="clean">
-      <li><b>크롬</b>: 크롬 웹 스토어에서 AdGuard 검색 → <b>[Chrome에 추가]</b> → <b>[확장 프로그램 추가]</b></li>
-      <li><b>엣지</b>: Edge 추가 기능에서 AdGuard 검색 → <b>[받기]</b> → 설치 확인</li>
-    </ul>
-    <div class="links"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div>
-  </div>
 
   </section>
 
