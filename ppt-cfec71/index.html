@@ -1742,7 +1742,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
     <div class="kb"><i></i><b>0</b><span>대학생</span></div>
   </div>
   <p class="knum a">참여 <b class="kp">0</b>명 · 아이 <b class="kc">0</b>명</p>
-  <button class="kreset" type="button" title="투표 기록 비우기">↺ 기록 비우기</button>
+  <button class="kreset" type="button" title="투표·퀴즈 기록 비우기">↺ 새 강의 시작 (기록 비우기)</button>
 </div>
 <script>(function(){var root=document.currentScript.previousElementSibling,slide=root.closest('.slide'),bars=root.querySelectorAll('.kb'),t=null;
 function draw(list){var c=[0,0,0,0,0,0];list.forEach(function(a){a.forEach(function(k){if(k>=0&&k<6)c[k]++;});});var mx=Math.max(1,Math.max.apply(null,c)),tot=c.reduce(function(a,b){return a+b;},0),top=c.indexOf(Math.max.apply(null,c));
@@ -1750,7 +1750,7 @@ function draw(list){var c=[0,0,0,0,0,0];list.forEach(function(a){a.forEach(funct
  root.querySelector('.kp').textContent=list.length;root.querySelector('.kc').textContent=tot;}
 async function load(){if(typeof LQsb==='undefined'||!LQsb)return;var r=await LQsb.from('comments').select('text').eq('board','gh_kids');if(r.error)return;
  draw((r.data||[]).map(function(x){try{var a=JSON.parse(x.text);return Array.isArray(a)?a.map(Number):[];}catch(e){return [];}}).filter(function(a){return a.length;}));}
-root.querySelector('.kreset').addEventListener('click',async function(e){e.stopPropagation();if(typeof LQsb==='undefined'||!LQsb){alert('인터넷 연결을 확인해 주세요.');return;}if(!confirm('학교급 투표 기록을 모두 지울까요? 되돌릴 수 없어요.'))return;var r=await LQsb.from('comments').delete().eq('board','gh_kids');if(r.error){alert('지우지 못했어요: '+r.error.message);return;}await LQsb.from('comments').insert({board:'gh_kids_reset',text:String(Date.now())});draw([]);});
+root.querySelector('.kreset').addEventListener('click',async function(e){e.stopPropagation();if(typeof LQsb==='undefined'||!LQsb){alert('인터넷 연결을 확인해 주세요.');return;}if(!confirm('새 강의를 시작할까요?\n\n· 학교급 투표 기록을 지워요 (되돌릴 수 없어요)\n· 실시간 퀴즈·AI 퀴즈를 처음 상태로 돌려요'))return;var r=await LQsb.from('comments').delete().eq('board','gh_kids');if(r.error){alert('지우지 못했어요: '+r.error.message);return;}await LQsb.from('comments').insert({board:'gh_kids_reset',text:String(Date.now())});draw([]);if(typeof lqNewRound==='function')lqNewRound();alert('준비 끝! 새 강의를 시작해요 🎄');});
 new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load();t=setInterval(load,3000);}}else if(t){clearInterval(t);t=null;}}).observe(slide,{attributes:true,attributeFilter:['class']});})();</script></div><div class="snum">3</div><template class="notes"><p>"강의 시작 전에 하나만 여쭤볼게요. 웹페이지 첫 화면(홈)에 ‘우리 아이는 지금 어디에 다니나요?’가 있어요. 첫째, 둘째, 셋째, 아이마다 하나씩 눌러 주세요. 둘째가 없으시면 ‘없음’을 누르시면 됩니다."</p><p>(막대가 올라가는 것을 보며) "오, 초등 어머님들이 많으시네요. / 중고등 자녀를 둔 분이 많으시네요. 오늘 예시는 그쪽 이야기를 더 많이 해 볼게요."</p><p class="cue"><b>진행</b> 30초~1분. 막대는 3초마다 저절로 올라갑니다. 가장 많은 학교급 막대가 금색으로 빛나니, 그 학교급에 맞춰 이후 예시(초등: 게임·유튜브 / 중고등: SNS·디스코드·진로)를 조절합니다.</p></template></section>
 <section class="slide th-wine title" data-sec="1교시 · 엄마는 몰라!" data-i="3"><div class="inner">
 <div class="center">
@@ -3636,7 +3636,8 @@ function lqBoom(cv){const x=cv.getContext('2d');const C=['#e2c88f','#c6a15b','#b
   const st=performance.now();(function f(){const el=performance.now()-st;x.clearRect(0,0,1600,900);
     P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
     if(el<5000&&cv.isConnected)requestAnimationFrame(f);else x.clearRect(0,0,1600,900);})();}
-addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='KeyR'&&confirm('실시간 퀴즈를 처음부터 다시 시작할까요? (이전 답은 화면에서 사라져요)')){try{localStorage.removeItem('lqRound');}catch(x){}if(LQsb)LQsb.from('comments').insert({board:'gh_lq_ctl',text:JSON.stringify({r:lqRound(),q:0,s:'reset'})});show(cur);}});
+function lqNewRound(){try{localStorage.removeItem('lqRound');}catch(x){}if(LQsb)LQsb.from('comments').insert({board:'gh_lq_ctl',text:JSON.stringify({r:lqRound(),q:0,s:'reset'})});}
+addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='KeyR'&&confirm('실시간 퀴즈를 처음부터 다시 시작할까요? (이전 답은 화면에서 사라져요)')){lqNewRound();show(cur);}});
 
 fit();show((parseInt(location.hash.slice(1))||1)-1);
 setTimeout(()=>document.body.classList.add('idle'),3000);

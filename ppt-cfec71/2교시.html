@@ -2937,7 +2937,8 @@ function lqBoom(cv){const x=cv.getContext('2d');const C=['#e2c88f','#c6a15b','#b
   const st=performance.now();(function f(){const el=performance.now()-st;x.clearRect(0,0,1600,900);
     P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
     if(el<5000&&cv.isConnected)requestAnimationFrame(f);else x.clearRect(0,0,1600,900);})();}
-addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='KeyR'&&confirm('실시간 퀴즈를 처음부터 다시 시작할까요? (이전 답은 화면에서 사라져요)')){try{localStorage.removeItem('lqRound');}catch(x){}if(LQsb)LQsb.from('comments').insert({board:'gh_lq_ctl',text:JSON.stringify({r:lqRound(),q:0,s:'reset'})});show(cur);}});
+function lqNewRound(){try{localStorage.removeItem('lqRound');}catch(x){}if(LQsb)LQsb.from('comments').insert({board:'gh_lq_ctl',text:JSON.stringify({r:lqRound(),q:0,s:'reset'})});}
+addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='KeyR'&&confirm('실시간 퀴즈를 처음부터 다시 시작할까요? (이전 답은 화면에서 사라져요)')){lqNewRound();show(cur);}});
 
 fit();show((parseInt(location.hash.slice(1))||1)-1);
 setTimeout(()=>document.body.classList.add('idle'),3000);
