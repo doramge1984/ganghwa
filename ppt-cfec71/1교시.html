@@ -2679,7 +2679,12 @@ document.getElementById('hudNum').style.cursor='pointer';document.getElementById
 document.getElementById('hudNum').onclick=e=>{e.stopPropagation();const v=prompt('몇 번 슬라이드로 갈까요? (1~'+slides.length+')',cur+1);const n=parseInt(v,10);if(n>=1&&n<=slides.length)show(n-1)};
 (function(){const f=decodeURIComponent(location.pathname);const p=f.includes('2교시')?'2':f.includes('1교시')?'1':'';document.querySelectorAll('#partSw a').forEach(a=>{if(a.dataset.p===p){a.classList.add('on');a.removeAttribute('href')}a.addEventListener('click',e=>e.stopPropagation())})})();
 function toggleNotes(){document.body.classList.toggle('notes-on');setTimeout(fit,380)}
-function toggleFS(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+function toggleFS(){const d=document,el=d.documentElement;
+if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+const rq=el.requestFullscreen||el.webkitRequestFullscreen;
+const fail=()=>{if(window.top!==window.self){window.open(location.href,'_blank')}else{alert('이 브라우저에서는 전체화면이 막혀 있어요. 크롬에서 F11 키를 눌러 주세요.')}};
+if(!rq||!(d.fullscreenEnabled||d.webkitFullscreenEnabled)){fail();return}
+try{const r=rq.call(el);if(r&&r.catch)r.catch(fail)}catch(e){fail()}}
 document.getElementById('bNotes').onclick=toggleNotes;document.getElementById('bGrid').onclick=()=>grid.classList.toggle('on');document.getElementById('bFS').onclick=toggleFS;
 document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
 // 터치 스와이프
