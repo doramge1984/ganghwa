@@ -379,6 +379,12 @@ h2.mid{font-size:68px}
 .wc .hl{color:var(--gold2);font-weight:800}
 .wc.shown{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
 .mapsl{grid-template-columns:1.25fr .75fr}
+.wbp h2{margin:8px 0 10px}.wbp-n{font-size:24px;font-weight:700;color:var(--ink);margin-bottom:18px}.wbp-n b{color:var(--wine);font-size:30px}
+.wbp-list{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:1300px;min-height:300px;align-content:flex-start;margin:0 auto}
+.wbp-list a{display:inline-flex;align-items:center;gap:6px;padding:14px 24px;border-radius:999px;background:#188038;color:#fff;font-size:26px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.15);animation:wbpIn .5s ease}
+.wbp-list a:hover{background:#0f6a2c}
+@keyframes wbpIn{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+.wbp-list .wbp-empty{font-size:24px;color:#8a8f88}
 .m15 h2{margin:6px 0 14px}
 .m15row{display:flex;gap:22px;justify-content:center;align-items:flex-start}
 .m15f{margin:0;width:300px;display:flex;flex-direction:column;align-items:center}
@@ -2857,6 +2863,7 @@ function show(i,toEnd){
  setTimeout(()=>{s.querySelectorAll('.count').forEach(c=>{if(!c.closest('.frag'))runCount(c)})},500);
  if(toEnd){fs.forEach(f=>{f.classList.add('shown');f.querySelectorAll('.count').forEach(runCount)});step=fs.length;if(s.classList.contains('quiz'))s.classList.add('revealed')}
  location.hash=i+1;ui();
+ if(typeof wbEnter==='function')wbEnter(s);
  if(s.dataset.lq){lqEnter(s,toEnd);if(toEnd){lqClose(s);}}else{clearInterval(lqTimer);lqCur=null;}
 }
 function next(){if(lqOv){lqDrawClose();return;}const s=slides[cur],fs=frags(s);
@@ -2968,6 +2975,18 @@ function lqBoom(cv){const x=cv.getContext('2d');const C=['#e2c88f','#c6a15b','#b
   const st=performance.now();(function f(){const el=performance.now()-st;x.clearRect(0,0,1600,900);
     P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;x.save();x.globalAlpha=Math.max(0,p.l);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
     if(el<5000&&cv.isConnected)requestAnimationFrame(f);else x.clearRect(0,0,1600,900);})();}
+
+// ===== 우리가 만든 웹페이지 모음판 (gh_web) =====
+var wbTimer=null;
+function wbOK(u){return /^https:\/\/(share\.gemini\.google\/[A-Za-z0-9_-]+|gemini\.google\.com\/share\/[A-Za-z0-9_-]+|g\.co\/gemini\/share\/[A-Za-z0-9_-]+)/.test(u||'');}
+async function wbLoad(s){if(!LQsb){s.querySelector('.wbp-list').innerHTML='<span class="wbp-empty">인터넷 연결이 없어요</span>';return;}
+ const r=await LQsb.from('comments').select('text').eq('board','gh_web').like('text','%"r":"'+lqRound()+'"%').order('created_at',{ascending:true});if(r.error)return;
+ const seen={},out=[];(r.data||[]).forEach(x=>{try{const o=JSON.parse(x.text);if(!wbOK(o.u))return;const k=o.d+'|'+o.u;if(seen[k])return;seen[k]=1;out.push(o);}catch(e){}});
+ const L=s.querySelector('.wbp-list');if(+L.dataset.n===out.length)return;L.dataset.n=out.length;
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ L.innerHTML=out.length?out.map(o=>'<a href="'+esc(o.u)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">🌐 '+esc(o.n)+'</a>').join(''):'<span class="wbp-empty">아직 올라온 웹페이지가 없어요</span>';
+ s.querySelector('.wbp-c').textContent=out.length;}
+function wbEnter(s){clearInterval(wbTimer);wbTimer=null;if(!s||!s.querySelector('.wbp-list'))return;const L=s.querySelector('.wbp-list');L.dataset.n='-1';wbLoad(s);wbTimer=setInterval(()=>wbLoad(s),3000);}
 function lqNewRound(){document.querySelectorAll('.slide[data-lq]').forEach(lqWinReset);try{localStorage.removeItem('lqRound');}catch(x){}if(LQsb)LQsb.from('comments').insert({board:'gh_lq_ctl',text:JSON.stringify({r:lqRound(),q:0,s:'reset'})});}
 addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='KeyR'&&confirm('실시간 퀴즈를 처음부터 다시 시작할까요? (이전 답은 화면에서 사라져요)')){lqNewRound();show(cur);}});
 

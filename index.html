@@ -361,6 +361,12 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .vsbox p{margin:.2rem 0}
 .vsbox .small{text-decoration:line-through;opacity:.7}
 .lq-err{color:var(--wine);font-size:.85rem;margin-top:.4rem;font-weight:700}
+.wb-in{display:flex;gap:8px;margin:.6rem 0 .3rem}.wb-in .field{flex:1;min-width:0}.wb-in .btn{flex:none;border:0;padding:0 18px;cursor:pointer}
+.wb-err{color:#c8102e;font-size:.85rem;font-weight:700;min-height:1em}
+.wb-warn{color:#8a5a00;margin:.2rem 0 .6rem}
+.wb-list{display:flex;flex-wrap:wrap;gap:8px}
+.wb-list a{display:inline-flex;align-items:center;gap:4px;padding:8px 13px;border-radius:999px;background:#188038;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.wb-list a.mine{background:var(--wine)}
 .fp-go{margin-top:12px;text-align:center}
 .fp mark.fg{background:linear-gradient(transparent 50%,rgba(110,200,120,.7) 50%);color:inherit;font-weight:700;padding:0 1px}
 .fp mark.fy{background:linear-gradient(transparent 50%,rgba(255,214,64,.85) 50%);color:inherit;font-weight:700;padding:0 1px}
@@ -529,6 +535,15 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
       <div class="fp-go"><button type="button" class="btn fp-gem">✨ 복사하고 제미나이에서 해 보기</button><p class="small">제미나이가 열리면 입력창을 꾹 눌러 <b>붙여넣기</b> → 보내기만 누르세요.</p></div>
     </div>
   </details>
+
+  <div class="card wb" id="wb">
+    <h3>📮 우리가 만든 웹페이지</h3>
+    <p class="small">제미나이 <b>공유 → 링크 복사</b>한 주소를 붙여넣고 <b>올리기</b>! 다른 분들 웹페이지도 눌러서 구경해 보세요.</p>
+    <div class="wb-in"><input class="field" id="wbUrl" inputmode="url" placeholder="여기에 꾹 눌러 붙여넣기"><button type="button" class="btn wine" id="wbGo">올리기</button></div>
+    <div class="wb-err" id="wbErr"></div>
+    <p class="small wb-warn">⚠️ 링크를 아는 사람은 누구나 볼 수 있어요. 아이 이름·집 주소는 넣지 마세요.</p>
+    <div class="wb-list" id="wbList"><p class="small wb-empty">아직 올라온 웹페이지가 없어요. 첫 번째로 올려 보세요!</p></div>
+  </div>
 
   <div class="card adg">
     <span class="tag">🛡 광고 차단, 지금 바로 해 두세요</span>
@@ -1346,6 +1361,27 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
  function render(){var rs=document.getElementById('fpRes'),r=RES[topic];if(rs){rs.hidden=!r;if(r){rs.querySelector('.fr1').href=r[0];rs.querySelector('.fr2').href=r[1];}}var tp=document.getElementById('fpTip');if(tp)tp.hidden=!r;out.innerHTML=F[topic];out.classList.remove('flash');void out.offsetWidth;out.classList.add('flash');}
  box.querySelectorAll('.fp-topic .chip').forEach(function(c){c.onclick=function(){box.querySelectorAll('.fp-topic .chip').forEach(function(x){x.classList.toggle('on',x===c)});topic=+c.dataset.t;render();};});
  render();})();
+/* ===== 우리가 만든 웹페이지 모음판 (board gh_web · 라운드는 gh_lq_ctl 최신 r) ===== */
+(function(){const box=document.getElementById('wb');if(!box)return;
+ const inp=document.getElementById('wbUrl'),go=document.getElementById('wbGo'),err=document.getElementById('wbErr'),list=document.getElementById('wbList');
+ const OK=/^https:\/\/(share\.gemini\.google\/[A-Za-z0-9_-]+|gemini\.google\.com\/share\/[A-Za-z0-9_-]+|g\.co\/gemini\/share\/[A-Za-z0-9_-]+)/;
+ const dev=lsGet('lqDev',null)||('d'+Math.random().toString(36).slice(2,10));lsSet('lqDev',dev);
+ let round=null;const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ async function getRound(){if(!sb)return null;const r=await sb.from('comments').select('text').eq('board','gh_lq_ctl').order('created_at',{ascending:false}).limit(1);try{return JSON.parse(r.data[0].text).r;}catch(e){return null;}}
+ async function load(){if(!sb)return;round=await getRound();if(!round){list.innerHTML='<p class="small wb-empty">아직 올라온 웹페이지가 없어요.</p>';return;}
+  const r=await sb.from('comments').select('text,created_at').eq('board','gh_web').like('text','%"r":"'+round+'"%').order('created_at',{ascending:true});if(r.error)return;
+  const seen={},out=[];(r.data||[]).forEach(x=>{try{const o=JSON.parse(x.text);if(!OK.test(o.u))return;const k=o.d+'|'+o.u;if(seen[k])return;seen[k]=1;out.push(o);}catch(e){}});
+  list.innerHTML=out.length?out.map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener" class="${o.d===dev?'mine':''}">🌐 ${esc(o.n)}의 웹페이지</a>`).join(''):'<p class="small wb-empty">아직 올라온 웹페이지가 없어요. 첫 번째로 올려 보세요!</p>';}
+ go.onclick=async function(){err.textContent='';const m=(inp.value||'').match(/https:\/\/\S+/);const u=m?m[0]:'';
+  if(!OK.test(u)){err.textContent='제미나이에서 공유 → 링크 복사한 주소를 붙여넣어 주세요.';return;}
+  const n=(lsGet('lqNick','')||'').trim();if(!n){err.textContent='닉네임을 먼저 정해 주세요 (위 실시간 퀴즈 칸).';return;}
+  if(!sb){err.textContent='인터넷 연결을 확인해 주세요.';return;}
+  go.disabled=true;go.textContent='올리는 중…';if(!round)round=await getRound();
+  const r=await sb.from('comments').insert({board:'gh_web',text:JSON.stringify({r:round||'R0',n:n.slice(0,12),u:u.slice(0,200),d:dev})});
+  go.disabled=false;go.textContent='올리기';if(r.error){err.textContent='올리기가 안 됐어요. 다시 눌러 주세요.';return;}
+  inp.value='';load();};
+ load();setInterval(load,5000);
+})();
 /* ===== 실시간 퀴즈 (웹PPT와 연결: board gh_lq_ctl / gh_lq) ===== */
 (function(){
   const LQ=[
