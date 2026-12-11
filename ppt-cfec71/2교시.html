@@ -2857,7 +2857,7 @@ document.querySelectorAll('.clock').forEach(c=>{let t=null;c.onclick=e=>{e.stopP
 
 
 // ===== 실시간 신조어 퀴즈 (웹교안과 연결) =====
-var LQA={1:2,2:0,3:1,4:0,7:0};
+var LQA={1:0,2:2,3:1,4:0,7:0};
 function lqNorm(s){return String(s||'').replace(/[\s.,!~?'"‘’“”]/g,'');}
 function lqOK(q,o){return q===5?lqNorm(o.t).indexOf('폭풍눈물')>=0:o.a===LQA[q];}
 var LQsb=null;try{if(window.supabase)LQsb=window.supabase.createClient("https://bklnkahbuglnrxpohgmm.supabase.co","sb_publishable_iNyZyK0aRV0AeaFe6u2RFw_D2IiE-QP");}catch(e){}
