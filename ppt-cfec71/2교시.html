@@ -2903,6 +2903,7 @@ function lqDraw(s,list,done){if(s.classList.contains('lqpoll')){const os=s.query
   s.querySelector('.lq-n').textContent=list.length;}
 function lqEnter(s){const q=+s.dataset.lq;clearInterval(lqTimer);lqCur=s;
   if(!LQsb){s.querySelector('.lq-live').innerHTML='<span class="lq-off">인터넷 연결이 없어 손 들기로 진행해요</span>';return;}
+  if(s.classList.contains('lqpoll')&&lqClosed()[q]){try{const m=lqClosed();delete m[q];localStorage.setItem('lqClosed_'+lqRound(),JSON.stringify(m));}catch(e){}s.querySelectorAll('.lq-close.shown').forEach(f=>f.classList.remove('shown'));}
   const c=lqClosed()[q];
   if(c){lqFetch(q,c).then(l=>{lqDraw(s,l,true);s._lq=l;});return;}
   lqCtl(q,'open');const tick=()=>lqFetch(q).then(l=>{if(lqCur===s&&!lqClosed()[q])lqDraw(s,l,false);});tick();lqTimer=setInterval(tick,2000);}
@@ -2947,6 +2948,6 @@ bs.forEach((b,i)=>{const v=+b.dataset.v,st=t0+200+i*500;(function f(t){const k=M
 <script>document.querySelectorAll(".slide").forEach(function(s,i){if(i===0&&/AI시대,/.test(s.textContent))return;s.insertAdjacentHTML("afterbegin",'<div class="org"><b>인천광역시교육청</b> · 2026 AI시대 자녀교육을 위한 학부모 아카데미</div>');});</script>
 <script>document.querySelectorAll('.lq-win.frag').forEach(function(w){w.classList.remove('frag');w.classList.add('lqb');w.setAttribute('role','button');w.setAttribute('title','눌러서 추첨');
 var who=w.querySelector('.lq-who'),more=w.querySelector('.lq-more');w.innerHTML='';var lab=document.createElement('span');lab.className='lqlab';lab.textContent='🎁 정답자 중 추첨하기';w.appendChild(lab);w.appendChild(who);w.appendChild(more);who.textContent='';
-w.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();lab.textContent='🎁 추첨 결과';var s=w.closest('.slide');if(s.classList.contains('lqpoll')&&typeof LQsb!=='undefined'&&LQsb&&!lqClosed()[+s.dataset.lq]){lqClose(s).then(function(){lqPick(s);});}else lqPick(s);});});</script>
+w.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();lab.textContent='🎁 추첨 결과';var s=w.closest('.slide');if(s.classList.contains('lqpoll')&&typeof LQsb!=='undefined'&&LQsb){lqFetch(+s.dataset.lq,lqClosed()[+s.dataset.lq]).then(function(l){s._lq=l;lqPick(s);});}else lqPick(s);});});</script>
 </body>
 </html>
