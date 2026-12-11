@@ -390,7 +390,19 @@ h2.mid{font-size:68px}
 .trk.rkhot{background:#7a1d2c;border-color:#ffd54a;box-shadow:0 0 0 3px #ffd54a,0 14px 34px rgba(0,0,0,.35);transform:scale(1.03)}
 .trk.rkhot .rkn{color:#ffd54a}
 .rkb.rkimg{object-fit:contain;background:none}
+.slide.on .rklist .trk.a:not(.frag){animation:fromL .7s cubic-bezier(.2,.8,.2,1) forwards}
+.slide.on .rklist .trk.a:nth-child(1){animation-delay:.35s}.slide.on .rklist .trk.a:nth-child(2){animation-delay:.95s}.slide.on .rklist .trk.a:nth-child(4){animation-delay:1.55s}
+.rklist .trk.rkhot.frag{opacity:0;transform:scale(.6)}
+.rklist .trk.rkhot.frag.shown{animation:trkPop .9s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes trkPop{0%{opacity:0;transform:scale(.6) rotate(-2deg)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1.03)}}
+.rklist .trk.rkhot.frag.shown .rkb{animation:trkSpin .9s ease .2s both}
+@keyframes trkSpin{from{transform:rotateY(180deg)}to{transform:none}}
 .rkmsg{margin-top:22px;font-size:34px;color:#f3e7c9}.rkmsg b{color:#ffd54a}
+.zdon{display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.06);border:1px solid rgba(226,200,143,.25);border-radius:22px;padding:22px 30px;margin-bottom:18px}
+.zdsvg{width:250px;height:250px;flex:none}
+.slide.on .zdarc{animation:zdGrow 1.6s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes zdGrow{from{stroke-dasharray:0 var(--c)}to{stroke-dasharray:var(--len) var(--c)}}
+.zdleg{display:flex;flex-direction:column;gap:6px;color:#f3e7c9;text-align:left}.zdleg b{font-size:54px;color:#ffd54a;line-height:1}.zdleg span{font-size:26px}.zdleg em{font-style:normal;font-size:24px;font-weight:800;background:#7a1d2c;border-radius:999px;padding:4px 14px;align-self:flex-start;margin-top:4px}.zdleg small{font-size:16px;opacity:.7;margin-top:4px}
 .zicon{display:flex;align-items:center;gap:22px}.zicon img{width:150px!important;height:150px;border-radius:34px!important;flex:none}.zicon figcaption{margin-top:0!important;font-size:26px!important;line-height:1.45}
 .zstore{margin:14px 0 6px;max-width:560px}.zstore img{width:100%;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:block}.zstore figcaption{margin-top:10px;font-size:22px;color:#f3e7c9}.zstore figcaption b{color:#ffd54a}
 .wbp-card{width:780px;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.15);margin:0 auto 16px;display:block}
