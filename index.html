@@ -1284,11 +1284,17 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   if(sb){load=async()=>{const {data,error}=await sb.from('comments').select('text').eq('board',id);if(error)return;draw((data||[]).map(r=>parse(r.text)).filter(a=>a.length));};
     try{sb.channel('rt-'+id).on('postgres_changes',{event:'*',schema:'public',table:'comments',filter:'board=eq.'+id},load).subscribe();}catch(e){}}
   else{load=()=>draw(lsGet('poll-'+id,[]));}
-  send.onclick=async()=>{if(!ok()||lsGet('voted-'+id,null)!==null)return;const a=pick.filter(x=>x!==null&&x>=0);lsSet('voted-'+id,a);
-    if(sb){await sb.from('comments').insert({board:id,text:JSON.stringify(a)});}else{const l=lsGet('poll-'+id,[]);l.push(a);lsSet('poll-'+id,l);}
-    paint();load();};
+  send.onclick=async()=>{if(!ok()||lsGet('voted-'+id,null)!==null)return;const a=pick.filter(x=>x!==null&&x>=0);
+    if(sb){send.disabled=true;send.textContent='보내는 중…';const {data,error}=await sb.from('comments').insert({board:id,text:JSON.stringify(a)}).select('created_at');
+      if(error){alert('전송이 안 됐어요. 와이파이를 확인하고 다시 눌러 주세요.');paint();return;}
+      lsSet('votedAt-'+id,(data&&data[0]&&data[0].created_at)||new Date().toISOString());}
+    else{const l=lsGet('poll-'+id,[]);l.push(a);lsSet('poll-'+id,l);}
+    lsSet('voted-'+id,a);paint();load();};
+  async function chkReset(){if(!sb||lsGet('voted-'+id,null)===null)return;const r=await sb.from('comments').select('created_at').eq('board',id+'_reset').order('created_at',{ascending:false}).limit(1);
+    if(r.error||!r.data||!r.data[0])return;const va=lsGet('votedAt-'+id,null);if(!va||new Date(va)<new Date(r.data[0].created_at)){lsSet('voted-'+id,null);lsSet('votedAt-'+id,null);pick.fill(null);paint();}}
+  if(sb){try{sb.channel('rt-'+id+'-reset').on('postgres_changes',{event:'INSERT',schema:'public',table:'comments',filter:'board=eq.'+id+'_reset'},chkReset).subscribe();}catch(e){}}
   const mine=lsGet('voted-'+id,null);if(Array.isArray(mine))mine.forEach((k,r)=>pick[r]=k);if(mine){for(let r=mine.length;r<3;r++)pick[r]=-1;}
-  POLLS.push({id,load:()=>{if(lsGet('voted-'+id,null)===null){pick.fill(null);}load();paint();}});paint();load();
+  POLLS.push({id,load:()=>{if(lsGet('voted-'+id,null)===null){pick.fill(null);}load();paint();}});paint();load();chkReset();
 })();
 
 /* ===== 프롬프트 활용법 (최신성 키워드 버튼) ===== */
@@ -1614,6 +1620,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   document.getElementById('tunlock').onclick=go;pin.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
   async function wipe(boards,msg){if(!confirm(msg+' 모두 지울까요?'))return;
     for(const b of boards){if(sb){const {error}=await sb.from('comments').delete().eq('board',b);if(error){alert('실패: '+error.message);return;}}else{try{localStorage.removeItem(LS+b);localStorage.removeItem(LS+'poll-'+b);}catch(e){}}}
+    if(sb&&boards.includes('gh_kids')){try{await sb.from('comments').insert({board:'gh_kids_reset',text:String(Date.now())});}catch(e){}}
     REFRESH.forEach(f=>{try{f();}catch(e){}});POLLS.forEach(p=>{try{p.load();}catch(e){}});try{window.__noticeReload&&window.__noticeReload();}catch(e){}alert('비웠어요.');}
   document.getElementById('tReset').onclick=()=>wipe(['gh_worry'],'걱정 포스트잇을');
   document.getElementById('tPollReset').onclick=()=>wipe(POLLS.map(p=>p.id),'투표 결과를');
