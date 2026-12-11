@@ -1679,7 +1679,6 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 .lq-win.lqb:hover{transform:scale(1.04)}
 .slide:has(.answer.shown) .lq-win.lqb,.lqpoll:has(.lq-close.shown) .lq-win.lqb{display:inline-block}
 .lqpoll:has(.lq-close.shown) .lq-live{display:none}
-.lqpoll .lq-win.lqb{font-size:28px;padding:10px 32px;margin:-6px 0 14px}
 .lqpoll:has(.lq-close.shown) .opt.right{background:var(--pine);border-color:var(--pine);transform:scale(1.06)}
 .lqpoll:has(.lq-close.shown) .opt.right,.lqpoll:has(.lq-close.shown) .opt.right b,.lqpoll:has(.lq-close.shown) .opt.right .pc{color:#fff}
 .lqpoll:has(.lq-close.shown) .opt:not(.right){opacity:.4}
@@ -1688,6 +1687,15 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 .fc mark.hl{color:inherit;background-color:transparent;background-image:linear-gradient(transparent 52%,rgba(255,214,64,.85) 52%,rgba(255,214,64,.85) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .7s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
 .slide:has(.hltip.shown) .fc mark.hl{background-size:100% 100%;font-weight:700}
 .hltip{font-size:26px;font-weight:600;color:#3a2a1a;margin:22px 0 -6px}.hltip b{background:linear-gradient(transparent 55%,rgba(255,214,64,.85) 55%);padding:0 3px}
+.lqpoll:has(.lq-close.shown) .opt .pn,.lqpoll:has(.lq-close.shown) .opt .pbar{display:none}
+.lqpoll:has(.lq-close.shown) .opts4{margin-bottom:40px}
+.lqpoll .gapline{width:1340px;font-size:32px;box-shadow:0 14px 34px rgba(40,25,10,.18)}
+.lqpoll .gapline span{padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lqpoll .gapline small{font-size:20px;font-weight:600;opacity:.92}
+.lqpoll .gapline.shown .g2{animation:gapPulse 1.6s ease-in-out .6s 2}
+@keyframes gapPulse{50%{filter:brightness(1.08);box-shadow:inset 0 0 0 5px var(--wine)}}
+.lqpoll .lq-win.lqb{position:absolute;right:44px;top:30px;font-size:16px;padding:7px 16px;margin:0;box-shadow:none;background:rgba(29,58,46,.85)}
+.lqpoll .lq-win.lqb b{font-size:16px;margin-left:6px}.lqpoll .lq-win.lqb small{display:none}
 </style>
 </head>
 <body>
@@ -1799,9 +1807,9 @@ new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load()
   <h2 class="huge a mid">최신 AI는 <em>언제까지</em>의 데이터를<br>학습했을까요?</h2>
   <div class="opts opts4"><div class="opt a"><b>①</b> 지난달</div><div class="opt a"><b>②</b> 3~5개월 전</div><div class="opt a right"><b>③</b> 6개월~1년 전</div><div class="opt a"><b>④</b> 1~2년 전</div></div>
   <div class="lq-live a">📮 <b class="lq-n">0</b>명 참여 · 웹페이지에서 번호를 골라 주세요</div>
-  <div class="lq-win frag">🎁 ③번 고른 분 중 추첨! <b class="lq-who">…</b><small class="lq-more"></small></div>
-  <div class="gapline frag lq-close"><span class="g1">📚 AI가 공부한 자료</span><span class="g2">❓ 비어 있는 구간</span><span class="g3">📍 오늘</span></div>
-</div></div><div class="snum">11</div><template class="notes"><p class="cue"><b>진행</b> 웹페이지 1교시 탭에서 번호를 골라 보내게 합니다. 보기 아래에 고른 분들의 닉네임이 올라옵니다. 정답 공개 뒤 ③번 고른 분 중에서 추첨합니다.</p><p>"최신 AI는 언제까지의 데이터를 공부했을까요? 1번 지난달, 2번 3개월에서 5개월 전, 3번 6개월에서 1년 전, 4번 1년에서 2년 전."</p><p class="clk"><b>▶ 클릭</b> [강사 설명] AI 학습 데이터의 '비어 있는 구간'을 설명합니다. AI는 어느 시점까지의 자료로 공부하고 멈춰 있어서, 그 뒤에 생긴 말이나 소식은 모를 수 있다는 점. 그래서 기간 없이 물으면 AI가 공부한 시점, 즉 몇 달 전이나 1년 전의 신조어를 알려 줄 수 있다는 점.</p><p>"정답은 3번, 6개월에서 1년 전이에요. 3번 고르신 분들 중에서 한 분 뽑아 볼게요!"</p><p class="cue"><b>추첨 버튼 누르기</b> "당첨은… ○○○ 님! 축하드립니다."</p></template></section>
+  <div class="lq-win frag">🎁 추첨 <b class="lq-who"></b><small class="lq-more"></small></div>
+  <div class="gapline frag lq-close"><span class="g1">📚 AI가 공부한 자료<small>여기까지 공부하고 멈췄어요</small></span><span class="g2">❓ 비어 있는 구간<small>최근 소식·신조어는 몰라요</small></span><span class="g3">📍 오늘<small>2026년 12월</small></span></div>
+</div></div><div class="snum">11</div><template class="notes"><p class="cue"><b>진행</b> 웹페이지 1교시 탭에서 번호를 골라 보내게 합니다. 보기 아래에 고른 분들의 닉네임이 올라옵니다. 정답 공개 뒤 추첨은 선택(오른쪽 위 작은 버튼).</p><p>"최신 AI는 언제까지의 데이터를 공부했을까요? 1번 지난달, 2번 3개월에서 5개월 전, 3번 6개월에서 1년 전, 4번 1년에서 2년 전."</p><p class="clk"><b>▶ 클릭</b> [강사 설명] AI 학습 데이터의 '비어 있는 구간'을 설명합니다. AI는 어느 시점까지의 자료로 공부하고 멈춰 있어서, 그 뒤에 생긴 말이나 소식은 모를 수 있다는 점. 그래서 기간 없이 물으면 AI가 공부한 시점, 즉 몇 달 전이나 1년 전의 신조어를 알려 줄 수 있다는 점.</p><p>"정답은 3번, 6개월에서 1년 전이에요. 화면 아래를 보세요. AI는 여기까지 공부하고 멈춰 있어요. 그 뒤, 이 빗금 친 구간의 소식이나 신조어는 몰라요. 그래서 기간 없이 물으면 몇 달 전, 1년 전 이야기를 해 줄 수 있어요."</p><p class="cue"><b>선택 · 강사 재량</b> 시간 여유가 있으면 오른쪽 위 작은 '🎁 정답자 중 추첨하기' 버튼 → "당첨은… ○○○ 님! 축하드립니다."</p></template></section>
 <section class="slide th-ivory " data-sec="1교시 · 엄마는 몰라!" data-i="11"><div class="inner">
 <div class="center">
   <div class="tag a">✅ 최신성 키워드를 넣으세요</div>
