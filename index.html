@@ -385,6 +385,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .fl-search{width:100%;max-width:340px;border-radius:12px;margin:.4rem 0 .2rem;display:block}
 .glbar{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}.glbar button{border:1.5px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:.45rem .9rem;font:inherit;font-weight:700;cursor:pointer}.glbar button.on{background:var(--pine,#1f4d3d);color:#fff;border-color:transparent}.glgo{display:block;width:100%;margin-top:9px;padding:.7rem;border-radius:14px;border:0;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .adbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0}.adbtns a{display:block;text-align:center;padding:.85rem .5rem;border-radius:14px;background:var(--pine,#1f4d3d);color:#fff!important;font-weight:800;text-decoration:none}.addt{margin-top:.5rem;border:1px solid var(--line,#e2dccf);border-radius:12px;padding:.5rem .8rem;background:#fff}.addt summary{cursor:pointer;font-weight:700}
+.adbtns.onebtn{grid-template-columns:1fr;margin:.7rem 0 0}.adbtns a.gem{background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}.adbtns a.gpt{background:#111}
 </style>
 </head>
 <body>
@@ -591,9 +592,11 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <h3>🎓 켜는 법</h3>
     <div class="grid2">
       <div class="pcard" style="margin:0"><div class="ph">제미나이 ‘가이드 학습’</div>
-        <p class="small" style="color:var(--ink)">입력창 아래 <b>＋ 또는 도구</b> → <b>가이드 학습</b><br>또는 질문 끝에 “가이드 학습 기능을 사용해”라고 덧붙이기</p></div>
+        <p class="small" style="color:var(--ink)">입력창 <b>＋</b> → <b>도구 더보기</b> → <b>가이드 학습</b><br>또는 질문 끝에 “가이드 학습 기능을 사용해”라고 덧붙이기</p>
+        <div class="adbtns onebtn"><a class="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ 제미나이 열기</a></div></div>
       <div class="pcard" style="margin:0"><div class="ph">챗GPT ‘공부 모드’</div>
-        <p class="small" style="color:var(--ink)">입력창 <b>＋ 또는 도구</b> → <b>공부하고 배우기(Study)</b><br>또는 로그인 후 <a href="https://chatgpt.com/studymode" target="_blank" rel="noopener">chatgpt.com/studymode</a></p></div>
+        <p class="small" style="color:var(--ink)">입력창 <b>＋ 또는 도구</b> → <b>공부하고 배우기(Study)</b><br>또는 로그인 후 <a href="https://chatgpt.com/studymode" target="_blank" rel="noopener">chatgpt.com/studymode</a></p>
+        <div class="adbtns onebtn"><a class="gpt" href="https://chatgpt.com/studymode" target="_blank" rel="noopener">📖 챗GPT 공부 모드 열기</a></div></div>
     </div>
     <p class="small">둘 다 무료 계정에서 쓸 수 있어요. 메뉴 위치는 앱 업데이트에 따라 조금씩 달라질 수 있어요.<br>챗GPT는 자녀 계정을 보호자와 연결하면 ‘공부 시간’(정한 시간에 공부 모드로 시작)과 ‘방해 금지 시간’(정한 시간에 사용 차단)을 정할 수 있어요.</p>
   </div>
