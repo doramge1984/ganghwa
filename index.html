@@ -1358,7 +1358,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   function drawNums(){
     nums.innerHTML=LQ.map((Q,i)=>[Q,i+1]).filter(x=>!x[0].poll&&!x[0].text).map(([Q,q])=>{const s=S[q]||'wait',sent=sentOf(q)!=null;
       const cls='lq-n '+(s==='open'?'open':s==='closed'?'closed':'wait')+(sel===q?' sel':'')+(sent?' sent':'');
-      const lab=Q.bonus?'🎁 보너스':Q.text?'보너스':Q.poll?'AI 퀴즈':Q.k+'번';
+      const lab=Q.bonus?'🎁 보너스':Q.text?'보너스':Q.poll?'AI 퀴즈':'문제 '+Q.k;
       const st=s==='open'?(sent?'보냄 ✓':'참여하기'):s==='closed'?'마감':'대기';
       return `<button type="button" class="${cls}" data-q="${q}"><b>${lab}</b><small>${st}</small></button>`;}).join('');
     nums.querySelectorAll('.lq-n').forEach(b=>b.onclick=()=>{sel=+b.dataset.q;body.dataset.k='';render();});
