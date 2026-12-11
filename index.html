@@ -383,6 +383,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .pc-steps figcaption{font-size:.85rem;margin-top:.35rem;line-height:1.4}
 .pc-n{position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:1}
 .fl-search{width:100%;max-width:340px;border-radius:12px;margin:.4rem 0 .2rem;display:block}
+.glbar{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}.glbar button{border:1.5px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:.45rem .9rem;font:inherit;font-weight:700;cursor:pointer}.glbar button.on{background:var(--pine,#1f4d3d);color:#fff;border-color:transparent}.glgo{display:block;width:100%;margin-top:9px;padding:.7rem;border-radius:14px;border:0;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -683,6 +684,15 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <h3>같은 AI, 다른 결과</h3>
     <p>OECD 「디지털 교육 전망 2026」에 소개된 실험: 일반 AI 챗봇으로 수학을 공부한 고등학생은 연습문제 점수가 48% 올랐지만, <b style="color:var(--gold2)">AI 없이 본 시험에선 17% 낮았어요.</b> 정답 대신 힌트와 질문을 주는 AI로 공부한 학생들은 이런 하락이 없었어요.</p>
     <p class="serif" style="color:#fff;font-weight:700;margin-top:.6rem">정답을 주는 AI는 실력을 빼앗고, 질문하는 AI는 실력을 키운다.</p>
+  </div>
+
+  <div class="card" id="glpr">
+    <span class="tag">레시피 1 · 같이 풀기 실습</span>
+    <h3>🍕 정답 대신 질문으로, 같이 풀어 봐요</h3>
+    <p class="small">우리 아이 학년을 고르고 <b>[복사하고 제미나이에서 해 보기]</b>를 누르세요. 제미나이가 열리면 입력창을 꾹 눌러 붙여 넣고 보내요. AI가 질문하면 아이가 된 것처럼 한두 번 답해 보세요.</p>
+    <div class="levelbar glbar"><button type="button" data-gl="yu">🐣 유치원</button><button type="button" data-gl="c1">🐸 초등 저학년</button><button type="button" data-gl="c2" class="on">🍕 초등 고학년</button><button type="button" data-gl="mi">📘 중학생</button><button type="button" data-gl="hi">📙 고등학생</button></div>
+    <div class="pcard glp" data-gl="yu" hidden><div class="ph">🐣 유치원</div><pre class="ptext">6살 아이와 간식을 똑같이 나누는 방법을 같이 알아보고 싶어. 쿠키 6개를 친구 3명이 똑같이 나눠 먹으려면 한 명이 몇 개씩 먹을까? 가이드 학습 기능을 사용해서 정답은 바로 말하지 말고, 아이에게 쉬운 질문을 하나씩 하면서 같이 생각하게 해 줘.</pre><button class="copy" type="button">📋 프롬프트 복사</button><button class="glgo" type="button">✨ 복사하고 제미나이에서 해 보기</button></div><div class="pcard glp" data-gl="c1" hidden><div class="ph">🐸 초등 저학년</div><pre class="ptext">초등 2학년 아이 수학 숙제야. 사탕 12개를 4명이 똑같이 나누면 한 사람이 몇 개씩 가질까? 가이드 학습 기능을 사용해서 정답은 말하지 말고, 아이가 스스로 풀 수 있게 질문을 하나씩 하면서 같이 풀어 줘.</pre><button class="copy" type="button">📋 프롬프트 복사</button><button class="glgo" type="button">✨ 복사하고 제미나이에서 해 보기</button></div><div class="pcard glp" data-gl="c2"><div class="ph">🍕 초등 고학년</div><pre class="ptext">초등 4학년 아이 분수 숙제야. 피자 한 판을 똑같이 4조각으로 나눠 3조각을 먹었어요. 먹은 양은 전체의 얼마일까요? 가이드 학습 기능을 사용해서 정답은 말하지 말고, 아이가 스스로 풀 수 있게 질문을 하나씩 하면서 같이 풀어 줘.</pre><button class="copy" type="button">📋 프롬프트 복사</button><button class="glgo" type="button">✨ 복사하고 제미나이에서 해 보기</button></div><div class="pcard glp" data-gl="mi" hidden><div class="ph">📘 중학생</div><pre class="ptext">중학교 1학년 아이 수학 숙제야. 어떤 수의 3배에서 4를 빼면 11이다. 어떤 수를 구하시오. 가이드 학습 기능을 사용해서 정답은 말하지 말고, 식을 세우는 단계부터 질문을 하나씩 하면서 같이 풀어 줘.</pre><button class="copy" type="button">📋 프롬프트 복사</button><button class="glgo" type="button">✨ 복사하고 제미나이에서 해 보기</button></div><div class="pcard glp" data-gl="hi" hidden><div class="ph">📙 고등학생</div><pre class="ptext">고등학교 1학년 아이 수학 숙제야. 이차방정식 x² − 5x + 6 = 0 을 풀어라. 가이드 학습 기능을 사용해서 정답은 말하지 말고, 인수분해를 스스로 떠올릴 수 있게 힌트와 질문을 하나씩 주면서 같이 풀어 줘.</pre><button class="copy" type="button">📋 프롬프트 복사</button><button class="glgo" type="button">✨ 복사하고 제미나이에서 해 보기</button></div>
+    <p class="small">💡 제미나이 입력창 아래 <b>＋ 또는 도구 → 가이드 학습</b>을 켜면 더 좋아요. 챗GPT는 <b>＋ → 공부하고 배우기</b>를 켜고 붙여 넣으세요.</p>
   </div>
 
   <div class="card">
@@ -1245,6 +1255,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('.fp-gem');if(!g)
   try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});}catch(_){}
   const o=g.textContent;g.textContent='✓ 복사됐어요! 제미나이로 이동해요';setTimeout(()=>{g.textContent=o;},2500);
   window.open('https://gemini.google.com/app','_blank','noopener');});
+document.addEventListener('click',e=>{const c=e.target.closest('.glbar button');if(c){document.querySelectorAll('.glbar button').forEach(b=>b.classList.toggle('on',b===c));document.querySelectorAll('.glp').forEach(p=>p.hidden=p.dataset.gl!==c.dataset.gl);return;}const g=e.target.closest('.glgo');if(!g)return;const t=g.closest('.pcard').querySelector('.ptext').textContent;try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(_){}try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});}catch(_){}const o=g.textContent;g.textContent='✓ 복사됐어요! 제미나이로 이동해요';setTimeout(()=>{g.textContent=o;},2500);window.open('https://gemini.google.com/app','_blank','noopener');});
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const p=b.closest('.pcard');const pre=p&&p.querySelector('.ptext');if(pre)copyText(pre.textContent,b);});
 
 /* ===== 퀴즈 ===== */
