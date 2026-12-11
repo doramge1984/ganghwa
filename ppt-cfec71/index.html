@@ -1677,7 +1677,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 .slide>.org{position:absolute;left:34px;top:22px;z-index:5;font-size:17px;font-weight:600;letter-spacing:.2px;color:#a89a80;opacity:.95;pointer-events:none;white-space:nowrap}.slide>.org b{font-weight:800}
 .lq-win.lqb{display:none;cursor:pointer;border:0;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .15s}
 .lq-win.lqb:hover{transform:scale(1.04)}
-.slide:has(.answer.shown) .lq-win.lqb,.lqpoll:has(.lq-close.shown) .lq-win.lqb{display:inline-block}
+.slide:has(.answer.shown) .lq-win.lqb,.lqpoll .lq-win.lqb{display:inline-block}
 .lqpoll:has(.lq-close.shown) .lq-live{display:none}
 .lqpoll:has(.lq-close.shown) .opt.right{background:var(--pine);border-color:var(--pine);transform:scale(1.06)}
 .lqpoll:has(.lq-close.shown) .opt.right,.lqpoll:has(.lq-close.shown) .opt.right b,.lqpoll:has(.lq-close.shown) .opt.right .pc{color:#fff}
@@ -1810,7 +1810,7 @@ new MutationObserver(function(){if(slide.classList.contains('on')){if(!t){load()
   <div class="lq-live a">📮 <b class="lq-n">0</b>명 참여 · 웹페이지에서 번호를 골라 주세요</div>
   <div class="lq-win frag">🎁 추첨 <b class="lq-who"></b><small class="lq-more"></small></div>
   <div class="gapline frag lq-close"><span class="g1">📚 AI가 공부한 자료<small>여기까지 공부하고 멈췄어요</small></span><span class="g2">❓ 비어 있는 구간<small>최근 소식·신조어는 몰라요</small></span><span class="g3">📍 오늘<small>2026년 12월</small></span></div>
-</div></div><div class="snum">11</div><template class="notes"><p class="cue"><b>진행</b> 웹페이지 1교시 탭에서 번호를 골라 보내게 합니다. 보기 아래에 고른 분들의 닉네임이 올라옵니다. 정답 공개 뒤 추첨은 선택(오른쪽 위 작은 버튼).</p><p>"최신 AI는 언제까지의 데이터를 공부했을까요?"</p><p class="clk"><b>▶ 클릭</b> "1번 지난달, 2번 3개월에서 5개월 전, 3번 6개월에서 1년 전, 4번 1년에서 2년 전."</p><p class="clk"><b>▶ 클릭</b> [강사 설명] AI 학습 데이터의 '비어 있는 구간'을 설명합니다. AI는 어느 시점까지의 자료로 공부하고 멈춰 있어서, 그 뒤에 생긴 말이나 소식은 모를 수 있다는 점. 그래서 기간 없이 물으면 AI가 공부한 시점, 즉 몇 달 전이나 1년 전의 신조어를 알려 줄 수 있다는 점.</p><p>"정답은 3번, 6개월에서 1년 전이에요. 화면 아래를 보세요. AI는 여기까지 공부하고 멈춰 있어요. 그 뒤, 이 빗금 친 구간의 소식이나 신조어는 몰라요. 그래서 기간 없이 물으면 몇 달 전, 1년 전 이야기를 해 줄 수 있어요."</p><p class="cue"><b>선택 · 강사 재량</b> 시간 여유가 있으면 오른쪽 위 작은 '🎁 정답자 중 추첨하기' 버튼 → "당첨은… ○○○ 님! 축하드립니다."</p></template></section>
+</div></div><div class="snum">11</div><template class="notes"><p class="cue"><b>진행</b> 웹페이지 1교시 탭에서 번호를 골라 보내게 합니다. 보기 아래에 고른 분들의 닉네임이 올라옵니다. 정답 공개 뒤 추첨은 선택(오른쪽 위 작은 버튼).</p><p>"최신 AI는 언제까지의 데이터를 공부했을까요?"</p><p class="clk"><b>▶ 클릭</b> "1번 지난달, 2번 3개월에서 5개월 전, 3번 6개월에서 1년 전, 4번 1년에서 2년 전."</p><p class="clk"><b>▶ 클릭</b> [강사 설명] AI 학습 데이터의 '비어 있는 구간'을 설명합니다. AI는 어느 시점까지의 자료로 공부하고 멈춰 있어서, 그 뒤에 생긴 말이나 소식은 모를 수 있다는 점. 그래서 기간 없이 물으면 AI가 공부한 시점, 즉 몇 달 전이나 1년 전의 신조어를 알려 줄 수 있다는 점.</p><p>"정답은 3번, 6개월에서 1년 전이에요. 화면 아래를 보세요. AI는 여기까지 공부하고 멈춰 있어요. 그 뒤, 이 빗금 친 구간의 소식이나 신조어는 몰라요. 그래서 기간 없이 물으면 몇 달 전, 1년 전 이야기를 해 줄 수 있어요."</p><p class="cue"><b>선택 · 강사 재량</b> 오른쪽 위 작은 '🎁 정답자 중 추첨하기' 버튼은 투표 중에도 떠 있어요. 누르면 투표가 마감되고 ③번 고른 분 중에서 뽑아요 → "당첨은… ○○○ 님! 축하드립니다."</p></template></section>
 <section class="slide th-ivory " data-sec="1교시 · 엄마는 몰라!" data-i="11"><div class="inner">
 <div class="center">
   <div class="tag a">✅ 최신성 키워드를 넣으세요</div>
@@ -3631,7 +3631,7 @@ bs.forEach((b,i)=>{const v=+b.dataset.v,st=t0+200+i*500;(function f(t){const k=M
 <script>document.querySelectorAll(".slide").forEach(function(s,i){if(i===0&&/AI시대,/.test(s.textContent))return;s.insertAdjacentHTML("afterbegin",'<div class="org"><b>인천광역시교육청</b> · 2026 AI시대 자녀교육을 위한 학부모 아카데미</div>');});</script>
 <script>document.querySelectorAll('.lq-win.frag').forEach(function(w){w.classList.remove('frag');w.classList.add('lqb');w.setAttribute('role','button');w.setAttribute('title','눌러서 추첨');
 var who=w.querySelector('.lq-who'),more=w.querySelector('.lq-more');w.innerHTML='';var lab=document.createElement('span');lab.className='lqlab';lab.textContent='🎁 정답자 중 추첨하기';w.appendChild(lab);w.appendChild(who);w.appendChild(more);who.textContent='';
-w.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();lab.textContent='🎁 추첨 결과';lqPick(w.closest('.slide'));});});</script>
+w.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();lab.textContent='🎁 추첨 결과';var s=w.closest('.slide');if(s.classList.contains('lqpoll')&&typeof LQsb!=='undefined'&&LQsb&&!lqClosed()[+s.dataset.lq]){lqClose(s).then(function(){lqPick(s);});}else lqPick(s);});});</script>
 <script>(function(){var B=60;function idx(){var a=document.querySelectorAll('.slide');for(var i=0;i<a.length;i++)if(a[i].classList.contains('on'))return i;return 0;}
 function upd(){var i=idx();document.querySelectorAll('#partSw a').forEach(function(a){a.classList.toggle('on',(a.dataset.p==='2')===(i>=B));});}
 document.querySelectorAll('#partSw a, a.nextfile').forEach(function(a){var to=a.getAttribute('href')||'';var p=a.dataset.p||(to.indexOf('2교시')>=0?'2':'1');a.removeAttribute('href');a.style.cursor='pointer';

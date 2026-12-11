@@ -1677,7 +1677,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
 .slide>.org{position:absolute;left:34px;top:22px;z-index:5;font-size:17px;font-weight:600;letter-spacing:.2px;color:#a89a80;opacity:.95;pointer-events:none;white-space:nowrap}.slide>.org b{font-weight:800}
 .lq-win.lqb{display:none;cursor:pointer;border:0;font-family:inherit;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .15s}
 .lq-win.lqb:hover{transform:scale(1.04)}
-.slide:has(.answer.shown) .lq-win.lqb,.lqpoll:has(.lq-close.shown) .lq-win.lqb{display:inline-block}
+.slide:has(.answer.shown) .lq-win.lqb,.lqpoll .lq-win.lqb{display:inline-block}
 .lqpoll:has(.lq-close.shown) .lq-live{display:none}
 .lqpoll:has(.lq-close.shown) .opt.right{background:var(--pine);border-color:var(--pine);transform:scale(1.06)}
 .lqpoll:has(.lq-close.shown) .opt.right,.lqpoll:has(.lq-close.shown) .opt.right b,.lqpoll:has(.lq-close.shown) .opt.right .pc{color:#fff}
@@ -2940,6 +2940,6 @@ bs.forEach((b,i)=>{const v=+b.dataset.v,st=t0+200+i*500;(function f(t){const k=M
 <script>document.querySelectorAll(".slide").forEach(function(s,i){if(i===0&&/AI시대,/.test(s.textContent))return;s.insertAdjacentHTML("afterbegin",'<div class="org"><b>인천광역시교육청</b> · 2026 AI시대 자녀교육을 위한 학부모 아카데미</div>');});</script>
 <script>document.querySelectorAll('.lq-win.frag').forEach(function(w){w.classList.remove('frag');w.classList.add('lqb');w.setAttribute('role','button');w.setAttribute('title','눌러서 추첨');
 var who=w.querySelector('.lq-who'),more=w.querySelector('.lq-more');w.innerHTML='';var lab=document.createElement('span');lab.className='lqlab';lab.textContent='🎁 정답자 중 추첨하기';w.appendChild(lab);w.appendChild(who);w.appendChild(more);who.textContent='';
-w.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();lab.textContent='🎁 추첨 결과';lqPick(w.closest('.slide'));});});</script>
+w.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();lab.textContent='🎁 추첨 결과';var s=w.closest('.slide');if(s.classList.contains('lqpoll')&&typeof LQsb!=='undefined'&&LQsb&&!lqClosed()[+s.dataset.lq]){lqClose(s).then(function(){lqPick(s);});}else lqPick(s);});});</script>
 </body>
 </html>
