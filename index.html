@@ -490,12 +490,11 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
   <div class="card poll kids" id="kidsPoll">
     <span class="tag">시작 투표</span>
     <h3>우리 아이는 지금 어디에 다니나요?</h3>
-    <p class="small">아이마다 하나씩 눌러 주세요. 둘째·셋째가 없으면 ‘없음’을 눌러요.</p>
+    <p class="small">첫째만 눌러도 보낼 수 있어요. 둘째·셋째가 있으면 이어서 눌러 주세요.</p>
     <div class="krows"></div>
     <button class="ksend" disabled>보내기</button>
     <div class="kres"></div>
-    <p class="small">결과 막대는 오늘 오신 분들의 <b>아이 수</b>예요.</p>
-  </div>
+      </div>
   <details class="card lq" id="lq">
     <summary>📮 실시간 퀴즈 <span class="lq-sub">눌러서 참여하기</span><span class="lq-live-dot" id="lqDot" hidden>● 진행 중</span></summary>
     <div class="lq-in">
@@ -1269,15 +1268,15 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   const rows=card.querySelector('.krows'),send=card.querySelector('.ksend'),res=card.querySelector('.kres');
   const pick=[null,null,null];
   rows.innerHTML=W.map((w,r)=>`<div class="krow" data-r="${r}"><b>${w}</b><div class="kopt">${L.map((l,i)=>`<button data-i="${i}">${l}</button>`).join('')}${r?'<button class="none" data-i="-1">없음</button>':''}</div></div>`).join('');
-  res.innerHTML=L.map((o,i)=>`<div class="bar"><div class="fill"></div><button disabled><span>${o}</span><span class="cnt">0</span></button></div>`).join('')+'<p class="small kn"></p>';
-  function ok(){return pick[0]!==null&&pick[0]>=0&&pick[1]!==null&&(pick[1]<0||pick[2]!==null);}
+  res.innerHTML='';
+  function ok(){return pick[0]!==null&&pick[0]>=0;}
   function paint(){rows.querySelectorAll('.krow').forEach((row,r)=>{const off=r>0&&(pick[r-1]===null||pick[r-1]<0);row.style.opacity=off?.35:1;row.style.pointerEvents=off?'none':'';row.querySelectorAll('button').forEach(b=>b.classList.toggle('on',pick[r]!==null&&+b.dataset.i===pick[r]));});
-    const done=lsGet('voted-'+id,null)!==null;send.disabled=done||!ok();send.textContent=done?'보냈어요 · 결과를 함께 봐요':'보내기';}
+    const done=lsGet('voted-'+id,null)!==null;send.disabled=done||!ok();send.textContent=done?'보냈어요! 결과는 앞 화면에서 함께 봐요 👀':'보내기';}
   rows.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lsGet('voted-'+id,null)!==null)return;const r=+b.closest('.krow').dataset.r;pick[r]=+b.dataset.i;
     if(r===0)for(let k=1;k<3;k++)if(pick[k]===null)break;
     if(pick[1]!==null&&pick[1]<0)pick[2]=-1; else if(r===1&&pick[2]===-1)pick[2]=null;
     paint();});
-  function draw(list){const c=L.map(()=>0);list.forEach(a=>a.forEach(k=>{if(k>=0&&k<c.length)c[k]++;}));const tot=c.reduce((a,b)=>a+b,0),mx=Math.max(1,...c);
+  function draw(list){return;const c=L.map(()=>0);list.forEach(a=>a.forEach(k=>{if(k>=0&&k<c.length)c[k]++;}));const tot=c.reduce((a,b)=>a+b,0),mx=Math.max(1,...c);
     res.querySelectorAll('.bar').forEach((b,i)=>{b.querySelector('.cnt').textContent=c[i]+'명';b.querySelector('.fill').style.width=(c[i]/mx*100)+'%';});
     res.querySelector('.kn').textContent=`참여 ${list.length}명 · 아이 ${tot}명`;}
   const parse=t=>{try{const a=JSON.parse(t);return Array.isArray(a)?a.map(Number):[];}catch(e){return [];}};
