@@ -409,6 +409,10 @@ h2.mid{font-size:68px}
 .split.qr2 h2{margin-bottom:18px}
 .qrhow{display:flex;gap:30px;align-items:center;margin:6px 0 18px}.qrhow .qrsvg{width:230px;flex:none}
 .qrhowt{display:flex;flex-direction:column;gap:12px;color:#f3e7c9;text-align:left}.qrhowt p{margin:0;font-size:28px;line-height:1.4}.qrhowt b{color:#ffd54a}.qrhowt .qrgo{font-size:32px;font-weight:800}.qrhowt .qrsm{font-size:20px;opacity:.8}
+.realph{width:150px;height:auto;display:block;margin:10px auto 18px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+.slide.on .realph.a{animation:phUp .9s cubic-bezier(.2,.9,.3,1.2) .1s forwards,phWig 2.6s ease-in-out 1.2s infinite}
+@keyframes phUp{from{opacity:0;transform:translateY(60px) rotate(-8deg)}to{opacity:1;transform:rotate(-6deg)}}
+@keyframes phWig{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg) translateY(-6px)}}
 .qrcam{margin:0;text-align:center}.qrcam img{width:290px;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.4);display:block}.qrsvg{width:290px;height:auto;display:block;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}.qrfinger{animation:qrTap 1.6s ease-in-out infinite;transform-box:fill-box}
 @keyframes qrTap{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-8px)}}
 .qrcam figcaption{margin-top:12px;font-size:22px;color:#f3e7c9}.qrcam figcaption b{color:#ffd54a}
