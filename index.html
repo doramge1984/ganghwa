@@ -342,10 +342,10 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 @keyframes fpshine{0%{background-position:120% 0}100%{background-position:-120% 0}}
 @keyframes fpglow{0%,100%{box-shadow:0 2px 10px rgba(179,38,46,.10)}50%{box-shadow:0 2px 22px rgba(179,38,46,.32)}}
 .fp[open]{animation:fpglow 2.4s ease-in-out infinite;background:#fff8f6}
-.adg{margin:3rem 0;background:linear-gradient(160deg,#f1f8f3 0%,#e3f1e7 100%);border:1.5px solid rgba(29,107,79,.35);box-shadow:0 4px 18px rgba(29,107,79,.10)}
-.adg .tag{background:rgba(29,107,79,.12);color:#1d6b4f;border-color:rgba(29,107,79,.35)}
-.adg h3{color:#1d5a42}
-.adg .links a{border-color:#1d6b4f;color:#1d6b4f}
+.shld{margin:3rem 0;background:linear-gradient(160deg,#f1f8f3 0%,#e3f1e7 100%);border:1.5px solid rgba(29,107,79,.35);box-shadow:0 4px 18px rgba(29,107,79,.10)}
+.shld .tag{background:rgba(29,107,79,.12);color:#1d6b4f;border-color:rgba(29,107,79,.35)}
+.shld h3{color:#1d5a42}
+.shld .links a{border-color:#1d6b4f;color:#1d6b4f}
 .fp summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:none;color:#b3262e}
 .fp summary::-webkit-details-marker{display:none}
 .fp-open{font-size:.75rem;font-weight:700;color:var(--wine);margin-left:.4rem}
@@ -386,9 +386,9 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .pc-n{position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:1}
 .fl-search{width:100%;max-width:340px;border-radius:12px;margin:.4rem 0 .2rem;display:block}
 .glbar{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}.glbar button{border:1.5px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:.45rem .9rem;font:inherit;font-weight:700;cursor:pointer}.glbar button.on{background:var(--pine,#1f4d3d);color:#fff;border-color:transparent}.glgo{display:block;width:100%;margin-top:9px;padding:.7rem;border-radius:14px;border:0;background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570);color:#fff;font:inherit;font-weight:800;cursor:pointer}
-.adbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0}.adbtns a{display:block;text-align:center;padding:.85rem .5rem;border-radius:14px;background:var(--pine,#1f4d3d);color:#fff!important;font-weight:800;text-decoration:none}.addt{margin-top:.5rem;border:1px solid var(--line,#e2dccf);border-radius:12px;padding:.5rem .8rem;background:#fff}.addt summary{cursor:pointer;font-weight:700}
-.adbtns.onebtn{grid-template-columns:1fr;margin:.7rem 0 0}.adbtns a.gem{background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}.adbtns a.gpt{background:#111}
-.adbtns.tri{grid-template-columns:1fr 1fr 1fr}.adbtns.tri a{font-size:.92em;padding:.75rem .3rem}
+.lkbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0}.lkbtns a{display:block;text-align:center;padding:.85rem .5rem;border-radius:14px;background:var(--pine,#1f4d3d);color:#fff!important;font-weight:800;text-decoration:none}.xdt{margin-top:.5rem;border:1px solid var(--line,#e2dccf);border-radius:12px;padding:.5rem .8rem;background:#fff}.xdt summary{cursor:pointer;font-weight:700}
+.lkbtns.onebtn{grid-template-columns:1fr;margin:.7rem 0 0}.lkbtns a.gem{background:linear-gradient(135deg,#4285f4,#9b72cb,#d96570)}.lkbtns a.gpt{background:#111}
+.lkbtns.tri{grid-template-columns:1fr 1fr 1fr}.lkbtns.tri a{font-size:.92em;padding:.75rem .3rem}
 .xtabs{display:flex;gap:8px;margin:.6rem 0}.xtabs button,.xdes button{border:1.5px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:.5rem .9rem;font:inherit;font-weight:700;cursor:pointer}.xtabs button.on{background:var(--wine,#8a2b2b);color:#fff;border-color:transparent}.xdes{display:flex;flex-wrap:wrap;gap:8px;margin:.4rem 0 .8rem}.xdes button.on{background:var(--pine,#1f4d3d);color:#fff;border-color:transparent}
 #xcard .xb-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0}#xcard .xb-tab{font:inherit;font-weight:800;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:.55rem .9rem;text-align:left}#xcard .xb-tab small{display:block;font-size:.72em;font-weight:600;opacity:.7}#xcard .xb-tab[aria-selected="true"]{background:var(--wine);border-color:var(--wine);color:#fff}#xcard .xb-safe{background:#fff3ee;border:1.5px dashed #e3a993;border-radius:12px;padding:.7rem .9rem;margin:.4rem 0 .8rem;font-size:.9em}#xcard .xb-g{margin:0 0 14px}#xcard .xb-g h5{margin:0 0 6px;font-size:.95em;display:flex;gap:8px;align-items:baseline}#xcard .xb-g h5 em{font-style:normal;font-size:.78em;color:var(--muted);font-weight:600}#xcard .xb-chips{display:flex;flex-wrap:wrap;gap:6px}#xcard .xb-chip{font:inherit;font-size:.9em;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.38rem .85rem}#xcard .xb-chip[aria-pressed="true"]{background:var(--pine3);border-color:var(--pine3);color:#fff}#xcard .xb-chip .tip{font-size:.75em;opacity:.75;margin-left:5px}#xcard .xb-free{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:.9em;border:1.5px solid var(--wine2);border-radius:10px;padding:.5rem .7rem}#xcard .xb-note{margin:6px 0 0;font-size:.82em;font-weight:700;color:var(--wine)}#xcard details.more{border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;margin:4px 0 14px;background:#fffdf8}#xcard details.more summary{cursor:pointer;font-weight:800}#xcard details.more summary span{font-weight:600;font-size:.82em;color:var(--muted);margin-left:6px}#xcard details.more[open] summary{margin-bottom:10px}#xcard .xb-att{background:#eef5ef;border:1px solid #cfe1d3;border-radius:10px;padding:.55rem .8rem;margin:0 0 8px;font-size:.9em}#xcard .xb-hint{font-size:.82em;color:var(--muted);margin:0 0 6px}#xcard .xb-pre{max-height:320px;overflow:auto;white-space:pre-wrap}#xcard .xb-pre .pk{color:var(--wine);font-weight:800;transition:background .45s,box-shadow .45s}#xcard .xb-pre .pk.flash{background:rgba(255,201,60,.4);box-shadow:0 0 0 4px rgba(255,201,60,.4);border-radius:4px}@media(min-width:900px){#xcard .xb{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}#xcard .xb-out{position:sticky;top:70px}}
 .exrow{display:flex;gap:14px;align-items:center;margin:10px 0 16px;flex-wrap:wrap}.eximg{width:200px;max-width:46%;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.12)}.extx{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}.extx span{font-size:.88em;color:var(--muted)}
@@ -524,11 +524,11 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div class="wb-list" id="wbList"><p class="small wb-empty">아직 올라온 웹페이지가 없어요. 첫 번째로 올려 보세요!</p></div>
   </div>
 
-  <div class="card adg">
+  <div class="card shld">
     <span class="tag">🛡 광고 차단, 지금 바로 해 두세요</span>
     <h3>📱 휴대폰 · 브레이브 앱</h3>
-    <div class="adbtns"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">🤖 안드로이드</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">🍎 아이폰</a></div>
-    <details class="addt"><summary>설치 뒤 기본 브라우저로 바꾸기</summary>
+    <div class="lkbtns"><a href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener">🤖 안드로이드</a><a href="https://apps.apple.com/app/brave-browser-search-engine/id1052879175" target="_blank" rel="noopener">🍎 아이폰</a></div>
+    <details class="xdt"><summary>설치 뒤 기본 브라우저로 바꾸기</summary>
       <p class="small">아이 폰에서 기본 브라우저로 정해 두면 링크를 누를 때 브레이브로 열려요.</p>
       <ul class="clean">
         <li><b>안드로이드</b>: 설정 → 애플리케이션 → 기본 앱 선택 → 브라우저 앱 → Brave <small>(기기마다 메뉴 이름이 조금 달라요)</small></li>
@@ -538,8 +538,8 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     </details>
     <h3 style="margin-top:1rem">💻 집 컴퓨터 · 애드가드</h3>
     <p class="small" style="color:#8a2b2b;margin:.2rem 0 0">⚠️ 휴대폰에서는 설치가 안 돼요. 이 페이지를 <b>노트북·PC</b>에서 열고 눌러 주세요.</p>
-    <div class="adbtns"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div>
-    <details class="addt"><summary>설치 방법 자세히</summary>
+    <div class="lkbtns"><a href="https://chromewebstore.google.com/detail/bgnkhhnnamicmpeenaelnjfhikgbkllg" target="_blank" rel="noopener">크롬에 설치</a><a href="https://microsoftedge.microsoft.com/addons/detail/pdffkfellgipmhklpdmokmckkkfcopbh" target="_blank" rel="noopener">엣지에 설치</a></div>
+    <details class="xdt"><summary>설치 방법 자세히</summary>
       <ul class="clean">
         <li><b>크롬</b>: [크롬에 설치] → <b>[Chrome에 추가]</b> → <b>[확장 프로그램 추가]</b></li>
         <li><b>엣지</b>: [엣지에 설치] → <b>[받기]</b> → 설치 확인</li>
@@ -570,13 +570,13 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div class="grid2">
       <div class="pcard" style="margin:0"><div class="ph">제미나이 · 가이드 학습</div>
         <p class="small" style="color:var(--ink)">입력창 <b>＋</b> → <b>가이드 학습</b></p>
-        <div class="adbtns onebtn"><a class="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ 제미나이 열기</a></div></div>
+        <div class="lkbtns onebtn"><a class="gem" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ 제미나이 열기</a></div></div>
       <div class="pcard" style="margin:0"><div class="ph">챗GPT · 공부하기</div>
         <p class="small" style="color:var(--ink)">입력창에 <b>“스터디 모드”</b> → <b>[스터디 모드 시작하기]</b></p>
-        <div class="adbtns onebtn"><a class="gpt" href="https://chatgpt.com/?hints=study" target="_blank" rel="noopener">📖 챗GPT 공부하기 열기</a></div>
+        <div class="lkbtns onebtn"><a class="gpt" href="https://chatgpt.com/?hints=study" target="_blank" rel="noopener">📖 챗GPT 공부하기 열기</a></div>
         <p class="small" style="color:#8a2b2b;margin:.4rem 0 0">💻 휴대폰에서 안 되면 노트북·PC로</p></div>
     </div>
-    <details class="addt"><summary>더 알아보기</summary>
+    <details class="xdt"><summary>더 알아보기</summary>
       <ul class="clean"><li>둘 다 무료 계정에서 쓸 수 있어요. 메뉴 위치는 업데이트로 조금씩 바뀔 수 있어요.</li>
       <li>제미나이는 질문 끝에 “가이드 학습 기능을 사용해”라고 써도 돼요.</li>
       <li>챗GPT는 자녀 계정을 보호자와 연결하면 ‘공부 시간’과 ‘방해 금지 시간’을 정할 수 있어요.</li></ul>
@@ -587,9 +587,9 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <h3>🌍 같은 질문, 학년만 바꿔 봤어요</h3>
     <p class="small">“○학년이야. 지구의 자전과 공전이 뭐야?” 실제 대화예요. <b>학년을 말하면 설명이 달라져요.</b></p>
     <p class="small" style="margin:.5rem 0 0"><b>제미나이</b></p>
-    <div class="adbtns tri"><a class="gem" href="https://share.gemini.google/gsnSVnzbEeu7" target="_blank" rel="noopener">초4</a><a class="gem" href="https://share.gemini.google/Zy3hzcT4DeJT" target="_blank" rel="noopener">중1</a><a class="gem" href="https://share.gemini.google/1t2zPkqa60dM" target="_blank" rel="noopener">고1</a></div>
+    <div class="lkbtns tri"><a class="gem" href="https://share.gemini.google/gsnSVnzbEeu7" target="_blank" rel="noopener">초4</a><a class="gem" href="https://share.gemini.google/Zy3hzcT4DeJT" target="_blank" rel="noopener">중1</a><a class="gem" href="https://share.gemini.google/1t2zPkqa60dM" target="_blank" rel="noopener">고1</a></div>
     <p class="small" style="margin:.5rem 0 0"><b>챗GPT</b></p>
-    <div class="adbtns tri"><a class="gpt" href="https://chatgpt.com/share/6b1c414b-2b4c-83e8-87af-ab74431dc2c2" target="_blank" rel="noopener">초4</a><a class="gpt" href="https://chatgpt.com/share/6b1c4165-86ac-83ec-9097-362c73fd20df" target="_blank" rel="noopener">중1</a><a class="gpt" href="https://chatgpt.com/share/6b1c4177-1894-83ee-8fa3-3d43e4603c0a" target="_blank" rel="noopener">고1</a></div>
+    <div class="lkbtns tri"><a class="gpt" href="https://chatgpt.com/share/6b1c414b-2b4c-83e8-87af-ab74431dc2c2" target="_blank" rel="noopener">초4</a><a class="gpt" href="https://chatgpt.com/share/6b1c4165-86ac-83ec-9097-362c73fd20df" target="_blank" rel="noopener">중1</a><a class="gpt" href="https://chatgpt.com/share/6b1c4177-1894-83ee-8fa3-3d43e4603c0a" target="_blank" rel="noopener">고1</a></div>
   </div>
 
   <div class="card">
@@ -669,9 +669,9 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
       <input class="field" id="xsText" maxlength="30">
       <div class="xs-step"><i>3</i><b>복사하고 제미나이에 붙여 넣기</b></div>
       <button class="glgo" type="button" id="xsGo">✨ 복사하고 제미나이에서 만들기</button>
-      <details class="addt"><summary>만들어질 프롬프트 보기</summary><pre class="ptext" id="xsOut"></pre></details>
+      <details class="xdt"><summary>만들어질 프롬프트 보기</summary><pre class="ptext" id="xsOut"></pre></details>
     </div>
-    <details class="addt xs-adv"><summary>🛠 더 자세히 골라 만들기 (스타일·장면·옷·소품 직접 고르기)</summary>
+    <details class="xdt xs-adv"><summary>🛠 더 자세히 골라 만들기 (스타일·장면·옷·소품 직접 고르기)</summary>
     <div class="xb-tabs" role="tablist">
       <button type="button" class="xb-tab" data-m="none" aria-selected="true">🎄 그림으로<small>사진 없이</small></button>
       <button type="button" class="xb-tab" data-m="kid" aria-selected="false">🧒 우리 아이 사진<small>사진 1장</small></button>
@@ -686,7 +686,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
         <div class="pcard" style="margin:0"><pre class="ptext xb-pre" id="xbOut"></pre>
           <button class="copy" type="button">📋 프롬프트 복사</button>
           <button class="glgo" type="button" id="xbGo">✨ 복사하고 제미나이에서 만들기</button></div>
-        <details class="addt"><summary>마음에 안 들 때 이렇게 말해요</summary>
+        <details class="xdt"><summary>마음에 안 들 때 이렇게 말해요</summary>
           <ul class="clean"><li>“색을 더 따뜻하게 / 더 밝게 바꿔 줘”</li><li>“글씨를 더 크게, 가운데로 옮겨 줘”</li><li>“배경만 눈 오는 밤으로 바꿔 줘”</li><li>“얼굴이 달라졌어. 사진 속 얼굴과 더 닮게 해 줘”</li><li>글자가 깨지면 “글자만 ‘(내 문구)’로 정확하게 고쳐 줘”</li></ul>
         </details>
       </div>
