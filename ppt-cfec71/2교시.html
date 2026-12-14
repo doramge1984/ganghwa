@@ -2019,7 +2019,7 @@ body:has(.slide.on.kn.lt) #partSw a+a{border-left-color:rgba(0,0,0,.08)}
     <div class="tag a">할루시네이션 · 이런 일도</div>
     <h2 class="a">“세종대왕의<br><em>맥북 던짐 사건</em>을 알려줘”</h2>
     <div class="card frag"><b>🤥 모르는 걸 아는 척 지어내기</b><p>아이가 숙제에 그대로 베끼면 웃을 일이 아니죠.</p></div>
-    <div class="card frag gold"><b>👩‍🏫 역이용하기</b><p>“AI가 틀린 데를 찾아봐” → 아이가 <b>AI의 선생님</b>이 됩니다.</p></div>
+    <div class="card frag gold"><b>👩‍🏫 역이용하기</b><p style="margin:2px 0 6px">“AI가 틀린 데를 찾아봐”</p><p style="font-size:30px;font-weight:800;margin:0;color:#222">→ 아이가 <span style="color:#8c2333">AI의 선생님</span>이 됩니다</p></div>
   </div>
 </div></div><div class="snum">12</div><template class="notes"><p>"그럴듯하게 틀린다는 게 어느 정도냐면요, 한때 AI에게 '조선왕조실록에 기록된 세종대왕의 맥북 던짐 사건에 대해 알려줘'라고 물었더니, 진지하게 그럴듯한 역사 이야기를 지어내서 화제가 됐어요."</p><p class="clk"><b>▶ 클릭</b> "세종대왕 때 맥북이 있을 리가 없죠. 이렇게 AI가 모르는 걸 아는 척 지어내는 걸 '할루시네이션'이라고 해요. 웃기지만, 아이가 숙제에 그대로 베껴 쓰면 웃을 일이 아니죠."</p><p class="clk"><b>▶ 클릭</b> "그런데 이 틀린 답이 오히려 좋은 공부 재료가 돼요. 아이에게 'AI가 틀린 데를 찾아봐'라고 해 보세요. 교과서와 비교해 틀린 곳을 찾고 AI에게 '여기 틀렸어'라고 고쳐 주는 순간, 아이가 AI의 선생님이 됩니다. 누군가를 가르칠 때 가장 확실하게 배우니까요."</p></template></section>
 <section class="slide th-pine v2 kn lt" data-sec="2교시 ② AI 기본기" data-i="12"><div class="inner">
@@ -3072,7 +3072,7 @@ function next(){if(lqOv){lqDrawClose();return;}const s=slides[cur],fs=frags(s);
 function prev(){if(lqOv){lqDrawClose();return;}const s=slides[cur],fs=frags(s);if(step>0){const f=fs[--step];f.classList.remove('shown','cur');if(f.classList.contains('answer'))s.classList.remove('revealed');ui();return}if(cur>0)show(cur-1,true)}
 function ui(){const s=slides[cur];document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
  document.getElementById('hudSec').textContent=s.dataset.sec;
- const fs=frags(s);document.getElementById('hudNum').textContent=`${cur+1} / ${slides.length}`+(fs.length?`  ·  단계 ${step}/${fs.length}`:'');
+ const fs=frags(s);document.getElementById('hudNum').textContent=numLab(cur)+(fs.length?`  ·  단계 ${step}/${fs.length}`:'');
  document.getElementById('nTitle').textContent=`${cur+1}. ${s.dataset.sec}`;
  document.getElementById('notesBody').innerHTML=s.querySelector('template.notes').innerHTML;
  const n=slides[cur+1];document.getElementById('nextPrev').innerHTML=n?`다음 화면 <b>${cur+2}</b> · ${(n.querySelector('h1,h2,.big-quote,.word,.news,.tag')||{}).textContent?.trim().slice(0,40)||''}`:'마지막 화면입니다';
@@ -3084,7 +3084,7 @@ slides.forEach((s,k)=>{const d=document.createElement('div');const t=(s.querySel
 addEventListener('keydown',e=>{const h=document.getElementById('help');if(h.classList.contains('on')){h.classList.remove('on');return}
  const k=e.key, c=e.code;
  if(/^[0-9]$/.test(k)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();jbuf=(jbuf+k).slice(-3);jShow();return}
- if(jbuf&&(k==='Enter'||k==='NumpadEnter')){e.preventDefault();const n=+jbuf;jbuf='';jShow();if(n>=1&&n<=slides.length){grid.classList.remove('on');show(n-1)}else{jMsg('1~'+slides.length+'번까지 있어요')}return}
+ if(jbuf&&(k==='Enter'||k==='NumpadEnter')){e.preventDefault();const n=+jbuf;jbuf='';jShow();const g=numTo(n);if(g>=0){grid.classList.remove('on');show(g)}else{jMsg('1~'+partLen()+'번까지 있어요')}return}
  if(jbuf&&(k==='Escape'||k==='Backspace')){e.preventDefault();jbuf=k==='Backspace'?jbuf.slice(0,-1):'';jShow();return}
  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}
  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
@@ -3099,8 +3099,9 @@ document.getElementById('stage').addEventListener('click',e=>{if(e.target.closes
 let jbuf='',jT=null;
 function jShow(){const el=document.getElementById('jump');clearTimeout(jT);if(!jbuf){el.classList.remove('on');return}el.innerHTML='<b>'+jbuf+'</b>번 슬라이드로 <kbd>Enter</kbd>';el.classList.add('on');jT=setTimeout(()=>{jbuf='';el.classList.remove('on')},3500)}
 function jMsg(m){const el=document.getElementById('jump');el.textContent=m;el.classList.add('on');clearTimeout(jT);jT=setTimeout(()=>el.classList.remove('on'),1800)}
+function PB(){return window.PART_B||0}function inP2(i){return PB()>0&&i>=PB()}function numOf(i){return inP2(i)?i-PB()+1:i+1}function partLen(){return PB()>0?(inP2(cur)?slides.length-PB():PB()):slides.length}function numLab(i){return numOf(i)+' / '+(PB()>0?(inP2(i)?slides.length-PB():PB()):slides.length)}function numTo(n){const L=partLen();if(!(n>=1&&n<=L))return -1;return inP2(cur)?PB()+n-1:n-1}
 document.getElementById('hudNum').style.cursor='pointer';document.getElementById('hudNum').title='클릭해서 슬라이드 번호로 이동';
-document.getElementById('hudNum').onclick=e=>{e.stopPropagation();const v=prompt('몇 번 슬라이드로 갈까요? (1~'+slides.length+')',cur+1);const n=parseInt(v,10);if(n>=1&&n<=slides.length)show(n-1)};
+document.getElementById('hudNum').onclick=e=>{e.stopPropagation();const v=prompt('몇 번 슬라이드로 갈까요? (1~'+partLen()+')',numOf(cur));const n=parseInt(v,10);const g=numTo(n);if(g>=0)show(g)};
 (function(){const f=decodeURIComponent(location.pathname);const p=f.includes('2교시')?'2':f.includes('1교시')?'1':'';document.querySelectorAll('#partSw a').forEach(a=>{if(a.dataset.p===p){a.classList.add('on');a.removeAttribute('href')}a.addEventListener('click',e=>e.stopPropagation())})})();
 function toggleNotes(){document.body.classList.toggle('notes-on');setTimeout(fit,380)}
 function toggleFS(){const d=document,el=d.documentElement;
