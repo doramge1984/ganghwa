@@ -3093,13 +3093,14 @@ function prev(){if(lqOv){lqDrawClose();return;}const s=slides[cur],fs=frags(s);i
 function ui(){const s=slides[cur];document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
  document.getElementById('hudSec').textContent=s.dataset.sec;
  const fs=frags(s);document.getElementById('hudNum').textContent=numLab(cur)+(fs.length?`  ·  단계 ${step}/${fs.length}`:'');
- document.getElementById('nTitle').textContent=`${cur+1}. ${s.dataset.sec}`;
+ document.getElementById('nTitle').textContent=`${numOf(cur)}. ${s.dataset.sec}`;
  document.getElementById('notesBody').innerHTML=s.querySelector('template.notes').innerHTML;
  const n=slides[cur+1];document.getElementById('nextPrev').innerHTML=n?`다음 화면 <b>${cur+2}</b> · ${(n.querySelector('h1,h2,.big-quote,.word,.news,.tag')||{}).textContent?.trim().slice(0,40)||''}`:'마지막 화면입니다';
  document.querySelectorAll('#grid div').forEach((g,k)=>g.classList.toggle('cur',k===cur))}
 // 목록
+function togGrid(){const on=grid.classList.toggle('on');if(!on)return;const p2=inP2(cur);[...grid.children].forEach((g,k)=>{g.style.display=(PB()>0&&inP2(k)!==p2)?'none':''});const c=grid.children[cur];if(c)c.scrollIntoView({block:'center'})}
 const grid=document.getElementById('grid');
-slides.forEach((s,k)=>{const d=document.createElement('div');const t=(s.querySelector('h1,h2,.big-quote,.word,.news,.mega')||{}).textContent||'';d.innerHTML=`<small>${k+1} · ${s.dataset.sec}</small>${t.trim().replace(/\s+/g,' ').slice(0,46)}`;d.onclick=()=>{grid.classList.remove('on');show(k)};grid.appendChild(d)});
+slides.forEach((s,k)=>{const d=document.createElement('div');const t=(s.querySelector('h1,h2,.big-quote,.word,.news,.mega')||{}).textContent||'';d.innerHTML=`<small>${numOf(k)} · ${s.dataset.sec}</small>${t.trim().replace(/\s+/g,' ').slice(0,46)}`;d.onclick=()=>{grid.classList.remove('on');show(k)};grid.appendChild(d)});
 // 키보드
 addEventListener('keydown',e=>{const h=document.getElementById('help');if(h.classList.contains('on')){h.classList.remove('on');return}
  const k=e.key, c=e.code;
@@ -3111,7 +3112,7 @@ addEventListener('keydown',e=>{const h=document.getElementById('help');if(h.clas
  else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
  else if(c==='KeyN')toggleNotes()
  else if(c==='KeyF')toggleFS()
- else if(c==='KeyG'){grid.classList.toggle('on')}
+ else if(c==='KeyG'){togGrid()}
  else if(k==='Escape'){grid.classList.remove('on')}
  else if(c==='KeyB'){stage.style.opacity=stage.style.opacity==='0'?'1':'0'}
  else if(k==='?'){h.classList.add('on')}});
@@ -3130,7 +3131,7 @@ const rq=el.requestFullscreen||el.webkitRequestFullscreen;
 const fail=()=>{if(window.top!==window.self){window.open(location.href,'_blank')}else{alert('이 브라우저에서는 전체화면이 막혀 있어요. 크롬에서 F11 키를 눌러 주세요.')}};
 if(!rq||!(d.fullscreenEnabled||d.webkitFullscreenEnabled)){fail();return}
 try{const r=rq.call(el);if(r&&r.catch)r.catch(fail)}catch(e){fail()}}
-document.getElementById('bNotes').onclick=toggleNotes;document.getElementById('bGrid').onclick=()=>grid.classList.toggle('on');document.getElementById('bFS').onclick=toggleFS;
+document.getElementById('bNotes').onclick=toggleNotes;document.getElementById('bGrid').onclick=togGrid;document.getElementById('bFS').onclick=toggleFS;
 document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
 // 터치 스와이프
 let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null});
