@@ -776,8 +776,8 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <div class="row"><span class="k">부모</span><span data-out="parent">—</span></div>
     <div class="sign" id="pDate"></div>
   </div>
-  <div class="btnrow"><button class="btn wine" id="pCopy">📋 약속 글로 복사</button></div>
-  <p class="small">가족 암호 단어 자체는 카드나 단톡방에 적지 말고 말로만 정하세요. 돈을 보냈다면 바로 112에 계좌 지급정지를 요청하세요. 완성된 카드를 화면 캡처해서 가족 단톡방에 올려 보세요. 약속은 부모가 정해서 통보하기보다 아이와 함께 정해야 지켜져요.</p>
+  <div class="btnrow"><button class="btn wine" id="pImg">🖼️ 약속 카드 이미지로 저장</button><button class="btn ghost" id="pCopy" style="font-size:.85em">📋 글로 복사</button></div>
+  <p class="small">가족 암호 단어 자체는 카드나 단톡방에 적지 말고 말로만 정하세요. 돈을 보냈다면 바로 112에 계좌 지급정지를 요청하세요. 완성된 카드는 <b>🖼️ 이미지로 저장</b>해서 가족 단톡방에 올려 보세요. 약속은 부모가 정해서 통보하기보다 아이와 함께 정해야 지켜져요.</p>
 </section>
 
 <!-- ===== 자료실 (파주 웹교안 원문) ===== -->
@@ -1799,6 +1799,26 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
   const d=new Date();document.getElementById('pDate').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 · 서명 아이 ______  부모 ______`;
   document.getElementById('pCopy').onclick=function(){render();const L={study:'공부',heart:'마음',privacy:'개인정보',time:'시간',safe:'안전',parent:'부모'};
     const t='✦ 우리 가족 AI 약속 ✦\n'+Object.keys(L).map(k=>`· ${L[k]}: ${(st[k]&&st[k].length)?st[k].join(', '):'(함께 정하기)'}`).join('\n');copyText(t,this,'✓ 복사됐어요');};
+  document.getElementById('pImg').onclick=async function(){render();const btn=this,old=btn.textContent;btn.textContent='⏳ 만드는 중…';
+   try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const L={study:'📘 공부',heart:'💗 마음',privacy:'🔒 개인정보',time:'🌙 시간',safe:'🛡️ 안전',parent:'👪 부모'};
+    const W=1080,P=80,c=document.createElement('canvas'),x=c.getContext('2d');const F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',FS='"Noto Serif KR",serif';
+    function wrap1(t,maxW){const out=[];let line='';for(const w of t.split(' ')){const tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW&&line){out.push(line);line=w;}else line=tt;while(x.measureText(line).width>maxW){let i=line.length;while(i>1&&x.measureText(line.slice(0,i)).width>maxW)i--;out.push(line.slice(0,i));line=line.slice(i);}}if(line)out.push(line);return out;}function wrap(items,maxW,font){x.font=font;return items.reduce((a,t)=>a.concat(wrap1('· '+t,maxW)),[]);}
+    const KW=230,TW=W-P*2-KW-20,LH=54;const rows=Object.keys(L).map(k=>({k:L[k],ls:(st[k]&&st[k].length)?wrap(st[k],TW,'500 36px '+F):['(함께 정하기)']}));
+    const H=330+rows.reduce((a,r)=>a+r.ls.length*LH+58,0)+230;c.width=W;c.height=H;
+    const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffdf7');g.addColorStop(1,'#f3e4c4');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle='#c6a15b';x.lineWidth=4;x.strokeRect(30,30,W-60,H-60);x.lineWidth=1.5;x.strokeRect(44,44,W-88,H-88);
+    x.textAlign='center';x.fillStyle='#b08a3e';x.font='600 30px '+F;x.fillText('❄  ✦  ❄',W/2,140);
+    x.fillStyle='#7a1f30';x.font='700 66px '+FS;x.fillText('우리 가족 AI 약속',W/2,230);
+    let y=330;x.textAlign='left';
+    rows.forEach(r=>{x.fillStyle='#7a1f30';x.font='700 36px '+F;x.fillText(r.k,P,y);x.fillStyle='#2a2a2a';x.font='500 36px '+F;r.ls.forEach((l,i)=>x.fillText(l,P+KW+20,y+i*LH));y+=r.ls.length*LH+14;x.strokeStyle='#dcc799';x.setLineDash([8,8]);x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();x.setLineDash([]);y+=30+14;});
+    const d=new Date();x.textAlign='center';x.fillStyle='#555';x.font='500 32px '+F;x.fillText(`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,W/2,y+40);
+    x.font='600 34px '+F;x.fillText('아이 ____________     부모 ____________',W/2,y+110);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));const name='우리가족_AI약속.png';const file=new File([blob],name,{type:'image/png'});
+    if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'우리 가족 AI 약속'});btn.textContent='✓ 저장·공유했어요';setTimeout(()=>btn.textContent=old,2200);return;}catch(e){if(e&&e.name==='AbortError'){btn.textContent=old;return;}}}
+    const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
+    btn.textContent='✓ 이미지로 저장했어요';setTimeout(()=>btn.textContent=old,2200);
+   }catch(e){btn.textContent='저장이 안 되면 화면을 캡처해 주세요';setTimeout(()=>btn.textContent=old,3000);}};
   render();})();
 
 /* ===== 공유 피드 ===== */
