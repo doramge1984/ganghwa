@@ -653,83 +653,14 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <p class="small">💡 <b>[올해도 고마워, 사랑해]</b>에 가족에게 하고 싶은 말을, <b>[from ○○]</b>에 내 이름이나 “엄마가”를 넣어 보세요. 메시지는 짧을수록 정확해요(15자 안팎). 글자가 깨지면 “글자만 ‘(내 문구)’로 정확하게 고쳐 줘”라고 한 번 더!</p>
     <div class="exrow"><img class="eximg" src="img/ex-figure-xmas.jpg" alt="크리스마스 카드로 바꾼 피규어 예시" loading="lazy"><div class="extx"><b>🎄 한 줄 더 보냈더니!</b><span>위 피규어 그림에 크리스마스 한 줄을 이어서 보낸 결과예요. 산타 모자, Merry Christmas, 메시지 카드까지 정확하게 들어갔어요.</span></div></div>
 
-    <div class="imgsec sec2"><span>PART 2 · 다른 디자인도 해 보고 싶다면</span>🎨 그림·우리 가족 사진으로 카드 만들기</div>
-    <div class="xs">
-      <div class="xs-step"><i>1</i><b>카드 디자인 고르기</b></div>
-      <div class="xs-tabs"><button type="button" data-g="A" class="on">🎄 그림으로</button><button type="button" data-g="B">📷 우리 사진으로</button></div>
-      <p class="small xs-ph" hidden>📷 제미나이 <b>＋ → 사진</b>으로 사진을 먼저 올려요. 아이 사진은 아이에게 <b>“이 사진으로 카드 만들어도 돼?”</b> 먼저 물어봐 주세요.</p>
-      <div class="xs-tiles"></div>
-      <div class="xs-step"><i>2</i><b>카드 문구 쓰기</b> <small>“Merry Christmas”처럼 영어가 더 예뻐요 · 짧을수록 정확해요</small></div>
-      <input class="field" id="xsText" maxlength="30">
-      <div class="xs-step"><i>3</i><b>복사하고 제미나이에 붙여 넣기</b></div>
-      <button class="glgo" type="button" id="xsGo">✨ 복사하고 제미나이에서 만들기</button>
-      <details class="xdt"><summary>만들어질 프롬프트 보기</summary><pre class="ptext" id="xsOut"></pre></details>
-    </div>
-    <details class="xdt xs-adv"><summary>🛠 더 자세히 골라 만들기 (스타일·장면·옷·소품 직접 고르기)</summary>
-    <div class="xb-tabs" role="tablist">
-      <button type="button" class="xb-tab" data-m="none" aria-selected="true">🎄 그림으로<small>사진 없이</small></button>
-      <button type="button" class="xb-tab" data-m="kid" aria-selected="false">🧒 우리 아이 사진<small>사진 1장</small></button>
-      <button type="button" class="xb-tab" data-m="fam" aria-selected="false">👨‍👩‍👧 가족사진<small>사진 1장</small></button>
-    </div>
-    <div class="xb-safe" hidden>🔒 <b>사진 올리기 전에</b> 아이에게 먼저 <b>“이 사진으로 카드 만들어도 돼?”</b> 물어봐 주세요. 학습에 쓰이는 게 신경 쓰이면 제미나이 <b>임시 채팅</b>으로 하세요. 임시 채팅은 기록이 남지 않으니 결과가 나오면 바로 저장하세요.</div>
-    <div class="xb">
-      <div class="xb-opts" id="xbOpts"></div>
-      <div class="xb-out">
-        <div class="xb-att" id="xbAtt"></div>
-        <p class="xb-hint">👆 버튼을 누르면 프롬프트에서 <b style="color:var(--wine)">바뀐 부분</b>이 잠깐 반짝여요.</p>
-        <div class="pcard" style="margin:0"><pre class="ptext xb-pre" id="xbOut"></pre>
-          <button class="copy" type="button">📋 프롬프트 복사</button>
-          <button class="glgo" type="button" id="xbGo">✨ 복사하고 제미나이에서 만들기</button></div>
-        <details class="xdt"><summary>마음에 안 들 때 이렇게 말해요</summary>
-          <ul class="clean"><li>“색을 더 따뜻하게 / 더 밝게 바꿔 줘”</li><li>“글씨를 더 크게, 가운데로 옮겨 줘”</li><li>“배경만 눈 오는 밤으로 바꿔 줘”</li><li>“얼굴이 달라졌어. 사진 속 얼굴과 더 닮게 해 줘”</li><li>글자가 깨지면 “글자만 ‘(내 문구)’로 정확하게 고쳐 줘”</li></ul>
-        </details>
-      </div>
-    </div>
-      </details>
   </div>
 
-  <ol class="steps">
-    <li><span class="hah">H</span><b>내가 먼저</b> · 버튼으로 카드를 조립하고, 인사말은 고르거나 <b>내 말로</b> 써요.
-      <div class="kb-in">
-        <label class="fl" for="kName">받는 사람 이름 <span class="small">(선택)</span></label>
-        <input class="field" id="kName" placeholder="예) 하준이, ○○○ 선생님, 사랑하는 엄마">
-        <label class="fl" for="kSign">서명</label>
-        <input class="field" id="kSign" placeholder="예) 사랑하는 엄마가, 이애진 올림">
-        <label class="fl" for="kKw">나를 표현하는 키워드 3~4개 <span class="small">(선택 · 쉼표로)</span></label>
-        <input class="field" id="kKw" placeholder="예) 포메라니안, 바이올린, 아이스 아메리카노, 여행">
-      </div>
-      <div id="kOpts" class="kb"></div>
-    </li>
-    <li><span class="hah">A</span><b>AI 활용</b> · 챗GPT나 제미나이를 열고 사진과 완성된 문장을 넣어요.
-      <div class="kb-att" id="kAtt"></div>
-      <p class="small">👆 위 버튼을 누르면 문장에서 <b style="color:var(--wine)">바뀐 부분</b>이 잠깐 반짝여요.</p>
-      <div id="kOut"></div>
-      <div class="btnrow">
-        <a class="btn wine" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 챗GPT 열기</a>
-        <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ 제미나이 열기</a>
-      </div>
-      <p class="small">입력창의 ＋ 버튼으로 사진을 올려요. 한쪽이 느리면 다른 쪽에 같은 문장을 넣으면 돼요. 챗GPT는 로그인이 필요해요.</p>
-      <div class="pcard"><div class="ph">글자가 깨지거나 틀렸을 때</div><pre class="ptext">카드 속 글자를 모두 빼고 그림만 다시 만들어 줘. 캐릭터와 배경은 그대로 유지해 줘.</pre><button class="copy">📋 복사</button></div>
-    </li>
-    <li><span class="hah">H</span><b>내가 마무리</b> · AI가 바꾼 문구가 내 마음과 맞는지 확인하고, 마지막 한 줄은 카드를 보낼 때 직접 메시지로 덧붙여요.</li>
-  </ol>
-
   <div class="card">
-    <h3>잘 만들기 팁</h3>
+    <h3>💡 잘 안 될 때</h3>
     <ul class="clean">
-      <li>얼굴이 잘 나온 <b>정면 사진</b>일수록 닮게 나와요.</li>
-      <li>그림 속 한글이 깨지면 “글자는 빼고 그림만 만들어 줘”라고 하고, 문구는 메시지로 따로 보내요.</li>
-      <li>무료 계정은 이미지 생성 횟수에 제한이 있어요. 1~2장만 만들어 보세요.</li>
-      <li>얼굴을 올리고 싶지 않으면 반려동물 사진이나 “얼굴 없이 캐릭터로만”도 좋아요.</li>
+      <li>그림 속 글자가 깨지면 “<b>글자는 빼고 그림만 다시 만들어 줘</b>”라고 하고, 메시지는 카톡으로 따로 보내요.</li>
+      <li>무료 계정은 이미지 만들기 횟수에 제한이 있어요. <b>1~2장</b>만 만들어 보세요.</li>
     </ul>
-  </div>
-
-  <div class="card">
-    <h3>🧸 더 간단하게: 글자 없는 크리스마스 3D 피규어 (제미나이·챗GPT 모두 가능)</h3>
-    <p class="small">제미나이에 내 사진을 올리고 붙여 넣으세요. [대괄호] 부분은 취향대로 바꿔요.</p>
-    <div class="pcard"><div class="ph">나를 닮은 크리스마스 피규어</div>
-<pre class="ptext">업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 만들어 주세요. 얼굴 특징과 헤어스타일을 반영해 실제 인물을 알아볼 수 있게 해 주세요. 피규어는 [빨간 니트 스웨터에 산타 모자]를 쓰고 [리본 달린 선물 상자를 안고] 있으며, [따뜻하게 웃는] 표정입니다. 배경은 [트리 불빛이 반짝이는 아늑한 거실]이고, 부드러운 금빛 조명으로 고급스럽게 표현해 주세요. 실제 판매되는 장난감처럼 약간의 광택과 세부 묘사를 더해 주세요.</pre>
-      <button class="copy">📋 프롬프트 복사</button></div>
   </div>
 
   <div class="card pine">
