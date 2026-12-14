@@ -1547,7 +1547,7 @@ document.querySelectorAll('[data-poll]').forEach(card=>{
  async function load(){if(!sb)return;round=await getRound();if(!round){list.innerHTML='<p class="small wb-empty">아직 올라온 웹페이지가 없어요.</p>';return;}
   const r=await sb.from('comments').select('text,created_at').eq('board','gh_web').like('text','%"r":"'+round+'"%').order('created_at',{ascending:true});if(r.error)return;
   const seen={},out=[];(r.data||[]).forEach(x=>{try{const o=JSON.parse(x.text);if(!OK.test(o.u))return;const k=o.d+'|'+o.u;if(seen[k])return;seen[k]=1;out.push(o);}catch(e){}});
-  list.innerHTML=out.length?out.map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener" class="${o.d===dev?'mine':''}">🌐 ${esc(o.n)}의 웹페이지</a>`).join(''):'<p class="small wb-empty">아직 올라온 웹페이지가 없어요. 첫 번째로 올려 보세요!</p>';}
+  const cnt={};list.innerHTML=out.length?out.map(o=>{cnt[o.n]=(cnt[o.n]||0)+1;const no=cnt[o.n]>1?' '+cnt[o.n]:'';return `<a href="${esc(o.u)}" target="_blank" rel="noopener" class="${o.d===dev?'mine':''}">🌐 ${esc(o.n)}의 웹페이지${no}</a>`;}).join(''):'<p class="small wb-empty">아직 올라온 웹페이지가 없어요. 첫 번째로 올려 보세요!</p>';}
  go.onclick=async function(){err.textContent='';const m=(inp.value||'').match(/https:\/\/\S+/);const u=m?m[0]:'';
   if(!OK.test(u)){err.textContent='제미나이에서 공유 → 링크 복사한 주소를 붙여넣어 주세요.';return;}
   const n=(lsGet('lqNick','')||'').trim();if(!n){err.textContent='닉네임을 먼저 정해 주세요 (위 실시간 퀴즈 칸).';return;}
