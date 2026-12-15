@@ -3981,6 +3981,7 @@ function lqEnter(s,toEnd){const q=+s.dataset.lq;clearInterval(lqTimer);lqCur=s;i
   if(!toEnd&&lqClosed()[q]){try{const m=lqClosed();delete m[q];localStorage.setItem('lqClosed_'+lqRound(),JSON.stringify(m));}catch(e){}s.querySelectorAll('.lq-close.shown').forEach(f=>f.classList.remove('shown'));}
   const c=lqClosed()[q];
   if(c){lqFetch(q,c).then(l=>{lqDraw(s,l,true);s._lq=l;});return;}
+  if(q!==6){let op={};try{op=JSON.parse(localStorage.getItem('lqOpen_'+lqRound())||'{}');}catch(e){}Object.keys(op).map(Number).forEach(k=>{if(k!==q&&k!==6&&!lqClosed()[k]){lqSetClosed(k,new Date().toISOString());lqCtl(k,'closed').then(c=>{if(c)lqSetClosed(k,c);});}});op[q]=1;try{localStorage.setItem('lqOpen_'+lqRound(),JSON.stringify(op));}catch(e){}}
   lqCtl(q,'open');const tick=()=>lqFetch(q).then(l=>{if(lqCur===s&&!lqClosed()[q])lqDraw(s,l,false);});tick();lqTimer=setInterval(tick,2000);}
 async function lqClose(s){const q=+s.dataset.lq;clearInterval(lqTimer);if(!LQsb)return;
   let c=lqClosed()[q];if(!c){c=await lqCtl(q,'closed')||new Date().toISOString();lqSetClosed(q,c);}
