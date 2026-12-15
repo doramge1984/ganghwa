@@ -400,6 +400,8 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 .exrow{display:flex;gap:14px;align-items:center;margin:10px 0 16px;flex-wrap:wrap}.eximg{width:200px;max-width:46%;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.12)}.extx{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}.extx span{font-size:.88em;color:var(--muted)}
 #xcard .xs-step{display:flex;align-items:center;gap:9px;margin:16px 0 8px;font-size:1.05em}#xcard .xs-step i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;font-size:.85em}#xcard .xs-step small{color:var(--muted);font-weight:600}#xcard .xs-tabs{display:flex;gap:8px;margin-bottom:10px}#xcard .xs-tabs button{flex:1;font:inherit;font-weight:800;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.6rem}#xcard .xs-tabs button.on{background:var(--wine);color:#fff;border-color:var(--wine)}#xcard .xs-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#xcard .xs-tile{font:inherit;font-weight:800;font-size:.92em;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.7rem .3rem;display:flex;flex-direction:column;align-items:center;gap:4px}#xcard .xs-tile span{font-size:1.8em}#xcard .xs-tile.on{border-color:var(--pine3);background:#eef5ef;box-shadow:0 0 0 2px var(--pine3) inset}#xcard .xs-adv{margin-top:18px}#xcard .xs-adv[open] summary{margin-bottom:12px}
 .pcard.xline{border:2px solid var(--wine2);background:#fff7f4}
+.ctc .ctc-hl{font-weight:800;color:#8c2333;margin:4px 0 2px;font-size:1.05em}.ctc h3 .small{font-weight:500;margin-left:6px}.ctc-ul{margin:8px 0 10px;padding-left:1.2em;line-height:1.7}.ctc-btns{display:flex;flex-wrap:wrap;gap:8px}.ctc-btns .btn{text-decoration:none}
+.ctc-btns a.ctc-tel{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;border-radius:999px;background:#8c2333;color:#fff!important;font-weight:800;font-size:1.1em;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -467,6 +469,25 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
     <button class="ksend" disabled>보내기</button>
     <div class="kres"></div>
       </div>
+
+  <div class="card ctc" id="contactCard">
+    <span class="tag">강사 소개 · 강의 문의</span>
+    <h3>이애진 <span class="small">플로우디엑스(FlowDX) 대표</span></h3>
+    <p class="ctc-hl">AI 연수 · AX 컨설팅</p>
+    <p class="small">교육정책연구원 · 교원 · 교수 · 공무원 · 기업</p>
+    <ul class="ctc-ul">
+      <li>구글 공식 PD 파트너사</li>
+      <li>구글 공인 트레이너 · 제미나이 공인 교육자</li>
+      <li>서울대학교 정보문화학(ICT) 전공</li>
+    </ul>
+    <p class="small">학교·기관에서 학부모 연수, 교원 연수를 원하시면 편하게 연락 주세요.</p>
+    <div class="btnrow ctc-btns">
+      <a class="btn ctc-tel" href="tel:010-2319-8419">📞 010-2319-8419</a>
+      <a class="btn line" href="mailto:ai@flowdx.kr">✉️ ai@flowdx.kr</a>
+      <a class="btn line" href="https://open.kakao.com/o/sM6RgUxi" target="_blank" rel="noopener">💬 카카오톡 문의</a>
+      <a class="btn line" href="https://flowdx.kr" target="_blank" rel="noopener">🌐 flowdx.kr</a>
+    </div>
+  </div>
 
   <div class="card" id="teacherBox">
     <h3>⚙️ 교사 설정</h3>
@@ -956,7 +977,7 @@ body.phone .qrhome{grid-template-columns:1fr;justify-items:center;text-align:cen
 
 <footer>
   <b>FlowDX</b> · AI 교육·연수 · Google 공식 PD 파트너사 · 대표 이애진<br>
-  문의 <a href="mailto:ai@flowdx.kr">ai@flowdx.kr</a> · <a href="https://flowdx.kr" target="_blank" rel="noopener">flowdx.kr</a> · <a href="https://open.kakao.com/o/sM6RgUxi" target="_blank" rel="noopener">카카오톡 오픈채팅</a><br>
+  강의 문의 <a href="tel:010-2319-8419">010-2319-8419</a> · <a href="mailto:ai@flowdx.kr">ai@flowdx.kr</a> · <a href="https://flowdx.kr" target="_blank" rel="noopener">flowdx.kr</a> · <a href="https://open.kakao.com/o/sM6RgUxi" target="_blank" rel="noopener">카카오톡 오픈채팅</a><br>
   <span style="opacity:.7">© 2026 인천 AI시대 자녀교육을 위한 학부모 아카데미</span> · <a href="#" id="teacherTrigger">⚙</a>
 </footer>
 
